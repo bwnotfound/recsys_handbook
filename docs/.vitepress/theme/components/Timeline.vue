@@ -4,8 +4,19 @@
  * 用法：在 Markdown 里写 <Timeline />
  */
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import { adoptionHints, adoptionLabels, type Adoption, type Milestone } from '../milestones'
+import { data as cardData } from '../cards.data'
+
+/** 条目的名字与某张卡片的别名相同时，给出卡片的地址 */
+const cardByAlias = new Map<string, string>()
+for (const c of cardData.cards) {
+  for (const a of c.aliases) cardByAlias.set(a, c.url)
+}
+const cardUrl = (m: Milestone) => {
+  const url = cardByAlias.get(m.name)
+  return url ? withBase(url + '.html') : ''
+}
 
 const props = defineProps<{ items?: Milestone[] }>()
 const { frontmatter } = useData()
@@ -36,6 +47,7 @@ const usedAdoptions = computed(() => {
           <div class="tl-head">
             <a v-if="m.link" class="tl-name" :href="m.link" target="_blank" rel="noreferrer">{{ m.name }}</a>
             <span v-else class="tl-name">{{ m.name }}</span>
+            <a v-if="cardUrl(m)" class="tl-card" :href="cardUrl(m)">卡片</a>
             <span v-if="m.org" class="tl-meta">{{ m.org }}</span>
             <span v-if="m.venue" class="tl-meta">{{ m.venue }}</span>
             <span v-if="m.adoption" class="tl-tag" :class="`is-${m.adoption}`">{{ adoptionLabels[m.adoption] }}</span>
@@ -179,5 +191,16 @@ a.tl-name:hover {
   .tl-legend {
     margin-left: 0;
   }
+}
+.tl-card {
+  padding: 0 6px;
+  border: 1px solid var(--vp-c-brand-soft);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--vp-c-brand-1);
+  text-decoration: none !important;
+}
+.tl-card:hover {
+  background: var(--vp-c-brand-soft);
 }
 </style>

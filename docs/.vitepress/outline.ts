@@ -257,6 +257,11 @@ export const parts: Part[] = [
         summary: '离线涨而线上不涨、特征穿越、收益归因；一次精排迭代从假设到全量的检查清单。',
         depth: 'deep',
         status: 'draft',
+        notes: [
+          { slug: 'baseline-tuning', title: '精排基线怎样调' },
+          { slug: 'auto-tuning', title: '自动调参与结构搜索' },
+          { slug: 'tuning-pitfalls', title: '调参与比较中的陷阱' },
+        ],
       },
     ],
   },

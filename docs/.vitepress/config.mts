@@ -1,12 +1,16 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import { parts, chapterNo, chapterLink, noteLink } from './outline'
 
-/** 侧边栏由大纲生成：未写的章节显示为不可点击的文字 */
+/**
+ * 侧边栏由大纲生成：未写的章节显示为不可点击的文字。
+ * 侧边栏只放章节和挂在章节下的延伸专题。模型卡片被很多章节引用、彼此也互相引用，
+ * 不属于这棵树，只在附录里给一个索引页的入口。
+ */
 function buildSidebar(): DefaultTheme.SidebarItem[] {
   return parts.map((part) => ({
     text: part.no === null ? part.title : `${part.label} · ${part.title}`,
     collapsed: !part.chapters.some((c) => c.status !== 'planned'),
-    items: part.chapters.map((ch, i) => {
+    items: (part.dir === 'appendix' ? [{ text: '模型与结构卡片', link: '/cards/' } as DefaultTheme.SidebarItem] : []).concat(part.chapters.map((ch, i) => {
       const no = chapterNo(part, i)
       const text = no ? `${no} ${ch.title}` : ch.title
       if (ch.status === 'planned') return { text: `${text}（待写）` }
@@ -16,7 +20,7 @@ function buildSidebar(): DefaultTheme.SidebarItem[] {
         item.items = ch.notes.map((n) => ({ text: `延伸 · ${n.title}`, link: noteLink(part, n) }))
       }
       return item
-    }),
+    })),
   }))
 }
 
@@ -76,6 +80,7 @@ export default defineConfig({
       { text: '导读', link: '/intro/how-to-read' },
       { text: '全书大纲', link: '/outline' },
       { text: '全局时间线', link: '/timeline' },
+      { text: '模型卡片', link: '/cards/' },
     ],
     sidebar: buildSidebar(),
     outline: { level: [2, 3], label: '本页目录' },

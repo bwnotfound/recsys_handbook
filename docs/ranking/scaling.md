@@ -106,7 +106,7 @@ Embedding 存在坍缩。腾讯的一篇[论文][collapse]（ICML 2024）发现�
 ```mermaid
 flowchart TD
   OLD["Embedding 加 MLP<br/>加大没有收益"] -->|"旧的交叉结构<br/>放大后不再提升"| WK["Wukong<br/>堆叠 FM，证明可以放大"]
-  OLD -->|"序列建模受限于<br/>专门的小模块"| HSTU["HSTU<br/>全部表示成一条序列"]
+  OLD -->|"输入形式不统一，<br/>结构堆不高"| HSTU["HSTU<br/>全部表示成一条序列"]
   WK -->|"只有离线结果；<br/>GPU 利用率低"| RM["RankMixer<br/>面向 GPU 的 token 主干"]
   HSTU -->|"丢掉了人工特征，成本高"| MTGR["MTGR<br/>保留原有特征，压缩样本"]
   RM -->|"序列和特征交叉各自放大"| ONE["OneTrans、Kunlun<br/>统一主干"]

@@ -68,3 +68,9 @@
   text-align: center;
   color: var(--vp-c-text-2);
 }
+
+/* 指向卡片的链接用虚线下划线，点击后在右侧面板里打开，见 CardPanel.vue */
+.vp-doc a[href*='/cards/']:not([href$='/cards/']):not([href$='/cards/index.html']) {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}

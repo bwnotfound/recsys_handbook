@@ -3,6 +3,15 @@
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { parts, chapterNo, chapterLink, noteLink, type Status } from '../../outline'
+import { data as cardData, type CardRef } from '../cards.data'
+
+/** 一章连同它的延伸专题引用到的卡片，去重后按出现顺序排列 */
+function cardsOf(part: (typeof parts)[number], ch: (typeof parts)[number]['chapters'][number]): CardRef[] {
+  const urls = [chapterLink(part, ch), ...(ch.notes ?? []).map((n) => noteLink(part, n))]
+  const seen = new Map<string, CardRef>()
+  for (const u of urls) for (const c of cardData.byPage[u] ?? []) seen.set(c.slug, c)
+  return [...seen.values()]
+}
 
 const statusLabels: Record<Status, string> = { planned: '待写', draft: '初稿', done: '已定稿' }
 
@@ -28,7 +37,14 @@ const written = computed(() => parts.reduce((n, p) => n + p.chapters.filter((c) 
         <div v-if="ch.notes?.length" class="bo-notes">
           延伸专题：
           <template v-for="(n, k) in ch.notes" :key="n.slug">
-            <a :href="withBase(noteLink(part, n) + '.html')">{{ n.title }}</a><span v-if="k < ch.notes.length - 1">、</span>
+            <!-- 大纲页是目录，专题链接直接跳转，不在侧边面板里打开 -->
+            <a :href="withBase(noteLink(part, n) + '.html')" data-open-page>{{ n.title }}</a><span v-if="k < ch.notes.length - 1">、</span>
+          </template>
+        </div>
+        <div v-if="cardsOf(part, ch).length" class="bo-notes">
+          用到的卡片：
+          <template v-for="(c, k) in cardsOf(part, ch)" :key="c.slug">
+            <a :href="withBase(`/cards/${c.slug}.html`)">{{ c.title }}</a><span v-if="k < cardsOf(part, ch).length - 1">、</span>
           </template>
         </div>
       </div>
