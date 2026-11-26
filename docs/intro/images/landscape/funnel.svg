@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 级联漏斗：候选数量逐级减少，单条计算量逐级增加 -->
+  <g fill="#eef1fb" stroke="#c7d0f0" stroke-width="1" stroke-linejoin="round">
+    <polygon points="60,40 230,75 230,205 60,240"/>
+    <polygon points="240,75 410,100 410,180 240,205"/>
+    <polygon points="600,118 770,128 770,152 600,162"/>
+  </g>
+  <polygon points="420,100 590,118 590,162 420,180" fill="#3451b2"/>
+
+  <g text-anchor="middle" font-size="17" font-weight="600">
+    <text x="145" y="146" fill="#3451b2">召回</text>
+    <text x="325" y="146" fill="#3451b2">粗排</text>
+    <text x="505" y="146" fill="#ffffff">精排</text>
+    <text x="685" y="146" fill="#3451b2">重排</text>
+  </g>
+
+  <!-- 各环节入口处的候选数量 -->
+  <g font-size="13" fill="#213547">
+    <text x="60" y="30" text-anchor="start">全库，百万到亿级</text>
+    <text x="235" y="64" text-anchor="middle">上万</text>
+    <text x="415" y="89" text-anchor="middle">几百</text>
+    <text x="595" y="107" text-anchor="middle">几十</text>
+    <text x="770" y="117" text-anchor="end">展示数条</text>
+  </g>
+
+  <g text-anchor="middle" font-size="12">
+    <g fill="#213547">
+      <text x="145" y="266">多路检索</text>
+      <text x="325" y="266">轻量模型</text>
+      <text x="505" y="266">完整模型</text>
+      <text x="685" y="266">列表级模型与业务规则</text>
+    </g>
+    <g fill="#6b7280">
+      <text x="145" y="286">单条计算量极小</text>
+      <text x="325" y="286">单条计算量小</text>
+      <text x="505" y="286">单条计算量最大</text>
+      <text x="685" y="286">考虑条目之间的影响</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+
+  <!-- 左：专用模块组合 -->
+  <text x="200" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#213547">专用模块组合（2018–2023）</text>
+  <g fill="#f3f4f6" stroke="#d1d5db" stroke-width="1">
+    <rect x="40" y="268" width="150" height="40" rx="8"/>
+    <rect x="210" y="268" width="150" height="40" rx="8"/>
+    <rect x="40" y="52" width="320" height="40" rx="8"/>
+  </g>
+  <g fill="#eef1fb" stroke="#c7d0f0" stroke-width="1">
+    <rect x="40" y="196" width="150" height="40" rx="8"/>
+    <rect x="210" y="196" width="150" height="40" rx="8"/>
+    <rect x="40" y="124" width="320" height="40" rx="8"/>
+  </g>
+  <g text-anchor="middle" font-size="13" fill="#213547">
+    <text x="115" y="293">特征 Embedding</text>
+    <text x="285" y="293">行为序列</text>
+    <text x="115" y="221">交叉模块</text>
+    <text x="285" y="221">序列模块</text>
+    <text x="200" y="149">拼接后接 MLP</text>
+    <text x="200" y="77">多任务输出</text>
+  </g>
+  <g stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#up)">
+    <line x1="115" y1="268" x2="115" y2="242"/>
+    <line x1="285" y1="268" x2="285" y2="242"/>
+    <line x1="115" y1="196" x2="115" y2="170"/>
+    <line x1="285" y1="196" x2="285" y2="170"/>
+    <line x1="200" y1="124" x2="200" y2="98"/>
+  </g>
+
+  <line x1="400" y1="44" x2="400" y2="312" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- 右：统一主干 -->
+  <text x="600" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#213547">统一主干（2025 以后）</text>
+  <g fill="#f3f4f6" stroke="#d1d5db" stroke-width="1">
+    <rect x="440" y="268" width="150" height="40" rx="8"/>
+    <rect x="610" y="268" width="150" height="40" rx="8"/>
+    <rect x="440" y="52" width="320" height="40" rx="8"/>
+  </g>
+  <rect x="440" y="124" width="320" height="112" rx="8" fill="#3451b2"/>
+  <g fill="#4c66c4">
+    <rect x="452" y="134" width="296" height="24" rx="5"/>
+    <rect x="452" y="168" width="296" height="24" rx="5"/>
+    <rect x="452" y="202" width="296" height="24" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="13">
+    <text x="515" y="293" fill="#213547">特征 token</text>
+    <text x="685" y="293" fill="#213547">序列 token</text>
+    <text x="600" y="77" fill="#213547">多任务输出</text>
+    <g fill="#ffffff" font-size="12">
+      <text x="600" y="151">相同的计算块</text>
+      <text x="600" y="185">相同的计算块</text>
+      <text x="600" y="219">重复 N 层</text>
+    </g>
+  </g>
+  <g stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#up)">
+    <line x1="515" y1="268" x2="515" y2="242"/>
+    <line x1="685" y1="268" x2="685" y2="242"/>
+    <line x1="600" y1="124" x2="600" y2="98"/>
+  </g>
+</svg>

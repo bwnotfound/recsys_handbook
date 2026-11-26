@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左：样本空间 -->
+  <text x="190" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#213547">样本空间不一致</text>
+  <rect x="30" y="48" width="320" height="222" rx="10" fill="#f3f4f6" stroke="#d1d5db"/>
+  <rect x="150" y="110" width="184" height="144" rx="8" fill="#eef1fb" stroke="#c7d0f0"/>
+  <rect x="236" y="168" width="84" height="72" rx="6" fill="#3451b2"/>
+  <text x="46" y="72" font-size="13" font-weight="600" fill="#213547">全部曝光</text>
+  <text x="46" y="92" font-size="12" fill="#6b7280">线上要在这里打分</text>
+  <text x="164" y="134" font-size="13" font-weight="600" fill="#213547">点击</text>
+  <text x="164" y="154" font-size="12" fill="#6b7280">转化模型只在这里训练</text>
+  <text x="278" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">转化</text>
+
+  <line x1="400" y1="44" x2="400" y2="282" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- 右：时间轴 -->
+  <text x="600" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#213547">标签滞后</text>
+  <line x1="440" y1="170" x2="770" y2="170" stroke="#9aa0a6" stroke-width="1.5"/>
+  <polygon points="770,165 780,170 770,175" fill="#9aa0a6"/>
+  <!-- 观察窗 -->
+  <rect x="460" y="150" width="90" height="40" fill="#eef1fb" stroke="#c7d0f0"/>
+  <text x="505" y="140" text-anchor="middle" font-size="12" fill="#3451b2">观察窗</text>
+  <!-- 归因窗 -->
+  <line x1="460" y1="230" x2="730" y2="230" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="460" y1="224" x2="460" y2="236" stroke="#9aa0a6"/>
+  <line x1="730" y1="224" x2="730" y2="236" stroke="#9aa0a6"/>
+  <text x="595" y="250" text-anchor="middle" font-size="12" fill="#6b7280">归因窗，数小时到数十天</text>
+  <!-- 事件点 -->
+  <circle cx="460" cy="170" r="6" fill="#213547"/>
+  <circle cx="550" cy="170" r="6" fill="#ffffff" stroke="#213547" stroke-width="2"/>
+  <circle cx="660" cy="170" r="6" fill="#3451b2"/>
+  <g font-size="12" text-anchor="middle">
+    <text x="460" y="112" fill="#213547">点击</text>
+    <text x="550" y="96" fill="#213547">样本进入训练</text>
+    <text x="550" y="112" fill="#6b7280">此时标签为未转化</text>
+    <text x="660" y="96" fill="#3451b2">转化实际发生</text>
+    <text x="660" y="112" fill="#6b7280">标签需要更正</text>
+  </g>
+  <g stroke="#d1d5db" stroke-width="1" stroke-dasharray="2 3">
+    <line x1="460" y1="118" x2="460" y2="162"/>
+    <line x1="550" y1="118" x2="550" y2="148"/>
+    <line x1="660" y1="118" x2="660" y2="162"/>
+  </g>
+</svg>

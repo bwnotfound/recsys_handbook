@@ -1,0 +1,112 @@
+<script setup lang="ts">
+/** 全书大纲页：从 outline.ts 生成，和侧边栏同源 */
+import { computed } from 'vue'
+import { withBase } from 'vitepress'
+import { parts, chapterNo, chapterLink, noteLink, type Status } from '../../outline'
+
+const statusLabels: Record<Status, string> = { planned: '待写', draft: '初稿', done: '已定稿' }
+
+const total = computed(() => parts.reduce((n, p) => n + p.chapters.length, 0))
+const written = computed(() => parts.reduce((n, p) => n + p.chapters.filter((c) => c.status !== 'planned').length, 0))
+</script>
+
+<template>
+  <div class="bo">
+    <p class="bo-progress">全书 {{ total }} 章，已写 {{ written }} 章。标“深”的章节写到结构细节与落地经验，其余章节讲清脉络。</p>
+    <section v-for="part in parts" :key="part.dir">
+      <h2 :id="part.dir">{{ part.no === null ? part.title : `${part.label} · ${part.title}` }}</h2>
+      <p class="bo-intro">{{ part.intro }}</p>
+      <div v-for="(ch, i) in part.chapters" :key="ch.slug" class="bo-chapter">
+        <div class="bo-head">
+          <span v-if="chapterNo(part, i)" class="bo-no">{{ chapterNo(part, i) }}</span>
+          <a v-if="ch.status !== 'planned'" class="bo-title" :href="withBase(chapterLink(part, ch) + '.html')">{{ ch.title }}</a>
+          <span v-else class="bo-title">{{ ch.title }}</span>
+          <span v-if="ch.depth === 'deep'" class="bo-tag is-deep">深</span>
+          <span class="bo-tag" :class="`is-${ch.status}`">{{ statusLabels[ch.status] }}</span>
+        </div>
+        <div class="bo-summary">{{ ch.summary }}</div>
+        <div v-if="ch.notes?.length" class="bo-notes">
+          延伸专题：
+          <template v-for="(n, k) in ch.notes" :key="n.slug">
+            <a :href="withBase(noteLink(part, n) + '.html')">{{ n.title }}</a><span v-if="k < ch.notes.length - 1">、</span>
+          </template>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.bo-progress {
+  color: var(--vp-c-text-2);
+}
+.bo-intro {
+  margin: 8px 0 12px;
+  color: var(--vp-c-text-2);
+}
+.bo-chapter {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.bo-chapter:last-child {
+  border-bottom: none;
+}
+.bo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.bo-no {
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-3);
+}
+.bo-title {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+a.bo-title {
+  color: var(--vp-c-brand-1);
+}
+a.bo-title:hover {
+  text-decoration: underline;
+}
+.bo-summary {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+.bo-notes {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-3);
+}
+.bo-notes a {
+  color: var(--vp-c-text-2);
+}
+.bo-tag {
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+  background: var(--vp-c-gray-soft);
+  color: var(--vp-c-text-2);
+}
+.bo-tag.is-deep {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.bo-tag.is-draft {
+  background: var(--vp-c-yellow-soft);
+  color: var(--vp-c-yellow-1);
+}
+.bo-tag.is-done {
+  background: var(--vp-c-green-soft);
+  color: var(--vp-c-green-1);
+}
+</style>

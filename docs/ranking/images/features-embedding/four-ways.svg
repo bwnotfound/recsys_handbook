@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 250" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="200" y1="20" x2="200" y2="240"/>
+    <line x1="395" y1="20" x2="395" y2="240"/>
+    <line x1="590" y1="20" x2="590" y2="240"/>
+  </g>
+
+  <!-- ID 方块 -->
+  <g fill="#f3f4f6" stroke="#d1d5db" stroke-width="1">
+    <rect x="22" y="44" width="52" height="30" rx="5"/><rect x="22" y="90" width="52" height="30" rx="5"/><rect x="22" y="136" width="52" height="30" rx="5"/>
+    <rect x="217" y="44" width="52" height="30" rx="5"/><rect x="217" y="90" width="52" height="30" rx="5"/><rect x="217" y="136" width="52" height="30" rx="5"/>
+    <rect x="412" y="44" width="52" height="30" rx="5"/><rect x="412" y="90" width="52" height="30" rx="5"/><rect x="412" y="136" width="52" height="30" rx="5"/>
+    <rect x="607" y="90" width="52" height="30" rx="5"/>
+  </g>
+  <!-- 表里的行 -->
+  <g fill="#eef1fb" stroke="#c7d0f0" stroke-width="1">
+    <rect x="124" y="44" width="62" height="30" rx="5"/><rect x="124" y="90" width="62" height="30" rx="5"/><rect x="124" y="136" width="62" height="30" rx="5"/>
+    <rect x="319" y="60" width="62" height="30" rx="5"/><rect x="319" y="124" width="62" height="30" rx="5"/>
+    <rect x="514" y="60" width="62" height="30" rx="5"/><rect x="514" y="124" width="62" height="30" rx="5"/>
+  </g>
+  <rect x="696" y="82" width="80" height="46" rx="5" fill="#3451b2"/>
+
+  <g stroke="#9aa0a6" stroke-width="1.5">
+    <line x1="74" y1="59" x2="124" y2="59"/><line x1="74" y1="105" x2="124" y2="105"/><line x1="74" y1="151" x2="124" y2="151"/>
+    <line x1="269" y1="59" x2="319" y2="75"/><line x1="269" y1="105" x2="319" y2="75"/><line x1="269" y1="151" x2="319" y2="139"/>
+    <line x1="464" y1="59" x2="514" y2="75"/><line x1="464" y1="105" x2="514" y2="75"/><line x1="464" y1="151" x2="514" y2="139"/>
+    <line x1="659" y1="105" x2="696" y2="105"/>
+  </g>
+
+  <g text-anchor="middle" font-size="12" fill="#213547">
+    <text x="48" y="64">A</text><text x="48" y="110">B</text><text x="48" y="156">C</text>
+    <text x="155" y="64">行 1</text><text x="155" y="110">行 2</text><text x="155" y="156">行 3</text>
+    <text x="243" y="64">A</text><text x="243" y="110">B</text><text x="243" y="156">C</text>
+    <text x="350" y="80">行 1</text><text x="350" y="144">行 2</text>
+    <text x="438" y="64">新品</text><text x="438" y="110">相似品</text><text x="438" y="156">其他</text>
+    <text x="545" y="80">行 1</text><text x="545" y="144">行 2</text>
+    <text x="633" y="110">A</text>
+  </g>
+  <g text-anchor="middle" fill="#ffffff">
+    <text x="736" y="101" font-size="11">近 7 天点击率</text>
+    <text x="736" y="119" font-size="13" font-weight="600">3.2%</text>
+  </g>
+
+  <g text-anchor="middle">
+    <g font-size="14" font-weight="600" fill="#213547">
+      <text x="100" y="204">独占一行</text>
+      <text x="297" y="204">随机共享</text>
+      <text x="492" y="204">按内容共享</text>
+      <text x="690" y="204">模型外的统计</text>
+    </g>
+    <g font-size="12" fill="#6b7280">
+      <text x="100" y="224">无冲突表</text>
+      <text x="297" y="224">哈希，不同 ID 可能撞到同一行</text>
+      <text x="492" y="224">语义 ID，内容相近的共用</text>
+      <text x="690" y="224">统计值直接作为特征</text>
+    </g>
+  </g>
+</svg>

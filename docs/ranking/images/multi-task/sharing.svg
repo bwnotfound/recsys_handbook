@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 行标签 -->
+  <g font-size="12" fill="#6b7280">
+    <text x="14" y="82">任务塔</text>
+    <text x="14" y="152">中间层</text>
+    <text x="14" y="222">Embedding</text>
+  </g>
+
+  <!-- 共享块 -->
+  <g fill="#f3f4f6" stroke="#d1d5db" stroke-width="1">
+    <rect x="90" y="200" width="190" height="36" rx="6"/>
+    <rect x="90" y="130" width="190" height="36" rx="6"/>
+    <rect x="330" y="200" width="190" height="36" rx="6"/>
+    <rect x="394" y="130" width="62" height="36" rx="6"/>
+    <rect x="634" y="200" width="62" height="36" rx="6"/>
+    <rect x="634" y="130" width="62" height="36" rx="6"/>
+  </g>
+  <!-- 任务 A -->
+  <g fill="#dbe2fb" stroke="#a9b8ee" stroke-width="1">
+    <rect x="90" y="60" width="90" height="36" rx="6"/>
+    <rect x="330" y="60" width="90" height="36" rx="6"/>
+    <rect x="330" y="130" width="58" height="36" rx="6"/>
+    <rect x="570" y="60" width="90" height="36" rx="6"/>
+    <rect x="570" y="130" width="58" height="36" rx="6"/>
+    <rect x="570" y="200" width="58" height="36" rx="6"/>
+  </g>
+  <!-- 任务 B -->
+  <g fill="#d5f0ea" stroke="#9bd3c6" stroke-width="1">
+    <rect x="190" y="60" width="90" height="36" rx="6"/>
+    <rect x="430" y="60" width="90" height="36" rx="6"/>
+    <rect x="462" y="130" width="58" height="36" rx="6"/>
+    <rect x="670" y="60" width="90" height="36" rx="6"/>
+    <rect x="702" y="130" width="58" height="36" rx="6"/>
+    <rect x="702" y="200" width="58" height="36" rx="6"/>
+  </g>
+
+  <g text-anchor="middle" font-size="12" fill="#213547">
+    <text x="185" y="223">共享</text><text x="185" y="153">共享</text>
+    <text x="135" y="83">任务 A</text><text x="235" y="83">任务 B</text>
+
+    <text x="425" y="223">共享</text>
+    <text x="359" y="153">A</text><text x="425" y="153">共享</text><text x="491" y="153">B</text>
+    <text x="375" y="83">任务 A</text><text x="475" y="83">任务 B</text>
+
+    <text x="599" y="223">A</text><text x="665" y="223">共享</text><text x="731" y="223">B</text>
+    <text x="599" y="153">A</text><text x="665" y="153">共享</text><text x="731" y="153">B</text>
+    <text x="615" y="83">任务 A</text><text x="715" y="83">任务 B</text>
+  </g>
+
+  <g text-anchor="middle">
+    <g font-size="14" font-weight="600" fill="#213547">
+      <text x="185" y="268">Shared-Bottom</text>
+      <text x="425" y="268">MMoE、PLE</text>
+      <text x="665" y="268">STEM</text>
+    </g>
+    <g font-size="12" fill="#6b7280">
+      <text x="185" y="288">只有任务塔分开</text>
+      <text x="425" y="288">中间层的专家分开</text>
+      <text x="665" y="288">Embedding 也分开</text>
+    </g>
+  </g>
+</svg>

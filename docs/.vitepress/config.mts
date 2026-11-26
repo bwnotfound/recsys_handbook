@@ -1,0 +1,109 @@
+import { defineConfig, type DefaultTheme } from 'vitepress'
+import { parts, chapterNo, chapterLink, noteLink } from './outline'
+
+/** 侧边栏由大纲生成：未写的章节显示为不可点击的文字 */
+function buildSidebar(): DefaultTheme.SidebarItem[] {
+  return parts.map((part) => ({
+    text: part.no === null ? part.title : `${part.label} · ${part.title}`,
+    collapsed: !part.chapters.some((c) => c.status !== 'planned'),
+    items: part.chapters.map((ch, i) => {
+      const no = chapterNo(part, i)
+      const text = no ? `${no} ${ch.title}` : ch.title
+      if (ch.status === 'planned') return { text: `${text}（待写）` }
+      const item: DefaultTheme.SidebarItem = { text, link: chapterLink(part, ch) }
+      if (ch.notes?.length) {
+        item.collapsed = true
+        item.items = ch.notes.map((n) => ({ text: `延伸 · ${n.title}`, link: noteLink(part, n) }))
+      }
+      return item
+    }),
+  }))
+}
+
+/**
+ * 搜索分词：中文按相邻两字切分，英文和数字按整词。
+ * 默认分词只按空格和标点切，中文句子会变成一个超长的词，搜不到句中的术语。
+ * 这个函数会被序列化后在浏览器里执行，所以不能引用外部变量。
+ */
+const tokenize = (text: string): string[] => {
+  const tokens: string[] = []
+  const re = /[\u3400-\u9fff]+|[A-Za-z0-9_]+/g
+  let m: RegExpExecArray | null
+  while ((m = re.exec(text)) !== null) {
+    const s = m[0]
+    if (s.charCodeAt(0) < 0x3400 || s.length === 1) {
+      tokens.push(s)
+      continue
+    }
+    for (let i = 0; i < s.length - 1; i++) tokens.push(s.slice(i, i + 2))
+  }
+  return tokens
+}
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: '推荐系统全景',
+  description: '给精排工程师的推荐系统学习手册',
+  // 仅本地阅读，不发布：不接入任何统计、评论或外部字体
+  head: [
+    [
+      'link',
+      {
+        rel: 'icon',
+        href: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233451b2'/%3E%3Cpath d='M7 22 13 13 18 17 25 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      },
+    ],
+  ],
+  markdown: {
+    math: true,
+    config(md) {
+      // ```mermaid 代码块渲染成图
+      const fence = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        if (token.info.trim() === 'mermaid') {
+          return `<Mermaid code="${encodeURIComponent(token.content)}" />`
+        }
+        return fence(tokens, idx, options, env, self)
+      }
+    },
+  },
+  vite: {
+    build: { chunkSizeWarningLimit: 3000 },
+  },
+  themeConfig: {
+    nav: [
+      { text: '导读', link: '/intro/how-to-read' },
+      { text: '全书大纲', link: '/outline' },
+      { text: '全局时间线', link: '/timeline' },
+    ],
+    sidebar: buildSidebar(),
+    outline: { level: [2, 3], label: '本页目录' },
+    docFooter: { prev: '上一章', next: '下一章' },
+    darkModeSwitchLabel: '外观',
+    lightModeSwitchTitle: '切换到浅色',
+    darkModeSwitchTitle: '切换到深色',
+    sidebarMenuLabel: '目录',
+    returnToTopLabel: '回到顶部',
+    externalLinkIcon: true,
+    search: {
+      provider: 'local',
+      options: {
+        miniSearch: {
+          options: { tokenize },
+          searchOptions: { combineWith: 'AND', fuzzy: 0.2, prefix: true },
+        },
+        translations: {
+          button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
+          modal: {
+            displayDetails: '显示详细列表',
+            resetButtonTitle: '清除',
+            backButtonTitle: '关闭',
+            noResultsText: '没有找到相关内容',
+            footer: { selectText: '打开', navigateText: '切换', closeText: '关闭' },
+          },
+        },
+      },
+    },
+  },
+})

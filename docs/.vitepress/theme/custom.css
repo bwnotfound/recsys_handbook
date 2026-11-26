@@ -1,0 +1,70 @@
+/* 中文长文阅读的排版微调，其余沿用 VitePress 默认主题 */
+
+:root {
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.85;
+}
+
+.vp-doc h2 {
+  margin-top: 56px;
+}
+
+.vp-doc h3 {
+  margin-top: 36px;
+}
+
+.vp-doc blockquote {
+  border-left-color: var(--vp-c-brand-1);
+}
+
+.vp-doc blockquote > p {
+  font-size: 16px;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc table {
+  font-size: 14px;
+}
+
+.vp-doc th {
+  white-space: nowrap;
+}
+
+/* 行间公式过宽时横向滚动，不撑破版面 */
+.vp-doc mjx-container[display='true'] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+/*
+ * 图片：统一白底加细边框，深色模式下论文原图（多为透明底黑字）也能看清。
+ * 图注写法：图片下一行紧跟一段斜体，例如
+ *   ![说明](./images/xxx/a.png)
+ *   *图 1：说明文字。来源：某论文图 2。*
+ */
+.vp-doc p > img {
+  display: block;
+  max-width: 100%;
+  margin: 8px auto 0;
+  padding: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.vp-doc p > img + em {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--vp-c-text-2);
+}

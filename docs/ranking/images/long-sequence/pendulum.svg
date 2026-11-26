@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+
+  <!-- 纵轴：兴趣表示是否依赖候选 -->
+  <line x1="150" y1="52" x2="150" y2="248" stroke="#9aa0a6" stroke-width="1.5" marker-start="url(#axis-arrow)" marker-end="url(#axis-arrow)"/>
+  <text x="134" y="58" text-anchor="end" font-size="15" font-weight="600" fill="#213547">依赖候选</text>
+  <text x="134" y="78" text-anchor="end" font-size="12" fill="#6b7280">精度高，需在线计算</text>
+  <text x="134" y="232" text-anchor="end" font-size="15" font-weight="600" fill="#213547">不依赖候选</text>
+  <text x="134" y="252" text-anchor="end" font-size="12" fill="#6b7280">可预计算并缓存</text>
+
+  <!-- 各阶段到底部标签的引导线 -->
+  <g stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="210" y1="236" x2="210" y2="266"/>
+    <line x1="342" y1="128" x2="342" y2="266"/>
+    <line x1="474" y1="98" x2="474" y2="266"/>
+    <line x1="606" y1="60" x2="606" y2="266"/>
+    <line x1="728" y1="150" x2="728" y2="266"/>
+  </g>
+
+  <!-- 各阶段的位置 -->
+  <polyline points="210,236 342,128 474,98 606,60 728,150" fill="none" stroke="#3451b2" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#3451b2">
+    <circle cx="210" cy="236" r="6"/>
+    <circle cx="342" cy="128" r="6"/>
+    <circle cx="474" cy="98" r="6"/>
+    <circle cx="606" cy="60" r="6"/>
+  </g>
+  <circle cx="728" cy="150" r="6" fill="#ffffff" stroke="#3451b2" stroke-width="2.5"/>
+  <text x="716" y="184" text-anchor="end" font-size="12" fill="#3451b2">远期压缩，近期端到端</text>
+
+  <!-- 底部标签：阶段 / 代表工作 / 年份 -->
+  <g text-anchor="middle">
+    <g font-size="15" font-weight="600" fill="#213547">
+      <text x="210" y="288">记忆压缩</text>
+      <text x="342" y="288">两阶段检索</text>
+      <text x="474" y="288">一致性检索</text>
+      <text x="606" y="288">端到端</text>
+      <text x="728" y="288">混合</text>
+    </g>
+    <g font-size="12" fill="#4b5563">
+      <text x="210" y="309">MIMN</text>
+      <text x="342" y="309">SIM</text>
+      <text x="474" y="309">ETA · SDIM · TWIN</text>
+      <text x="606" y="309">LONGER · STCA</text>
+      <text x="728" y="309">SequenceO1 · LLaTTE</text>
+    </g>
+    <g font-size="12" fill="#9aa0a6">
+      <text x="210" y="329">2019</text>
+      <text x="342" y="329">2020</text>
+      <text x="474" y="329">2021–2024</text>
+      <text x="606" y="329">2025</text>
+      <text x="728" y="329">2026</text>
+    </g>
+  </g>
+</svg>
