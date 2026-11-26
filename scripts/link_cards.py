@@ -4,6 +4,7 @@
 用法（在仓库根目录）：
     python3 scripts/link_cards.py            # 直接修改文件
     python3 scripts/link_cards.py --dry-run  # 只打印会改哪些地方
+    python3 scripts/link_cards.py --only-pages  # 只处理章节和延伸专题，不动卡片
 
 规则：
 - 卡片取自 docs/cards/ 下 front matter 里 card: true 的页面，名字取 aliases。
@@ -145,6 +146,8 @@ def process(path, rel, cards, dry):
 
 def main():
     dry = "--dry-run" in sys.argv
+    # --only-pages：只处理章节和延伸专题，不动卡片本身
+    only_pages = "--only-pages" in sys.argv
     cards = load_cards()
     total = 0
     for base, dirs, files in os.walk(ROOT):
@@ -154,7 +157,7 @@ def main():
                 continue
             path = os.path.join(base, name)
             rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
-            if rel in SKIP_PAGES:
+            if rel in SKIP_PAGES or (only_pages and rel.startswith("cards/")):
                 continue
             changes = process(path, rel, cards, dry)
             if changes:

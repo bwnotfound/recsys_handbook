@@ -19,7 +19,7 @@ Embedding 表的每一行只在对应的 ID 出现时更新，稠密网络每一
 
 | 来源 | 稀疏参数 | 稠密参数 |
 |---|---|---|
-| Google Wide&Deep | 线性部分用 FTRL 加 L1 | AdaGrad |
+| Google [Wide&Deep](../../cards/wide-deep.md) | 线性部分用 FTRL 加 L1 | AdaGrad |
 | Google 搜索广告 | AdaGrad | AdaGrad |
 | Pinterest 转化模型 | Adam，学习率是稠密部分的 50 倍 | Adam，学习率 0.00015 |
 

@@ -11,7 +11,7 @@ verified: '2026-11'
 
 ## 要回答的问题
 
-RankMixer 把特征切成 token、用无参数的混合交换信息、每个 token 用独立的前馈网络。这三件事各自贡献多少，具体怎么做。后续的 TokenMixer-Large 和 RankUp 改了哪些地方，为什么改。
+[RankMixer](../../cards/rankmixer.md) 把特征切成 token、用无参数的混合交换信息、每个 token 用独立的前馈网络。这三件事各自贡献多少，具体怎么做。后续的 TokenMixer-Large 和 RankUp 改了哪些地方，为什么改。
 
 ## 结构
 
@@ -69,9 +69,9 @@ Self-Attention 的效果与无参数混合几乎相同，计算量多出七成�
 | 模型 | 参数量 | 每个 batch 的计算量 | 完播 AUC 提升 |
 |---|---|---|---|
 | MLP 加大到 1 亿 | 9500 万 | 185 G | +0.15% |
-| DCN-V2 | 2200 万 | 170 G | +0.13% |
+| [DCN-V2](../../cards/dcn-v2.md) | 2200 万 | 170 G | +0.13% |
 | DHEN | 2200 万 | 158 G | +0.18% |
-| Wukong | 1.22 亿 | 442 G | +0.29% |
+| [Wukong](../../cards/wukong.md) | 1.22 亿 | 442 G | +0.29% |
 | HiFormer | 1.16 亿 | 326 G | +0.48% |
 | RankMixer | 1.07 亿 | 233 G | +0.64% |
 | RankMixer | 11 亿 | 2.1 T | +0.95% |

@@ -23,9 +23,9 @@ aliases: [KV cache]
 
 | 形态 | 复用的范围 | 例子 |
 |---|---|---|
-| 请求内共享 | 同一请求的候选共用一次用户侧编码 | HSTU、STCA、MTGR |
-| KV cache | 序列各层的键值算一次，候选只算自己的查询 | LONGER、OneTrans |
-| 跨请求缓存 | 用户的历史没变时，下一次请求继续用上次的结果 | OneTrans、SequenceO1 |
+| 请求内共享 | 同一请求的候选共用一次用户侧编码 | [HSTU](./hstu.md)、[STCA](./stca.md)、[MTGR](./mtgr.md) |
+| KV cache | 序列各层的键值算一次，候选只算自己的查询 | [LONGER](./longer.md)、[OneTrans](./onetrans.md) |
+| 跨请求缓存 | 用户的历史没变时，下一次请求继续用上次的结果 | OneTrans、[SequenceO1](./sequenceo1.md) |
 
 训练时有对应的做法：把同一请求的样本合成一组，用户的序列只存一份、只编码一次，叫请求级批处理。
 

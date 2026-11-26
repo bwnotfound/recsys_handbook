@@ -27,10 +27,10 @@ title: 术语表
 | logit | logit | 进入 sigmoid 之前的分数 | |
 | token | token | 送入 Transformer 的一个输入单元，可以是一条行为或一组特征 | [2.11](../ranking/scaling.md)、[每个特征独立的参数](../ranking/notes/per-token-params.md) |
 | 主干 | backbone | 模型里承担主要计算的部分 | [2.11](../ranking/scaling.md)、[RankMixer 一系的细节](../ranking/notes/token-mixing-details.md) |
-| target attention | target attention | 用候选物品给每条历史行为打权重 | [2.4](../ranking/sequence-basics.md)、[具体形式](../ranking/notes/target-attention-form.md) |
+| [target attention](../cards/target-attention.md) | target attention | 用候选物品给每条历史行为打权重 | [2.4](../ranking/sequence-basics.md)、[具体形式](../ranking/notes/target-attention-form.md) |
 | self-attention | self-attention | 序列内部各元素之间互相计算权重 | [2.4](../ranking/sequence-basics.md)、[短序列上有没有用](../ranking/notes/self-attention-short.md) |
 | cross attention | cross attention | 一组元素对另一组元素计算权重，例如候选对历史行为 | [2.5](../ranking/long-sequence.md) |
-| KV cache | KV cache | 把 attention 的中间结果缓存起来，避免重复计算 | [长序列的工程手段](../ranking/notes/long-seq-engineering.md)、[4.3](../systems/inference.md) |
+| [KV cache](../cards/user-side-reuse.md) | KV cache | 把 attention 的中间结果缓存起来，避免重复计算 | [长序列的工程手段](../ranking/notes/long-seq-engineering.md)、[4.3](../systems/inference.md) |
 
 ## 行为序列
 
@@ -39,7 +39,7 @@ title: 术语表
 | 行为序列 | behavior sequence | 用户按时间排列的历史行为 | [2.4](../ranking/sequence-basics.md)、[token 里放什么](../ranking/notes/token-content-time.md)、[多种行为怎样组织](../ranking/notes/multi-behavior.md) |
 | pooling | pooling | 把一组向量合并成一个，如取平均 | [2.4](../ranking/sequence-basics.md) |
 | 长序列、终身序列 | long sequence, lifelong sequence | 上千到十万条以上的行为序列 | [2.5](../ranking/long-sequence.md)、[长度与收益](../ranking/notes/sequence-length-gains.md) |
-| GSU、ESU | general / exact search unit | SIM 的两个阶段，先检索出相关行为，再做 target attention | [2.5](../ranking/long-sequence.md)、[两阶段检索的细节](../ranking/notes/two-stage-retrieval.md) |
+| GSU、ESU | general / exact search unit | [SIM](../cards/sim.md) 的两个阶段，先检索出相关行为，再做 target attention | [2.5](../ranking/long-sequence.md)、[两阶段检索的细节](../ranking/notes/two-stage-retrieval.md) |
 
 ## 多任务与多场景
 
@@ -69,7 +69,7 @@ title: 术语表
 | 观察窗 | observation window | 样本进入训练之前等待反馈的时间 | [观察窗与归因窗](../ranking/notes/conversion-windows.md) |
 | 校准 | calibration | 预估值在数值上与真实概率一致 | [2.9](../ranking/calibration.md)、[破坏校准的做法](../ranking/notes/calibration-breakers.md)、[分场景的校准](../ranking/notes/partitioned-norm.md) |
 | 校准比 | PCOC | 预估值之和除以实际值之和，等于 1 表示整体无偏 | [2.9](../ranking/calibration.md)、[校准指标](../ranking/notes/calibration-metrics.md) |
-| 保序回归 | isotonic regression | 一种不改变大小顺序的校准方法 | [2.9](../ranking/calibration.md)、[分组校准的细节](../ranking/notes/calibration-binning.md) |
+| [保序回归](../cards/isotonic-regression.md) | isotonic regression | 一种不改变大小顺序的校准方法 | [2.9](../ranking/calibration.md)、[分组校准的细节](../ranking/notes/calibration-binning.md) |
 
 ## 数据与训练
 
@@ -90,7 +90,7 @@ title: 术语表
 | 归一化熵 | normalized entropy, NE | 对数损失除以只预测平均值时的对数损失 | [2.1](../ranking/basics.md) |
 | A/B 实验 | A/B test | 把流量随机分成两组，比较新旧方案的线上指标 | [5.2](../evaluation/ab-testing.md) |
 | 交错实验 | interleaving | 把两个算法的结果混排给同一个用户，比较用户选了谁的 | [5.1](../evaluation/offline-eval.md)、[5.2](../evaluation/ab-testing.md) |
-| 逆倾向加权 | inverse propensity weighting, IPS | 按样本被展示或被点击的概率的倒数加权，纠正偏差 | [5.1](../evaluation/offline-eval.md)、[5.3](../evaluation/bias.md)、[ESCM² 的修正](../ranking/notes/esmm-issues.md) |
+| [逆倾向加权](../cards/importance-weighting.md) | inverse propensity weighting, IPS | 按样本被展示或被点击的概率的倒数加权，纠正偏差 | [5.1](../evaluation/offline-eval.md)、[5.3](../evaluation/bias.md)、[ESCM² 的修正](../ranking/notes/esmm-issues.md) |
 | 位置偏差 | position bias | 排在前面的物品更容易被点击，与内容无关 | [5.3](../evaluation/bias.md)、[3.3](../data-training/consistency.md) |
 | 增量 | uplift | 做了某个干预比不做多带来的转化 | [5.4](../evaluation/causal-uplift.md) |
 | 探索 | exploration | 拿一部分当前收益去了解新物品和新用户 | [5.5](../evaluation/explore-coldstart.md) |

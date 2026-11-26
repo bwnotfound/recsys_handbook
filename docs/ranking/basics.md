@@ -59,7 +59,7 @@ flowchart LR
 
 **AUC** 衡量排序能力，含义是随机取一条正样本和一条负样本，正样本的预估值更高的概率。它只看相对顺序，与预估值的大小无关。
 
-**GAUC** 是按用户分组计算的 AUC。线上排序是在同一个用户的候选之间进行的，把不同用户的样本混在一起算 AUC，会受到用户之间整体水平差异的干扰。阿里的 DIN 论文采用了按用户分组再加权平均的做法。
+**GAUC** 是按用户分组计算的 AUC。线上排序是在同一个用户的候选之间进行的，把不同用户的样本混在一起算 AUC，会受到用户之间整体水平差异的干扰。阿里的 [DIN](../cards/din.md) 论文采用了按用户分组再加权平均的做法。
 
 $$
 \mathrm{GAUC}=\frac{\sum_{u} w_u\,\mathrm{AUC}_u}{\sum_{u} w_u}
@@ -89,15 +89,15 @@ $$
 | 改进的位置 | 做法举例 | 公开的线上结果举例 | 章节 |
 |---|---|---|---|
 | 特征与 Embedding | 多模态特征、语义 ID、无冲突表 | 淘宝展示广告加图像特征，CTR +3.5% | [2.2](./features-embedding.md) |
-| 特征交叉 | DCN-V2、候选与行为的交叉 | 阿里 CAN，CTR +11.4% | [2.3](./feature-interaction.md) |
-| 短序列 | target attention、时间与行为类型 | Pinterest TransAct，收藏量 +11.0% | [2.4](./sequence-basics.md) |
-| 长序列 | 检索、端到端、压缩缓存 | 阿里 SIM，CTR +7.1% | [2.5](./long-sequence.md) |
-| 多任务 | MMoE、PLE、任务专属 Embedding | 腾讯 PLE，相对单任务播放量 +4.17% | [2.6](./multi-task.md) |
-| 转化预估 | 全空间建模、延迟反馈、净转化 | 阿里 DEFER，转化率 +6% 到 +8.5% | [2.7](./conversion.md) |
-| 多场景 | 私有参数、条件调制、基座迁移 | 阿里 STAR，CTR +8.0% | [2.8](./multi-scenario.md) |
-| 校准 | 分组保序回归、并入网络 | Meta MARCO，每次点击的转化数 +2.80% | [2.9](./calibration.md) |
+| 特征交叉 | [DCN-V2](../cards/dcn-v2.md)、候选与行为的交叉 | 阿里 [CAN](../cards/can.md)，CTR +11.4% | [2.3](./feature-interaction.md) |
+| 短序列 | [target attention](../cards/target-attention.md)、时间与行为类型 | Pinterest [TransAct](../cards/transact.md)，收藏量 +11.0% | [2.4](./sequence-basics.md) |
+| 长序列 | 检索、端到端、压缩缓存 | 阿里 [SIM](../cards/sim.md)，CTR +7.1% | [2.5](./long-sequence.md) |
+| 多任务 | [MMoE](../cards/mmoe.md)、[PLE](../cards/ple.md)、任务专属 Embedding | 腾讯 PLE，相对单任务播放量 +4.17% | [2.6](./multi-task.md) |
+| 转化预估 | 全空间建模、延迟反馈、净转化 | 阿里 [DEFER](../cards/defer.md)，转化率 +6% 到 +8.5% | [2.7](./conversion.md) |
+| 多场景 | 私有参数、条件调制、基座迁移 | 阿里 [STAR](../cards/star.md)，CTR +8.0% | [2.8](./multi-scenario.md) |
+| 校准 | 分组[保序回归](../cards/isotonic-regression.md)、并入网络 | Meta [MARCO](../cards/marco.md)，每次点击的转化数 +2.80% | [2.9](./calibration.md) |
 | 损失函数 | 加排序项、连续目标的分类化 | 腾讯广告，GMV +0.55% 到 +1.08% | [2.10](./losses.md) |
-| 模型规模 | 统一主干、提高算力利用率 | 字节 RankMixer，活跃天数 +0.29% | [2.11](./scaling.md) |
+| 模型规模 | 统一主干、提高算力利用率 | 字节 [RankMixer](../cards/rankmixer.md)，活跃天数 +0.29% | [2.11](./scaling.md) |
 
 从这张表可以看出两点。<Badge type="warning" text="判断" />
 

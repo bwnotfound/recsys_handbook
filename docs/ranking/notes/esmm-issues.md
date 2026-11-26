@@ -11,7 +11,7 @@ verified: '2026-11'
 
 ## 要回答的问题
 
-ESMM 的乘积结构有什么问题。ESCM² 加的两种正则具体是什么。为什么它的线上结果不一致。
+[ESMM](../../cards/esmm.md) 的乘积结构有什么问题。ESCM² 加的两种正则具体是什么。为什么它的线上结果不一致。
 
 ## ESMM 自己的消融
 
@@ -43,7 +43,7 @@ $$
 
 ESMM 只有第一项和第三项。ESCM² 加了中间的 $L_{\text{CVR}}$，它有两种写法。
 
-**逆倾向加权（IPS）。**
+**[逆倾向加权](../../cards/importance-weighting.md)（IPS）。**
 
 $$
 L_{\text{CVR}}^{\text{IPS}} = \frac{1}{|D|}\sum_{D} \frac{o\cdot\delta}{\hat{o}}

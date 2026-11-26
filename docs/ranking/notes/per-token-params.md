@@ -13,7 +13,7 @@ verified: '2026-11'
 
 交叉层演变成 token 化的主干以后，一个反复出现的设计是让不同的特征（token）使用各自的参数。这个设计的收益有多大，代价是什么。
 
-RankMixer 一系的完整消融见 [RankMixer 一系主干的结构细节与消融](./token-mixing-details.md)，这里只汇总“参数是否共享”这一个问题。
+[RankMixer](../../cards/rankmixer.md) 一系的完整消融见 [RankMixer 一系主干的结构细节与消融](./token-mixing-details.md)，这里只汇总“参数是否共享”这一个问题。
 
 ## 为什么不共享
 
@@ -27,7 +27,7 @@ RankMixer 一系的完整消融见 [RankMixer 一系主干的结构细节与消�
 | | 每个特征独立的参数，2 层 | AUC 0.7856 |
 | 字节 RankMixer（1 亿参数） | 每个 token 独立的前馈网络改为共享 | AUC −0.31% |
 | 字节 TokenMixer-Large（40 亿参数） | 同上 | AUC −0.21% |
-| 字节 OneTrans | 非序列 token 的参数改为共享 | 用户级 AUC −0.29%，参数从 9100 万降到 2400 万 |
+| 字节 [OneTrans](../../cards/onetrans.md) | 非序列 token 的参数改为共享 | 用户级 AUC −0.29%，参数从 9100 万降到 2400 万 |
 
 四处的结果一致：独立参数值 0.2 到 0.3 个百分点。 <Badge type="info" text="仅离线" />
 
@@ -49,7 +49,7 @@ RankMixer 的论文解释了为什么不是一个特征一个 token。特征有�
 
 ## 归一化也要分开
 
-美团 MTGR 对不同语义的 token 分别做归一化。去掉以后点击率 AUC 下降 0.0025。论文说这个幅度相当于把模型从小规模升到中等规模的收益。
+美团 [MTGR](../../cards/mtgr.md) 对不同语义的 token 分别做归一化。去掉以后点击率 AUC 下降 0.0025。论文说这个幅度相当于把模型从小规模升到中等规模的收益。
 
 ## 实践上怎么用
 

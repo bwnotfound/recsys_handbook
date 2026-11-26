@@ -23,9 +23,9 @@ verified: '2026-11'
 | 精排模型加大、统一主干 | 多家全量 | 字节、Meta、美团、腾讯广告都有全量报告 | [2.11](../ranking/scaling.md) |
 | 语义 ID 作为精排特征 | 多家全量 | Meta 广告上线一年以上，快手广告有部署 | [2.2](../ranking/features-embedding.md) |
 | LLM 表示作为精排特征 | 多家全量 | 华为、快手广告、Meta | [6.3](./llm4rec.md) |
-| 大模型异步产出用户表示 | 个别公司全量 | Meta 的 LLaTTE 和 GEM | [2.11](../ranking/scaling.md) |
+| 大模型异步产出用户表示 | 个别公司全量 | Meta 的 [LLaTTE](../cards/llatte.md) 和 GEM | [2.11](../ranking/scaling.md) |
 | 生成式召回作为一路 | 个别公司全量 | YouTube、Spotify、快手 | [6.1](./semantic-id.md) |
-| 端到端替代整条链路 | 个别公司的部分流量 | 快手 OneRec 约 25% 请求；腾讯视频号广告 | [6.2](./end-to-end.md) |
+| 端到端替代整条链路 | 个别公司的部分流量 | 快手 [OneRec](../cards/onerec.md) 约 25% 请求；腾讯视频号广告 | [6.2](./end-to-end.md) |
 | 广告生成式推荐替代拍卖 | 只有离线结果 | 线上的工作都保留了拍卖 | [6.2](./end-to-end.md) |
 | LLM 直接排序 | 小流量验证，收益极小 | Netflix 的线上实验 | [6.3](./llm4rec.md) |
 | 对话式推荐 | 个别产品上线 | Spotify | [6.3](./llm4rec.md) |

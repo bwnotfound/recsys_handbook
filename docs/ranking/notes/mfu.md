@@ -15,7 +15,7 @@ MFU 怎么算。各家公开的数字是多少。它与时延、成本是什么�
 
 ## 定义
 
-Meta 的 Kunlun 论文给了公式。
+Meta 的 [Kunlun](../../cards/kunlun.md) 论文给了公式。
 
 $$
 \mathrm{MFU} = \frac{\text{模型每个样本的 FLOPs} \times \text{每秒处理的样本数}}{\text{单卡的峰值算力} \times \text{卡数}}
@@ -31,8 +31,8 @@ $$
 
 | 模型 | MFU | 说明 |
 |---|---|---|
-| RankMixer | 4.47% → 44.57% | 换主干并改用半精度 |
-| OneTrans | 30.8% | 对比的 DCN-V2 加 DIN 基线是 13.4% |
+| [RankMixer](../../cards/rankmixer.md) | 4.47% → 44.57% | 换主干并改用半精度 |
+| [OneTrans](../../cards/onetrans.md) | 30.8% | 对比的 [DCN-V2](../../cards/dcn-v2.md) 加 [DIN](../../cards/din.md) 基线是 13.4% |
 | Kunlun | 17% → 37% | B200 显卡 |
 | RankUp | 23% | |
 | TokenMixer-Large | 最高 60% | 广告主干 |
