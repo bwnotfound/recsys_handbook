@@ -50,11 +50,11 @@ $$
 L = \mathrm{CE}\big(\mathbb{1}[y>0],\,p\big) + \mathbb{1}[y>0]\Big[\log\big(y\,\sigma\sqrt{2\pi}\big) + \frac{(\log y - \mu)^2}{2\sigma^2}\Big]
 $$
 
-预估值是 $p\cdot e^{\mu + \sigma^2/2}$。
+预估值是 $p\cdot e^{\mu + \sigma^2/2}$。例如 $p = 0.1$、$\mu = 3$、$\sigma = 1$ 时，预估值是 $0.1 \times e^{3.5} \approx 3.3$。把 $\sigma$ 估成 1.2，预估值变成 $0.1 \times e^{3.72} \approx 4.1$，高出四分之一。
 
 第一项是“是否有金额”的分类损失，第二项是有金额时对数正态分布的负对数似然。预估值里的 $\sigma^2/2$ 来自对数正态分布的均值公式，$\sigma$ 估计不准会直接影响预估值的大小。
 
-原论文只有公开数据集上的结果。快手的 ODMN 论文在拉新广告的生命周期价值预估上与它做了线上对比：
+原论文只有公开数据集上的结果。 <Badge type="info" text="仅离线" />快手的 ODMN 论文在拉新广告的生命周期价值预估上与它做了线上对比：
 
 | | ZILN | ODMN |
 |---|---|---|

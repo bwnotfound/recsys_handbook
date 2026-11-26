@@ -16,6 +16,8 @@ async function render() {
       securityLevel: 'strict',
       theme: isDark.value ? 'dark' : 'neutral',
       fontFamily: 'inherit',
+      // 中文一行能放的字比默认的换行宽度多，放宽以后节点和箭头上的说明不会被切成很多行
+      flowchart: { wrappingWidth: 340, rankSpacing: 38, nodeSpacing: 40 },
     })
     const id = `mermaid-${Math.random().toString(36).slice(2)}`
     const result = await mermaid.render(id, decodeURIComponent(props.code))

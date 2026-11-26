@@ -362,6 +362,13 @@ export const parts: Part[] = [
         depth: 'broad',
         status: 'draft',
       },
+      {
+        slug: 'metric-gap',
+        title: '优化的指标与业务目标的差距',
+        summary: '离线与线上、局部与全局、短期与长期、预测与增量、代理与真实、整体与分组，六种差距各自的公开例子和检查办法。',
+        depth: 'broad',
+        status: 'draft',
+      },
     ],
   },
   {
@@ -449,6 +456,13 @@ export const parts: Part[] = [
         slug: 'misc',
         title: '未归类的发现',
         summary: '调研中遇到的、不适合放进某一章但值得知道的工作、数据和文章。',
+        depth: 'broad',
+        status: 'draft',
+      },
+      {
+        slug: 'changelog',
+        title: '勘误与修订',
+        summary: '事实表述的更正和结构上的调整，按日期记录。',
         depth: 'broad',
         status: 'draft',
       },

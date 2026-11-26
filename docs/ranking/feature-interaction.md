@@ -106,6 +106,17 @@ $$
 
 ## 演进过程
 
+下图是本章各种做法之间的演进关系。箭头上写的是后一种做法针对的问题。
+
+```mermaid
+flowchart TD
+  M["人工交叉特征<br/>加线性模型"] -->|"组合数量爆炸，<br/>没见过的组合学不到"| FM["FM、FFM<br/>隐向量的内积"]
+  FM -->|"只能表达二阶交叉"| WD["Wide&Deep、DeepFM<br/>显式部分加 DNN"]
+  WD -->|"高阶交叉只能靠 DNN<br/>隐式地学"| DCN["DCN-V2<br/>网络里显式的高阶交叉"]
+  DCN -->|"通用交叉层的收益有限"| CAN["CAN<br/>候选与行为之间的交叉"]
+  DCN -->|"交叉只是 MLP 旁边的模块，<br/>难以放大"| TOK["Wukong、RankMixer<br/>交叉结构成为主干"]
+```
+
 ### 因子分解：FM 与 FFM（2010–2016）
 
 [FM][fm] 之后，FFM 让每个特征针对不同的特征域使用不同的隐向量，在 Criteo 等点击率比赛中获胜，也有用于线上广告系统的[报告][ffm]。它的参数量随特征域数量成倍增长。腾讯广告的一篇[论文][tencent-ads]提到，FFM 因为空间开销大，在工业界并没有被广泛部署。
@@ -144,7 +155,7 @@ $$
 
 [MaskNet][masknet] 的做法是由样本自身生成一组系数，逐元素乘到 Embedding 和隐层上。原论文只有离线实验，部署证据来自其他公司。Twitter 开源的排序模型用了并行的 MaskNet，Pinterest 的[广告转化模型][dhen]把它作为其中一层。
 
-同期的 xDeepFM 和 AutoInt 在学术界影响很大，但论文只用了公开数据集，没有看到规模化部署的报告。用自注意力做特征交叉的工业版本是 Google Play 的 [Hiformer][hiformer]。
+同期的 xDeepFM 和 AutoInt 在学术界影响很大，但论文只用了公开数据集，没有看到规模化部署的报告。 <Badge type="info" text="仅离线" />用自注意力做特征交叉的工业版本是 Google Play 的 [Hiformer][hiformer]。
 
 ### 反思与分化（2020–2023）
 

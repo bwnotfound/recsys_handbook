@@ -44,7 +44,7 @@ $s_t$ 是混合后的第 $t$ 个 token。
 
 ## 各部件的贡献
 
-RankMixer 论文在 1 亿参数的版本上做了消融，数字是 AUC 的变化。
+RankMixer 论文在 1 亿参数的版本上做了消融，数字是 AUC 的变化。 <Badge type="info" text="仅离线" />
 
 | 改动 | AUC 变化 |
 |---|---|
