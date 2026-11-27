@@ -105,3 +105,18 @@ title: 术语表
 | 语义 ID | semantic ID | 由内容向量量化得到的离散编号，内容相近的物品编号相近 | [2.2](../ranking/features-embedding.md)、[6.1](../generative/semantic-id.md) |
 | 生成式推荐 | generative recommendation | 让模型直接生成要推荐的物品，而不是给候选逐个打分 | [6.2](../generative/end-to-end.md)、[6.4](../generative/reality-check.md) |
 | 基座模型 | foundation model | 用大量数据预训练、再服务多个下游任务或场景的大模型 | [2.8](../ranking/multi-scenario.md)、[蒸馏与异步上游](../ranking/notes/distill-upstream.md) |
+
+## 场景
+
+| 术语 | 英文 | 解释 | 详见 |
+|---|---|---|---|
+| 预算控制 | budget pacing | 让广告计划的预算在一天里按计划的节奏消耗 | [7.7](../scenarios/ads.md) |
+| oCPX | optimized cost per X | 广告主按转化出价或设定目标成本，平台按预估转化率逐次调价 | [7.7](../scenarios/ads.md) |
+| 广告负载 | ad load | 每屏或每次会话展示的广告数量 | [7.7](../scenarios/ads.md)、[1.3](../pipeline/re-ranking.md) |
+| 学习期 | learning phase | 新广告计划数据不足时，平台放宽成本要求的一段时间 | [5.5](../evaluation/explore-coldstart.md)、[7.7](../scenarios/ads.md) |
+| 频次控制 | frequency capping | 限制同一个用户在一段时间内看到同一条广告或收到通知的次数 | [7.7](../scenarios/ads.md)、[7.8](../scenarios/push.md) |
+| 网内、网外 | in-network, out-of-network | 候选来自用户关注的人，或来自关注关系以外 | [7.4](../scenarios/content-feed.md) |
+| 可见性过滤 | visibility filtering | 独立于排序、决定一条内容能不能出现的规则 | [7.4](../scenarios/content-feed.md) |
+| 端上重排 | on-device re-ranking | 手机上的小模型根据刚发生的行为，对服务端返回的候选重新排序 | [7.5](../scenarios/video.md) |
+| 复购周期 | repurchase cycle | 同一个品类两次购买之间的典型间隔 | [7.6](../scenarios/ecommerce.md) |
+| 大促 | sales promotion | 电商集中促销的日子，转化率与平时差别很大 | [7.6](../scenarios/ecommerce.md) |

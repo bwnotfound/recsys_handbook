@@ -20,6 +20,15 @@ title: 勘误与修订
 | [Pantheon](../cards/pantheon.md) | 发表处 CIKM 2025 | 同上 |
 | [MTFM](../cards/mtfm.md) | 发表处 KDD 2026 | arXiv 页面没有写发表处 |
 | [RQ-Reg](../cards/rq-reg.md) | 论文页眉写着 CIKM 2026 | 核实不到，书里按 arXiv 记 |
+| [7.5](../scenarios/video.md) | Netflix 的论文和两篇博客 | 没能直接打开，内容来自转述，没有引用其中的数字 |
+| [7.4](../scenarios/content-feed.md) | LinkedIn 2018 年在线搜索融合权重的论文 | 只读到摘要和转述 |
+| [7.6](../scenarios/ecommerce.md) | Amazon 的 Buy It Again | 没能打开原文，线上数字没有引用 |
+| [7.6](../scenarios/ecommerce.md) | Target、闲鱼两篇论文的线上数字 | 论文的表格与正文不一致，书里取表格 |
+| [7.7](../scenarios/ads.md) | LinkedIn 2014 年、Yahoo 2015 年的预算控制论文 | 只读到摘要 |
+| [7.7](../scenarios/ads.md) | Pinterest 讲线上线下不一致的博客 | 没能打开，内容来自转述，没有引用数字 |
+| [7.7](../scenarios/ads.md) | 广告负载论文的机构记为 ShareChat | 摘要没有写平台的名字，按作者所在的公司记 |
+| [7.8](../scenarios/push.md) | Twitter 的通知强化学习论文 | 摘要只说是一家大型社交平台，按作者判断是 Twitter |
+| [7.8](../scenarios/push.md) | Duolingo、LinkedIn 2018 年两篇论文的线上数字 | 没有读到原文里的数字，书里没有引用 |
 
 各张卡片和延伸专题里，论文本身没有给出的信息写的是“论文没有给出”，论文正文与表格不一致的地方也在原处说明，不在这里重复。
 
@@ -40,6 +49,7 @@ title: 勘误与修订
 - **模型与结构卡片。** 新增 101 张卡片（96 张模型卡片，5 张通用结构卡片），见[卡片索引](../cards/index.md)。正文里每个模型第一次出现的地方、时间线条目上都有入口，点击后在页面右侧的面板里打开。原来指向论文的行内链接改为指向卡片，论文链接保留在各章的“参考”和卡片的页眉里。
 - **延伸专题。** 2.12 下新增三篇：精排基线怎样调、自动调参与结构搜索、调参与比较中的陷阱。
 - **侧边栏。** 只放章节和延伸专题。卡片不进侧边栏，入口在顶部导航和附录。
+- **场景章节。** 第七部分新增六章：[7.3 各类推荐场景对照](../scenarios/scenario-overview.md)、[7.4 内容信息流](../scenarios/content-feed.md)、[7.5 视频](../scenarios/video.md)、[7.6 电商](../scenarios/ecommerce.md)、[7.7 广告](../scenarios/ads.md)、[7.8 Push 与通知](../scenarios/push.md)。原有的 7.1、7.2 编号不变。术语表增加“场景”一组。
 
 ## 2026-11-26
 
