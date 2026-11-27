@@ -58,4 +58,4 @@ $$
 
 ## 局限与后续
 
-论文说明教师与学生的特征集合和维度不一致（教师用多个学生特征的并集），所以不能由教师直接生成学生；教师停更时收益下降；三个放大超参要仔细调。单独做普通蒸馏几乎没有收益，原文称“very small benefits”，收益主要来自辅助头。后续相关的 Meta 工作有 Foundation-Expert 与 [LLaTTE](./llatte.md) 的异步上游模型，[Kunlun](./kunlun.md) 则是同一公司的新主干，对照见[精排模型的 scaling](../ranking/scaling.md)。
+论文说明教师与学生的特征集合和维度不一致（教师用多个学生特征的并集），所以不能由教师直接生成学生；教师停更时收益下降；三个放大超参要仔细调。单独做普通蒸馏几乎没有收益，原文称“very small benefits”，收益主要来自辅助头。后续相关的 Meta 工作有 [Foundation-Expert](./foundation-expert.md) 与 [LLaTTE](./llatte.md) 的异步上游模型，[Kunlun](./kunlun.md) 则是同一公司的新主干，对照见[精排模型的 scaling](../ranking/scaling.md)。

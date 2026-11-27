@@ -66,4 +66,4 @@ Embedding 占网络的大部分参数，需要大量样本才能学好。CTR 任
 
 论文承认没有处理延迟反馈，可与 Chapelle 2014 的方法结合，后者见 [DEFER 与之前的延迟反馈方法](./defer.md)。结论里提出以后要对“请求、曝光、点击、转化”整条链做全局优化。
 
-后续对 ESMM 的批评有几类：乘积结构使 CVR 估计偏高、CTR 与 CVR 被学成近似独立，ESCM² 为此加了 IPS/DR 正则，线上结果有正有负；也有人指出它把所有未点击都当成 CTCVR 的负样本。这些问题的汇总见[ESMM 的已知问题](../ranking/notes/esmm-issues.md)。当转化链更长时，只传标量概率的做法被 [AITM](./aitm.md) 批评为丢掉了向量空间里的信息。
+后续对 ESMM 的批评有几类：乘积结构使 CVR 估计偏高、CTR 与 CVR 被学成近似独立，[ESCM²](./escm2.md) 为此加了 IPS/DR 正则，线上结果有正有负；也有人指出它把所有未点击都当成 CTCVR 的负样本。这些问题的汇总见[ESMM 的已知问题](../ranking/notes/esmm-issues.md)。当转化链更长时，只传标量概率的做法被 [AITM](./aitm.md) 批评为丢掉了向量空间里的信息。

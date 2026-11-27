@@ -40,4 +40,4 @@ $$
 
 **覆盖不到的地方纠正不了。** 旧策略从来不展示的物品，日志里没有样本，乘多大的权重也没用。
 
-工业界的使用因此比较克制。YouTube 的强化学习推荐用了它，论文报告放宽截断的上限后线上指标下降。转化率预估里 ESCM² 的线上结果有正有负。更多的情况见 [5.1 节](../evaluation/offline-eval.md)、[5.3 节](../evaluation/bias.md)和 [ESMM 的已知问题与 ESCM² 的修正](../ranking/notes/esmm-issues.md)。
+工业界的使用因此比较克制。YouTube 的强化学习推荐用了它，论文报告放宽截断的上限后线上指标下降。转化率预估里 [ESCM²](./escm2.md) 的线上结果有正有负。更多的情况见 [5.1 节](../evaluation/offline-eval.md)、[5.3 节](../evaluation/bias.md)和 [ESMM 的已知问题与 ESCM² 的修正](../ranking/notes/esmm-issues.md)。

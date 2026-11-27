@@ -65,4 +65,4 @@ Sigmoid 的输出乘以 2，门控落在 (0,2)，初始接近 1，相当于恒�
 
 论文没有单列局限。它的离线数据集较小，用户为 7.6 万到 11 万，且做过过滤。
 
-后来的评价主要来自大主干路线：MTFM 的对比里，STAR 和 PEPNet 不如只用单场景数据的生成式排序模型。MDL 批评场景信号只作用于模型浅处的门和头。各类注入位置的比较见[场景信息注入在哪里最有效](../ranking/notes/scenario-injection.md)，整体脉络见[多场景与多域建模](../ranking/multi-scenario.md)。
+后来的评价主要来自大主干路线：[MTFM](./mtfm.md) 的对比里，STAR 和 PEPNet 不如只用单场景数据的生成式排序模型。MDL 批评场景信号只作用于模型浅处的门和头。各类注入位置的比较见[场景信息注入在哪里最有效](../ranking/notes/scenario-injection.md)，整体脉络见[多场景与多域建模](../ranking/multi-scenario.md)。

@@ -53,7 +53,7 @@ FMB 对输入做两两点积，基础版 $\mathrm{FM}(X)=XX^\top$，展平、Lay
 - **数据。** 内部数据集 1460 亿样本、720 个特征，两个任务（点击一类的兴趣、点赞关注一类的转化）；公开数据集六个，Criteo Terabyte 约 40 亿样本。
 - **配置。** 内部实验的 Embedding 维度 160，Embedding 表固定 627B 参数，全局批 262,144，128 或 256 张 H100，在线训练。每层的 $n_F,n_L,k$ 取值论文放在附录里。
 - **离线。** 公开数据集上六个 AUC 均为最高，Criteo 上 AUC .8106、LogLoss .1225，DCNv2 为 .8096、.1227。内部数据集上，相对基础 DLRM 的 LogLoss 改善，Wukong 在各复杂度水平都高出基线 0.2% 以上，约每 4 倍复杂度改善 0.1%，跨两个数量级、超过 100 GFLOP/example，参数到 6370 亿以上。最强的基线 DCNv2 需要 40 倍复杂度才能追上。
-- **基线放大的表现。** DLRM 在 31 GFLOP/example 后、FinalMLP 在 36 GFLOP/example 后饱和；AutoInt+、DCNv2 训练不稳；MaskNet 内存溢出。
+- **基线放大的表现。** DLRM 在 31 GFLOP/example 后、FinalMLP 在 36 GFLOP/example 后饱和；AutoInt+、DCNv2 训练不稳；[MaskNet](./masknet.md) 内存溢出。
 - **线上。** 论文只报告离线指标，称线上验证过但没有给数字。 <Badge type="info" text="仅离线" />
 
 ## 局限与后续

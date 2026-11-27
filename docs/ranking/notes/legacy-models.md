@@ -19,7 +19,7 @@ verified: '2026-11'
 
 FFM 给每个特征针对每个其他的域各学一套 Embedding，参数量很大。腾讯的变体把域分组：用户和上下文的域分成不到 50 组，每个特征只针对每个组学一套 Embedding，再给域与域的组合配权重。
 
-朋友圈的点击率模型由三个部分组成：这个 FFM 变体、内积网络（IPNN）、普通的 DNN，各自使用独立的 Embedding 表。这同时是[多套 Embedding](../features-embedding.md) 的做法，单套换成多套以后 GMV +3.9%。
+朋友圈的点击率模型由三个部分组成：这个 FFM 变体、内积网络（IPNN）、普通的 DNN，各自使用独立的 Embedding 表。这同时是[多套 Embedding](../../cards/multi-embedding.md) 的做法，单套换成多套以后 GMV +3.9%。
 
 FM 类模型在这里的角色是多个交叉模块中的一个，与 DNN 并存。
 
@@ -43,7 +43,7 @@ Facebook 2014 年的论文报告，GBDT 加逻辑回归比单独使用任何一�
 |---|---|---|
 | FM、FFM 的变体 | 腾讯广告在用 | 多个交叉模块之一 |
 | Wide 侧 | LinkedIn 广告在用 | 快速更新的 ID 记忆 |
-| GBDT+LR | 没有找到主模型的证据 | 历史背景 |
+| [GBDT+LR](../../cards/gbdt-lr.md) | 没有找到主模型的证据 | 历史背景 |
 
 ## 实践上怎么用
 

@@ -15,7 +15,7 @@ verified: '2026-11'
 
 ## 三种做法
 
-| | [ExFM](../../cards/exfm.md) | Foundation-Expert | [LLaTTE](../../cards/llatte.md) |
+| | [ExFM](../../cards/exfm.md) | [Foundation-Expert](../../cards/foundation-expert.md) | [LLaTTE](../../cards/llatte.md) |
 |---|---|---|---|
 | 机构 | Meta 广告 | Meta | Meta 广告 |
 | 大模型与小模型的规模比 | 教师是学生的 15 到 600 倍 | 小模型用的显卡不到大模型的 12% | 上游的序列计算量是下游的 45 倍以上 |
@@ -74,7 +74,7 @@ verified: '2026-11'
 ## 存疑
 
 - 这三篇都来自 Meta 的大流量场景，结论在小流量场景是否成立没有证据。
-- Foundation-Expert 没有给出直接把大模型放到线上的时延成本。
+- Foundation-Expert 给的时延是相对值（p50 +1.2%、p99 −2.2%），没有给出绝对的时延和线上实验的流量比例。
 - LLaTTE 没有公开上下游模型的参数量。
 
 ## 参考

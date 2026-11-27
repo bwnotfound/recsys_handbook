@@ -69,4 +69,4 @@ $\gamma,\beta$ 为全局参数，$\gamma_p,\beta_p$ 为域 $p$ 的私有参数�
 
 PN 贡献了增益的大部分：Base 换成 PN 已接近 STAR 的全部提升。华为的独立复现里，PN 并不稳定优于 LN。
 
-私有参数的数量随域数线性增长。域数到上千时，AdaSparse 等工作改成由场景信号生成参数。美团在广告与自然流量合并的实验里观察到 STAR 的负迁移，见[负迁移怎样诊断，何时拆模型](../ranking/notes/negative-transfer.md)。[PEPNet](./pepnet.md) 改用场景和用户信号对 Embedding 与隐层做门控。各种注入方式的对比见[场景信息注入在哪里最有效](../ranking/notes/scenario-injection.md)，整体脉络见[多场景与多域建模](../ranking/multi-scenario.md)。
+私有参数的数量随域数线性增长。域数到上千时，[AdaSparse](./adasparse.md) 等工作改成由场景信号生成参数。美团在广告与自然流量合并的实验里观察到 STAR 的负迁移，见[负迁移怎样诊断，何时拆模型](../ranking/notes/negative-transfer.md)。[PEPNet](./pepnet.md) 改用场景和用户信号对 Embedding 与隐层做门控。各种注入方式的对比见[场景信息注入在哪里最有效](../ranking/notes/scenario-injection.md)，整体脉络见[多场景与多域建模](../ranking/multi-scenario.md)。

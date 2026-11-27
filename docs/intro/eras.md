@@ -125,7 +125,7 @@ Netflix Prize 的结局经常被引用。获奖的集成模型没有上线，Net
 
 ### 深度学习化（2016–2017）
 
-Embedding 加 MLP 取代逻辑回归成为基础结构。[YouTube DNN][ytdnn] 在召回和排序两个环节都使用了深度网络。[Wide&Deep](../cards/wide-deep.md) 在 Google Play 上线。[DeepFM][deepfm] 用 FM 替换了 Wide&Deep 中仍需人工交叉的线性部分。[DIN](../cards/din.md) 把注意力机制用在用户行为上。
+Embedding 加 MLP 取代逻辑回归成为基础结构。[YouTube DNN](../cards/youtube-dnn.md) 在召回和排序两个环节都使用了深度网络。[Wide&Deep](../cards/wide-deep.md) 在 Google Play 上线。[DeepFM][deepfm] 用 FM 替换了 Wide&Deep 中仍需人工交叉的线性部分。[DIN](../cards/din.md) 把注意力机制用在用户行为上。
 
 深度学习框架和 GPU 在这一时期成熟，Embedding 可以直接处理稀疏特征。<Badge type="tip" text="共识" /> 这批论文大多把减少人工特征工程列为动机。
 
@@ -157,7 +157,7 @@ Embedding 加 MLP 的基础结构一直沿用到现在。基础结构稳定以�
 
 工程成本对一种方法能否被采用影响很大。Netflix 没有上线获奖模型。SIM 的线上版本选了离线效果略差但更省资源的 hard search（见 [2.5 节](../ranking/long-sequence.md)）。
 
-第二到第四个时代的关键工作有不少来自广告系统。FTRL 来自 Google 广告，GBDT+LR 来自 Facebook 广告，LS-PLM 和 DIN 来自阿里展示广告。广告精排的许多常规做法可以在这些论文里找到出处。
+第二到第四个时代的关键工作有不少来自广告系统。[FTRL](../cards/ftrl.md) 来自 Google 广告，[GBDT+LR](../cards/gbdt-lr.md) 来自 Facebook 广告，LS-PLM 和 DIN 来自阿里展示广告。广告精排的许多常规做法可以在这些论文里找到出处。
 
 ## 小结
 

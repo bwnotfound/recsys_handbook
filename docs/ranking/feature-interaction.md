@@ -153,7 +153,7 @@ $$
 层数、秩、专家数的敏感性，串联还是并联，各家公开的配置和成本，见 [DCN-V2 的工程取值](./notes/dcn-v2-settings.md)。
 :::
 
-[MaskNet][masknet] 的做法是由样本自身生成一组系数，逐元素乘到 Embedding 和隐层上。原论文只有离线实验，部署证据来自其他公司。Twitter 开源的排序模型用了并行的 MaskNet，Pinterest 的[广告转化模型][dhen]把它作为其中一层。
+[MaskNet](../cards/masknet.md) 的做法是由样本自身生成一组系数，逐元素乘到 Embedding 和隐层上。原论文只有离线实验，部署证据来自其他公司。Twitter 开源的排序模型用了并行的 MaskNet，Pinterest 的[广告转化模型][dhen]把它作为其中一层。
 
 同期的 xDeepFM 和 AutoInt 在学术界影响很大，但论文只用了公开数据集，没有看到规模化部署的报告。 <Badge type="info" text="仅离线" />用自注意力做特征交叉的工业版本是 Google Play 的 [Hiformer][hiformer]。
 
@@ -212,7 +212,7 @@ $$
 
 结构能否上线常常取决于计算成本。从业者的公开文章里有 DCN-V2 离线有提升但因计算量翻倍而[没有上线][shuige]的记录，也有 xDeepFM 因线上耗时没有部署的记录。
 
-显式交叉会加重 Embedding 的坍缩。腾讯的[论文][collapse]发现这一点后，让每个特征使用多套 Embedding，朋友圈广告点击率模型的 GMV 提升 3.9%。
+显式交叉会加重 Embedding 的坍缩。腾讯的[论文][collapse]发现这一点后，让每个特征使用[多套 Embedding](../cards/multi-embedding.md)，朋友圈广告点击率模型的 GMV 提升 3.9%。
 
 把自注意力直接用在含义各不相同的特征上效果不好。RankMixer 的实验里，用自注意力替换它的混合操作，AUC 略降，计算量增加七成。
 

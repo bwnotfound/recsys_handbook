@@ -50,7 +50,7 @@ milestones:
   - year: 2024
     name: LiRank
     org: LinkedIn
-    venue: arXiv
+    venue: KDD 2024
     link: https://arxiv.org/abs/2402.06859
     summary: 多轮增量训练，用正则项约束参数不要偏离太远。训练时间减少 96%。
     adoption: deployed
@@ -99,7 +99,7 @@ milestones:
 
 从上一版模型出发，只用新到的数据继续训练。LinkedIn 的[论文][linkedin]报告训练时间减少 71%，线上收入指标与全量重训没有显著差别。
 
-增量训练的问题是遗忘和偏移的累积。模型只看新数据，会逐渐偏向最近的分布。应对办法有两类。华为的 [IncCTR][incctr] 用旧模型做蒸馏，[LiRank][lirank] 加一个正则项，约束重要的参数不要偏离太远。
+增量训练的问题是遗忘和偏移的累积。模型只看新数据，会逐渐偏向最近的分布。应对办法有两类。华为的 [IncCTR][incctr] 用旧模型做蒸馏，[LiRank](../cards/lirank.md) 加一个正则项，约束重要的参数不要偏离太远。
 
 即使有这些措施，仍然需要定期从头重训。LinkedIn 的论文说得很直接：周期性的冷启动是必需的。他们每 16 轮增量之后重训一次。
 
@@ -133,7 +133,7 @@ milestones:
 
 阿里的一篇[论文][tbg]提到，用 [HSTU](../cards/hstu.md) 这样的结构，一天的新数据全量训练要 5 天，训练速度跟不上数据产生的速度。他们改为按用户分桶做局部的增量训练。
 
-Meta 的 [Foundation-Expert][fe] 让基座模型流式训练，下游的小模型使用它产出的表示。上面表格里的数字就来自这篇论文，它说明大模型同样需要保持新鲜。
+Meta 的 [Foundation-Expert](../cards/foundation-expert.md) 让基座模型流式训练，下游的小模型使用它产出的表示。上面表格里的数字就来自这篇论文，它说明大模型同样需要保持新鲜。
 
 除了这两处，对大规模序列主干做分钟级更新的线上数字，公开资料里很少。
 

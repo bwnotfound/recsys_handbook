@@ -65,4 +65,4 @@ $$
 
 作者承认推理成本高于 ANN，会生成不对应任何物品的无效 ID，可以增大 beam 后过滤，或做前缀匹配。ID 空间 $256^4$ 约 43 亿，论文写成 4 万亿，是笔误。数据集只有一两万个物品，亿级物品库上的效果论文没有验证。
 
-后来的工作在语义 ID 上加入协同信号：LETTER 加协同对齐与码本多样性，QARM 先对齐再量化，快手的 [OneRec](./onerec.md) 改用残差 K-means，使码字分布更均匀。这些变化见[语义 ID 与物品的 token 化](../generative/semantic-id.md)。
+后来的工作在语义 ID 上加入协同信号：LETTER 加协同对齐与码本多样性，[QARM](./qarm.md) 先对齐再量化，快手的 [OneRec](./onerec.md) 改用残差 K-means，使码字分布更均匀。这些变化见[语义 ID 与物品的 token 化](../generative/semantic-id.md)。

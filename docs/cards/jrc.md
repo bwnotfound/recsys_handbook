@@ -69,4 +69,4 @@ $$
 
 论文没有单列局限。排序项需要可用的上下文分组，Avazu 和 Taobao 没有用户信息，只能退化为 batch，增益也小。
 
-后续工作沿着“排序项不破坏校准”继续：腾讯用 0.9 的逐点损失加 0.1 的 RankNet，Google 的 RCR 在 YouTube 搜索里把列表项权重设为千分之一，快手的 SBCR 改为与线上落盘的分数比较，以避免整个列表进同一 batch。权重与分组的比较见[联合排序损失：权重、分组与校准的代价](../ranking/notes/ranking-loss-weights.md)，哪些训练做法会破坏校准见[哪些训练做法会破坏校准](../ranking/notes/calibration-breakers.md)，整体脉络见[损失函数与排序学习](../ranking/losses.md)。
+后续工作沿着“排序项不破坏校准”继续：腾讯用 0.9 的逐点损失加 0.1 的 RankNet，Google 的 [RCR](./rcr.md) 在 YouTube 搜索里把列表项权重设为千分之一，快手的 SBCR 改为与线上落盘的分数比较，以避免整个列表进同一 batch。权重与分组的比较见[联合排序损失：权重、分组与校准的代价](../ranking/notes/ranking-loss-weights.md)，哪些训练做法会破坏校准见[哪些训练做法会破坏校准](../ranking/notes/calibration-breakers.md)，整体脉络见[损失函数与排序学习](../ranking/losses.md)。

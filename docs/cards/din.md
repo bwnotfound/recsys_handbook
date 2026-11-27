@@ -91,6 +91,6 @@ $$
 
 ## 局限与后续
 
-- **不考虑顺序和时间。** 激活单元只看行为和候选的内容。行为发生在一分钟前还是一个月前，对权重没有影响。后续的 [DIEN](./dien.md)、BST、[TIN](./tin.md) 处理这个问题，见[序列的 token 里放什么，时间怎么编码](../ranking/notes/token-content-time.md)。
+- **不考虑顺序和时间。** 激活单元只看行为和候选的内容。行为发生在一分钟前还是一个月前，对权重没有影响。后续的 [DIEN](./dien.md)、[BST](./bst.md)、[TIN](./tin.md) 处理这个问题，见[序列的 token 里放什么，时间怎么编码](../ranking/notes/token-content-time.md)。
 - **算不动长序列。** 每个候选都要对每条行为算一次激活单元，在线计算量是候选数乘以序列长度。这是 [MIMN](./mimn.md)、[SIM](./sim.md) 等长序列工作的出发点，见 [2.5 节](../ranking/long-sequence.md)。
 - **收益的来源。** 后来的分析发现，DIN 相对平均池化的提升，一半以上来自候选与行为之间显式的乘积，注意力的加权是其次的，见[目标注意力的具体形式](../ranking/notes/target-attention-form.md)。

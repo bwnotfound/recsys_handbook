@@ -20,7 +20,7 @@ verified: '2026-11'
 ## 没有候选参与时不如 DIN
 
 - 美团的实践文章记录了三个版本。第一版用 Transformer 处理序列以后求和，离线持平。第二版把候选放进序列，线上有波动。第三版在 Transformer 之后再加 DIN 式的读取，才稳定下来。
-- [TIN](../../cards/tin.md) 论文的对比里，SASRec、BERT4Rec、BST 在 Alibaba 数据集上的用户级 AUC 是 0.6091 到 0.6096，低于 DIN 的 0.6113。
+- [TIN](../../cards/tin.md) 论文的对比里，SASRec、BERT4Rec、[BST](../../cards/bst.md) 在 Alibaba 数据集上的用户级 AUC 是 0.6091 到 0.6096，低于 DIN 的 0.6113。
 
 ## 候选早期参与时有明确的收益
 

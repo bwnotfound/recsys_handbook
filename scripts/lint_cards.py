@@ -9,7 +9,7 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 CARDS = os.path.join(ROOT, "cards")
-GROUPS = {"行为序列", "特征交叉", "主干与规模", "多任务", "转化预估", "多场景", "校准与损失", "特征与训练", "上下游", "生成式推荐", "通用结构"}
+GROUPS = {"行为序列", "特征交叉", "主干与规模", "多任务", "转化预估", "多场景", "校准与损失", "特征与训练", "经典基线", "上下游", "偏差与探索", "本地生活", "生成式推荐", "LLM 与推荐", "通用结构"}
 SECTIONS = ["## 要解决的问题", "## 结构", "## 公开的数字", "## 局限与后续"]
 BANNED = ["值得注意的是", "总的来说", "可以说", "换句话说", "本质上", "核心在于", "至关重要", "赋能", "痛点", "巧妙", "优雅", "——", "总而言之", "综上所述", "不仅如此", "毋庸置疑", "众所周知"]
 NOT_BUT = re.compile(r"不是[^。；，\n]{1,30}，?而是")
@@ -42,6 +42,7 @@ def check(name):
     if NOT_BUT.search(body):
         problems.append("句式：不是…而是…")
     prose = re.sub(r"<[^>]+>", "", body)
+    prose = re.sub(r"`[^`\n]*`", "", prose)
     prose = re.sub(r"\$\$.*?\$\$", "", prose, flags=re.S)
     prose = re.sub(r"\$[^$\n]+\$", "", prose)
     if re.search(r'"[^"\n]{1,60}"', prose):

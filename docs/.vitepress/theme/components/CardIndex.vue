@@ -5,7 +5,7 @@ import { withBase } from 'vitepress'
 import { data, type Card } from '../cards.data'
 
 /** 分组的显示顺序；没列出的分组排在后面 */
-const ORDER = ['行为序列', '特征交叉', '主干与规模', '多任务', '转化预估', '多场景', '校准与损失', '特征与训练', '上下游', '生成式推荐', '通用结构']
+const ORDER = ['行为序列', '特征交叉', '主干与规模', '多任务', '转化预估', '多场景', '校准与损失', '特征与训练', '经典基线', '上下游', '偏差与探索', '本地生活', '生成式推荐', 'LLM 与推荐', '通用结构']
 
 const groups = computed(() => {
   const map = new Map<string, Card[]>()
