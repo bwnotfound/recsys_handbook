@@ -6,6 +6,7 @@ group: 多任务
 org: 快手
 year: 2024
 venue: KDD 2025
+venueUnverified: true
 paper: https://arxiv.org/abs/2408.05430
 summary: 在 PLE 式专家结构上加专家归一化、任务分层 mask 和两种门，修正专家坍缩、退化与欠拟合。
 aliases: [HoME]

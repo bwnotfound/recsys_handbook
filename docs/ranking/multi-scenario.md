@@ -61,6 +61,7 @@ milestones:
     name: MTFM
     org: 美团
     venue: KDD 2026
+    venueUnverified: true
     link: https://arxiv.org/abs/2602.11235
     summary: 外卖多个业务的行为合成一条序列，共用一个主干，每个业务有自己的输出部分。
     adoption: emerging

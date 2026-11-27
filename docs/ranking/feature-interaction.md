@@ -66,6 +66,7 @@ milestones:
     name: RankMixer
     org: 字节
     venue: CIKM 2025
+    venueUnverified: true
     link: https://arxiv.org/abs/2507.15551
     summary: 特征切成 token 后在统一主干里交互，原先零散的交叉模块被替换。
     adoption: mainstream

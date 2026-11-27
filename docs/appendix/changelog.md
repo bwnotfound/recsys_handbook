@@ -8,6 +8,21 @@ title: 勘误与修订
 
 完整的改动历史在 git 里，项目目录下运行 `git log -p docs/` 可以逐条查看。
 
+## 目前存疑的地方
+
+下面几处没能核实，书里按现有的说法保留，并在相应位置标了“未核实”。
+
+| 位置 | 存疑的内容 | 情况 |
+|---|---|---|
+| [RankMixer](../cards/rankmixer.md) | 发表处 CIKM 2025 | arXiv 页面没有写发表处 |
+| [MTGR](../cards/mtgr.md) | 发表处 CIKM 2025 | 同上 |
+| [HoME](../cards/home.md) | 发表处 KDD 2025 | arXiv 的备注写的是 Work in progress |
+| [Pantheon](../cards/pantheon.md) | 发表处 CIKM 2025 | 同上 |
+| [MTFM](../cards/mtfm.md) | 发表处 KDD 2026 | arXiv 页面没有写发表处 |
+| [RQ-Reg](../cards/rq-reg.md) | 论文页眉写着 CIKM 2026 | 核实不到，书里按 arXiv 记 |
+
+各张卡片和延伸专题里，论文本身没有给出的信息写的是“论文没有给出”，论文正文与表格不一致的地方也在原处说明，不在这里重复。
+
 ## 2026-11-27
 
 ### 事实表述的更正

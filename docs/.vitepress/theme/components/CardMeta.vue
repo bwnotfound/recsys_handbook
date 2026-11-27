@@ -18,7 +18,7 @@ const card = computed(() => {
     <span class="cdm-kind">{{ card.kind === 'block' ? '结构卡片' : '模型卡片' }}</span>
     <span v-if="card.org">{{ card.org }}</span>
     <span v-if="card.year">{{ card.year }}</span>
-    <span v-if="card.venue">{{ card.venue }}</span>
+    <span v-if="card.venue">{{ card.venue }}<span v-if="card.venueUnverified" class="cdm-unverified" title="发表处没能从论文页面或 arXiv 的备注里核实到">（未核实）</span></span>
     <a v-if="card.paper" :href="card.paper" target="_blank" rel="noreferrer">原文</a>
   </div>
 </template>
@@ -35,6 +35,9 @@ const card = computed(() => {
 .cdm-kind {
   font-weight: 600;
   color: var(--vp-c-brand-1);
+}
+.cdm-unverified {
+  color: var(--vp-c-text-3);
 }
 .cdm a {
   color: var(--vp-c-brand-1);

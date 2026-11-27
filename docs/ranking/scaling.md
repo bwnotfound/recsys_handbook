@@ -35,6 +35,7 @@ milestones:
     name: MTGR
     org: 美团
     venue: CIKM 2025
+    venueUnverified: true
     link: https://arxiv.org/abs/2505.18654
     summary: 在 HSTU 主干上保留原有的交叉特征，单样本计算量为原模型的 65 倍，外卖主流量上线。
     adoption: deployed
@@ -42,6 +43,7 @@ milestones:
     name: RankMixer
     org: 字节
     venue: CIKM 2025
+    venueUnverified: true
     link: https://arxiv.org/abs/2507.15551
     summary: 特征切成 token，结构针对 GPU 设计。参数从 1580 万加到 11 亿，时延基本不变，抖音全量。
     adoption: mainstream

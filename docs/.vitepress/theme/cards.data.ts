@@ -30,6 +30,8 @@ export interface Card {
   org?: string
   year?: number
   venue?: string
+  /** 发表处没能核实到时为 true，页眉会标出 */
+  venueUnverified?: boolean
   paper?: string
   summary: string
   /** 时间线条目的名字与这里任一项相同时，条目上显示卡片入口 */
@@ -133,6 +135,7 @@ export default createContentLoader('**/*.md', {
         org: fm.org,
         year: fm.year,
         venue: fm.venue,
+        venueUnverified: fm.venueUnverified === true,
         paper: fm.paper,
         summary: String(fm.summary ?? ''),
         aliases: Array.isArray(fm.aliases) ? fm.aliases.map(String) : [String(fm.title ?? slug)],

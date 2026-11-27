@@ -9,6 +9,8 @@ export interface Milestone {
   org?: string
   /** 发表处，例如 KDD 2023；未正式发表写 arXiv */
   venue?: string
+  /** 发表处没能从论文页面或 arXiv 备注里核实到时为 true，时间线上会标出 */
+  venueUnverified?: boolean
   link?: string
   /** 一句话贡献 */
   summary: string

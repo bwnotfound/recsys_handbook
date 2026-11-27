@@ -53,6 +53,7 @@ milestones:
     name: HoME
     org: 快手
     venue: KDD 2025
+    venueUnverified: true
     link: https://arxiv.org/abs/2408.05430
     summary: 处理 MMoE 在任务很多时出现的专家失衡问题。快手主场景上线。
     adoption: deployed
@@ -60,6 +61,7 @@ milestones:
     name: Pantheon
     org: 快手
     venue: CIKM 2025
+    venueUnverified: true
     link: https://arxiv.org/abs/2505.13894
     summary: 用一个模型替代人工写的融合公式。快手直播全量。
     adoption: emerging

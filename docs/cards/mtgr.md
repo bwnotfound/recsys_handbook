@@ -6,6 +6,7 @@ group: 主干与规模
 org: 美团
 year: 2025
 venue: CIKM 2025
+venueUnverified: true
 paper: https://arxiv.org/abs/2505.18654
 summary: 以 HSTU 为主干，保留 DLRM 的全部特征（含交叉特征），按用户聚合候选，在美团外卖精排上规模化。
 aliases: [MTGR]

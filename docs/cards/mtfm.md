@@ -6,6 +6,7 @@ group: 多场景
 org: 美团
 year: 2026
 venue: KDD 2026
+venueUnverified: true
 paper: https://arxiv.org/abs/2602.11235
 summary: 把多场景数据切成异构 token 放进同一个 HSTU 主干，不做特征对齐，用混合目标注意力控制成本。
 aliases: [MTFM]

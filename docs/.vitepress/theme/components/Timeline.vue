@@ -49,7 +49,7 @@ const usedAdoptions = computed(() => {
             <span v-else class="tl-name">{{ m.name }}</span>
             <a v-if="cardUrl(m)" class="tl-card" :href="cardUrl(m)">卡片</a>
             <span v-if="m.org" class="tl-meta">{{ m.org }}</span>
-            <span v-if="m.venue" class="tl-meta">{{ m.venue }}</span>
+            <span v-if="m.venue" class="tl-meta">{{ m.venue }}<span v-if="m.venueUnverified" class="tl-unverified" title="发表处没能从论文页面或 arXiv 的备注里核实到">（未核实）</span></span>
             <span v-if="m.adoption" class="tl-tag" :class="`is-${m.adoption}`">{{ adoptionLabels[m.adoption] }}</span>
           </div>
           <div class="tl-summary">{{ m.summary }}</div>
@@ -202,5 +202,8 @@ a.tl-name:hover {
 }
 .tl-card:hover {
   background: var(--vp-c-brand-soft);
+}
+.tl-unverified {
+  color: var(--vp-c-text-3);
 }
 </style>

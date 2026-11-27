@@ -6,6 +6,7 @@ group: 主干与规模
 org: 字节
 year: 2025
 venue: CIKM 2025
+venueUnverified: true
 paper: https://arxiv.org/abs/2507.15551
 summary: 把特征切成 token，用无参数的混合交换信息，每个 token 用独立的前馈网络，让精排主干的参数放大而时延不变。
 aliases: [RankMixer, TokenMixer-Large]

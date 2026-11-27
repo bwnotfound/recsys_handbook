@@ -6,6 +6,7 @@ group: 多任务
 org: 快手
 year: 2025
 venue: CIKM 2025
+venueUnverified: true
 paper: https://arxiv.org/abs/2505.13894
 summary: 用与精排联合训练的网络直接输出融合分，并用迭代的 Pareto 策略自动搜索各目标的损失权重。
 aliases: [Pantheon]
