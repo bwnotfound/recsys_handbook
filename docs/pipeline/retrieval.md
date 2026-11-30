@@ -56,6 +56,14 @@ milestones:
     summary: 用户侧换成 Transformer，输出多个兴趣向量。作为新增的一路与原有各路并存。
     adoption: deployed
   - year: 2025
+    name: Streaming VQ
+    org: 字节
+    venue: arXiv
+    link: https://arxiv.org/abs/2501.08695
+    summary: 量化索引随训练实时更新，不需要定期重建。替换了抖音和抖音极速版的全部主要召回。
+    adoption: deployed
+    key: true
+  - year: 2025
     name: BAR
     org: 阿里
     venue: CIKM 2026
@@ -75,7 +83,7 @@ milestones:
 
 ## 召回要解决的问题
 
-召回面对的是全部物品，不可能逐个用模型打分。可行的做法有两类。一类是提前算好，例如为每个物品算好相似物品的列表，线上直接查表。另一类是把用户和物品都表示成向量，线上用近邻检索找出与用户向量最接近的物品。
+召回面对的是全部物品，不可能逐个用模型打分。假设一次打分要 1 毫秒，一亿个物品逐个算一遍需要将近 28 小时。可行的做法有两类。一类是提前算好，例如为每个物品算好相似物品的列表，线上直接查表。另一类是把用户和物品都表示成向量，线上用近邻检索找出与用户向量最接近的物品。
 
 第二类做法要求用户向量和物品向量分开计算，两者之间只能做内积这样的简单运算。这就是双塔结构，也是召回模型表达能力受限的原因。
 
@@ -124,13 +132,17 @@ $$
 
 一个向量难以表达用户的多种兴趣。阿里的 [MIND](../cards/mind.md) 为每个用户生成多个兴趣向量，各自检索。后来的 ComiRec 是同类工作，在学术界引用很多，但论文只有离线结果。 <Badge type="info" text="仅离线" />
 
-另一个方向是替换内积检索。阿里的 [TDM](../cards/tdm.md) 把物品组织成一棵树，从根到叶逐层筛选，每一步可以用任意复杂的模型打分。它在淘宝展示广告上 CTR 提升 2.1%，但线上只替换了多路召回中的一路。字节的 [Deep Retrieval][dr] 是同类思路。公开资料里，这类结构化索引近年很少见到新的部署。
+多兴趣也可以用统计的办法补。抖音的 [Trinity][trinity-dy] 把用户的长期行为映射到实时聚类得到的簇上，统计出一张兴趣的直方图，据此找出还没有被满足的主题。由它派生的几路召回已经上线，论文表格里观看时长的提升在 0.05% 到 0.18% 之间。它与 [3.2 节](../data-training/online-learning.md)里微软的 Trinity 同名，不是同一项工作。
+
+另一个方向是替换内积检索。阿里的 [TDM](../cards/tdm.md) 把物品组织成一棵树，从根到叶逐层筛选，每一步可以用任意复杂的模型打分。它在淘宝展示广告上 CTR 提升 2.1%，但线上只替换了多路召回中的一路。字节的 [Deep Retrieval][dr] 是同类思路。
+
+这条路线之后还有两次公开的部署。阿里 2022 年的 [NANN][nann] 不再建树，改在物品的相似图上做贪心游走，每一步同样可以用任意的模型打分，并用对抗训练弥合建图用的相似度与打分模型之间的差别。它在淘宝展示广告全量上线，替换的是 TDM 这一路，一个多月的线上实验里点击率最高 +2.4%，千次展示收入 +3.1%。字节 2025 年的 [Streaming VQ][svq] 处理的是索引的时效：物品属于哪个簇随训练实时更新，不需要定期重建索引。论文说它已经替换了抖音和抖音极速版的全部主要召回。这些召回原来用 HNSW 或 Deep Retrieval 做索引，换成量化索引以后，上面先接双塔，再换成更复杂的模型。论文表格里，单路替换带来的观看时长提升多在 0.03% 到 0.13% 之间。
 
 ### 向下游靠拢（2024–2026）
 
 快手的 [KuaiFormer](../cards/kuaiformer.md) 把用户侧换成 Transformer。论文明确说它是新增的一路，与协同过滤、图召回、多兴趣召回等并存。快手另一篇论文处理多路之间的配额分配，按用户动态决定每一路取多少条。
 
-到 2026 年，工业界的召回仍是多路并存，双塔被不断升级，没有被取代。<Badge type="warning" text="判断" />
+到 2026 年，工业界的召回仍是多路并存，双塔被不断升级，没有被取代。抖音换掉的是索引，论文说它的召回阶段有上百路同时在线。<Badge type="warning" text="判断" />
 
 变化在于召回的目标。阿里展示广告的 [BAR][bar] 让召回直接预估点击率与出价的乘积。这一路只占召回总量的 10%，却贡献了一半以上的最终曝光，收入提升 4.32%。快手广告的 [LCRON](../cards/lcron.md) 把召回和粗排放在一起训练，收入提升 4.1%，转化提升 1.6%。
 
@@ -163,7 +175,7 @@ $$
 | 协同过滤 | Swing | 仍是多路中的一路 |
 | 双塔向量检索 | YouTube DNN、EBR | 主力，持续升级 |
 | 多兴趣 | MIND、KuaiFormer | 常见的一路 |
-| 树与结构化索引 | TDM、Deep Retrieval | 近年少见新部署 |
+| 树、图与量化索引 | TDM、NANN、Streaming VQ | 仍有新的部署，抖音的主要召回已经换成量化索引 |
 | 带价值的广告召回 | BAR | 广告场景的新方向 |
 
 **自测**
@@ -189,6 +201,9 @@ $$
 - [EBR][ebr]：Embedding-based Retrieval in Facebook Search，KDD 2020
 - [Deep Retrieval][dr]：Learning A Retrievable Structure for Large-Scale Recommendations，arXiv 2020
 - [Swing][swing]：Large Scale Product Graph Construction for Recommendation in E-commerce，arXiv 2020
+- [NANN][nann]：Approximate Nearest Neighbor Search under Neural Similarity Metric for Large-Scale Recommendation，阿里，arXiv 2022
+- [Trinity][trinity-dy]：Syncretizing Multi-/Long-tail/Long-term Interests All in One，抖音，arXiv 2024
+- [Streaming VQ][svq]：Real-time Indexing for Large-scale Recommendation by Streaming Vector Quantization Retriever，字节，arXiv 2025
 - [RecFlow][recflow]：An Industrial Full Flow Recommendation Dataset，ICLR 2025
 - [KuaiFormer][kuaiformer]：Transformer-Based Retrieval at Kuaishou，arXiv 2024
 - [LCRON][lcron]：Learning Cascade Ranking as One Network，ICML 2025
@@ -212,3 +227,6 @@ $$
 [mpformer]: https://arxiv.org/abs/2508.20400
 [bar]: https://arxiv.org/abs/2508.05206
 [andromeda]: https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/
+[nann]: https://arxiv.org/abs/2202.10226
+[trinity-dy]: https://arxiv.org/abs/2402.02842
+[svq]: https://arxiv.org/abs/2501.08695

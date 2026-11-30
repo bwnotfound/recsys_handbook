@@ -115,6 +115,10 @@ Netflix 的 [GenRec][genrec] 是公开资料里最完整的一次尝试。用户
 
 学术界更早的工作，如 P5 和 TALLRec，探索了用语言模型统一各种推荐任务，没有工业部署的证据。
 
+### 生成之前先推理
+
+2025 年起有工作让生成式推荐模型在给出结果之前先写出一段推理。快手的 [OneRec-Think][think] 把推理放在离线：推理的路径和结果的前两个 token 由完整的模型事先生成并缓存，线上只解码最后一个 token。1.29% 流量、一周的实验里停留时长 +0.159%，对照组论文只说是线上的模型。阿里的 [REG4Rec][reg4rec] 在一个广告平台上报告广告收入 +5.60%，实验只有 5 天，对照组基于 SASRec。这个方向公开的线上证据目前只有这两条。
+
 ### 对话式推荐
 
 Spotify 的[对话式推荐助手][spotify]有两周、约 1500 万用户的线上数据，额外收听提升 14%。它的局限是对话超过四轮以后效果下降，成本没有披露。
@@ -168,6 +172,8 @@ LLM 给精排提供三样东西：物品或用户的向量，由文本转成的�
 - [KAR][kar]：Towards Open-World Recommendation with Knowledge Augmentation from Large Language Models，华为，arXiv 2023
 - [NoteLLM][notellm]，小红书，WWW 2024
 - [LEARN][learn]，快手，AAAI 2025
+- [REG4Rec][reg4rec]，阿里，arXiv 2025
+- [OneRec-Think][think]，快手，arXiv 2025
 - [Improving Pinterest Search Relevance Using Large Language Models][pinterest]，CIKM 2024 研讨会
 - [LLaTTE][llatte]，Meta，arXiv 2026
 - [Taiji][taiji]，快手，arXiv 2026
@@ -187,3 +193,5 @@ LLM 给精排提供三样东西：物品或用户的向量，由文本转成的�
 [genrec]: https://arxiv.org/abs/2608.10257
 [yan]: https://eugeneyan.com/writing/recsys-llm
 [spotify]: https://research.atspotify.com/2026/9/bootstrapping-conversational-recommendation-agents-at-spotify-synthetic-data-generation-and-self-improvement-loops
+[reg4rec]: https://arxiv.org/abs/2508.15308
+[think]: https://arxiv.org/abs/2510.11639

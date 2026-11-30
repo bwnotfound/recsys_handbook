@@ -84,9 +84,16 @@ milestones:
 | 第三代 | 双塔内积 | 用户和物品的向量提前算好，线上只做内积 |
 | 第四代 | 带交叉特征的轻量网络 | 在算力预算内挑选特征和结构 |
 
+粗排和精排的差别首先是一笔算力的账。假设两级各有十几毫秒，粗排要给一万个候选打分，精排只给五百个，精排在每个候选上能用的计算量就是粗排的二十倍。
+
 双塔内积的问题是用户和物品之间没有交叉特征。COLD 允许任意的网络结构，靠筛选特征和工程优化把成本压进预算。代价很明显：每秒能处理的请求从 6 万以上降到 6700，时延从 2 毫秒升到 9.3 毫秒。收益是 CTR 提升 6.1%。
 
 特征的筛选可以自动化。[FSCD](../cards/fscd.md) 给每个特征定义计算成本，在训练中学习保留哪些特征，成本高的特征更容易被去掉。
+
+也可以保留双塔的线上成本，换一种方式补上交叉。
+
+- 淘宝的 [TARQ][tarq] 让粗排近似 [target attention](../cards/target-attention.md)。训练时用完整的 target attention 作教师。物品事先用残差量化编成几个码字，码本一共 8 层，每层 16 个向量。线上每次请求用这 128 个码本向量对用户的行为序列做一次注意力，每个候选再按自己的码字取出结果、合并、与物品向量算相似度。注意力部分的计算量与候选数无关。对照组是线上的双塔，8 天的实验里点击率 +0.57%，转化率 +4.59%，成交额 +7.57%。论文没有给出时延，点击率和成交额的 p 值分别是 0.0498 和 0.0356，刚过显著的门槛。
+- Pinterest 搜索的 [InteractRank][interactrank] 保留双塔，在内积之外加入按历史统计的查询与物品的互动特征。线上的互动指标比纯双塔高 3.7%。这是搜索场景，交叉特征来自查询词。
 
 ::: details 延伸：美团搜索粗排各项改动的实测效果
 美团的[实践文章][meituan]是公开资料里记录最完整的。粗排的五代演进是：2016 年人工加权，2017 年逻辑回归，2018 年双塔，2019 年把双塔分数作为特征输入树模型，2020 年起用端到端的网络。文章提到，直接在粗排引入交叉特征满足不了时延要求。
@@ -180,8 +187,10 @@ COPR 还指出，在广告场景里直接对齐分数，误差会被出价放大
 - [ASMOL][asmol]：Rethinking the Role of Pre-ranking in Large-scale E-Commerce Searching System，arXiv 2023
 - [COPR][copr]：Consistency-Oriented Pre-Ranking for Online Advertising，CIKM 2023
 - [HCCP][hccp]，京东，WWW 2025
+- [InteractRank][interactrank]，Pinterest，WWW 2025
 - [LCRON][lcron]：Learning Cascade Ranking as One Network，ICML 2025
 - [UniR²][unir2]，快手，arXiv 2026
+- [TARQ][tarq]：Equip Pre-ranking with Target Attention by Residual Quantization，淘宝，SIGIR 2026
 
 文章：
 
@@ -196,3 +205,5 @@ COPR 还指出，在广告场景里直接对齐分数，误差会被出价放大
 [lcron]: https://arxiv.org/abs/2503.09492
 [unir2]: https://arxiv.org/abs/2607.24439
 [meituan]: https://tech.meituan.com/2022/08/11/coarse-ranking-exploration-practice.html
+[interactrank]: https://arxiv.org/abs/2504.06609
+[tarq]: https://arxiv.org/abs/2509.16931

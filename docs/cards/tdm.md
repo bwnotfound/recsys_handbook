@@ -64,4 +64,4 @@ $$
 
 作者称线上结果只是初步的，并把更精细的树学习列为后续方向。线上对比的基线是混合逻辑回归，而不是 item-CF 或 YouTube DNN。
 
-字节的 Deep Retrieval 沿着结构化索引的路线，见[召回一节](../pipeline/retrieval.md)。该节指出树和结构化索引在近年公开资料里少见新的部署。
+字节的 Deep Retrieval 沿着结构化索引的路线。阿里 2022 年的 NANN 在淘宝展示广告替换了 TDM 这一路，改在物品的相似图上游走，相对 TDM 点击率最高 +2.4%。字节 2025 年的 Streaming VQ 把抖音主要几路召回的索引换成了实时更新的量化索引。见[召回一节](../pipeline/retrieval.md)。

@@ -63,8 +63,8 @@ milestones:
 ::: tip 本章要点
 - 广告的排序分是预期收入：出价乘以预估的点击率和转化率，再加上对用户体验的考虑。预估值直接换算成钱，所以校准是硬要求。
 - 预估模型之外还有一个控制回路，负责预算的消耗节奏和自动出价。线上的转化成本由模型、出价、预算和拍卖共同决定。
-- 转化发生在平台以外，要靠广告主回传，还受隐私政策限制。供给方是广告主，新广告的冷启动成本有一部分由平台的学习期机制承担。
-- 这一章只写广告比内容推荐多出来的环节。拍卖和计费的机制设计不展开。
+- 转化发生在平台以外，要靠广告主回传，还受隐私政策限制。供给方是广告主，新广告有一段效果不稳定的学习期。
+- 这一章只写广告比内容推荐多出来的环节。拍卖、计费和出价的基本知识放在两篇延伸专题里。
 :::
 
 ## 场景的特点
@@ -104,23 +104,29 @@ $$
 
 各平台还会加上广告质量或用户体验的项，具体形式和权重没有公开。上面的式子是投放教程里的通用写法，我没有找到哪一家平台的官方文档给出完全相同的公式。
 
-广告主按转化出价，平台通常在点击或曝光上扣费。按点击扣费时，简化地看，每次点击扣 $b\times\hat p_{\text{cvr}}$，上面的例子里是 2.5 元。如果转化率被高估了 20%，预估成 6%，每次点击就扣 3 元。真实的转化率仍是 5%，广告主实际为每个转化付出 60 元，比目标高 20%。预估偏多少，成本就偏多少。广告对校准的要求由此而来，见 [2.9 节](../ranking/calibration.md)和[校准误差的业务后果](../ranking/notes/calibration-business.md)。
+广告主按转化出价，平台通常在点击或曝光上扣费，中间要做一次折算：每次点击的出价是 $b\times\hat p_{\text{cvr}}$，上面的例子里是 2.5 元。出价不等于扣费。实际扣多少由拍卖规则决定，按次高价扣费时通常低于出价，见[拍卖与计费的最小必要知识](./notes/auction-basics.md)。
 
-公开资料里最早的版本是淘宝 2017 年的 [oCPC][ocpc]。广告主仍然按点击出价 $b$。平台根据这次请求的预估转化率与该计划平均转化率的比值，在 $[b(1-r),\,b(1+r)]$ 的范围内调价，实验里 $r$ 取 0.4。排序仍然按出价乘以点击率。论文报告的线上实验里，千次展示收入 +6.6%，广告主的投入产出比 +2.1%，对照组是固定出价。之后各家把优化的目标推到更深的转化上，统称 oCPX。
+预估的偏差通过出价传到成本。如果转化率被高估了 20%，预估成 6%，出价变成 3 元。在按出价扣费、赢到的流量不变的简化情形下，真实的转化率仍是 5%，广告主为每个转化付出 60 元，比目标高 20%。实际情况要看出价变高以后多赢了哪些流量：成本可能不变，也可能涨得比 20% 多。广告对校准的要求由此而来，见 [2.9 节](../ranking/calibration.md)。[校准误差的业务后果](../ranking/notes/calibration-business.md)里有一个按次高价扣费的例子。
+
+公开资料里最早的版本是淘宝 2017 年的 [oCPC][ocpc]。广告主仍然按点击出价 $b$。平台比较这次流量的预估转化率与该广告的平均转化率：高于平均时出价可以上调，最多到 $b(1+r)$；低于平均时可以下调，最低到 $b(1-r)$。在这个范围内，平台再按兼顾成交额的指标确定最终的出价，排序仍然按出价乘以点击率。线上实验用 30% 的流量，$r$ 取 0.4，对照组不做出价优化：千次展示收入 +6.6%，广告主的投入产出比 +2.1%，点击率 −1.3%。之后各家把优化的目标推到更深的转化上，统称 oCPX。
 
 ## 预算与出价
 
-每个广告计划有日预算。平台要让预算在一天里比较均匀地花完，同时让转化成本接近广告主的目标。这件事由一个独立于预估模型的控制回路来做，通常叫预算控制（pacing）和自动出价。
+每个广告计划有日预算。平台要让预算按计划的节奏花完，通常跟随一天里流量的分布，同时让转化成本接近广告主的目标。这件事由一个独立于预估模型的控制回路来做，通常叫预算控制（pacing）和自动出价。
 
-常见的做法是 PID 这类反馈控制器：每隔一小段时间，比较实际消耗与计划消耗、实际成本与目标成本，据此调整一个出价系数。LinkedIn 2014 年和 Yahoo 2015 年的两篇论文是这个方向的早期工作，我只读到了它们的摘要。
+LinkedIn 2014 年和 Yahoo 2015 年的两篇论文是预算平滑的早期工作，我只读到了它们的摘要。把它做成反馈控制的早期公开工作是 2016 年的一篇[论文][fbctrl]：每隔一小段时间比较实际的指标与目标，用 PID 控制器调整出价。摘要说它已经部署在一个商业竞价平台上。控制器调的是一个出价系数，出价等于预估的价值乘以这个系数。这个形式的来历见[自动出价的最小必要知识](./notes/bidding-basics.md)。
 
-近两年公开的工作是在控制器上做改进，控制器本身没有被替换。
+近两年公开的工作有两个方向。一个方向是改进控制器。
 
 - Snap 2025 年的[论文][snap]针对小预算的计划，设计了带滞回的分桶控制加比例反馈。真实拍卖环境的实验里，消耗偏差降低 13%，出价系数的波动降低 54%。
 - Pinterest 2026 年的 [RLBP][rlbp] 保留 PID 做高频的出价调整，用强化学习每天为每个计划选一组 PID 参数。摘要说线上的单次点击成本显著下降，收入没有下降，全量以后两个月与保留的对照组相比成本持续更低。摘要没有给出具体数字。
-- 阿里妈妈的 [AIGB-Pearl][aigb] 用生成式模型直接规划出价序列，再用一个轨迹评估器做离线的策略改进。
+另一个方向是用学出来的策略代替控制器。
 
-对做预估模型的人，这一层的含义是：转化成本这类线上指标同时受模型、出价、预算和拍卖影响，离线指标变好不一定能传到线上。
+- 阿里的 [DiffBid][diffbid] 用条件扩散模型生成整段投放的轨迹，再反推每一步的出价。线上成交额 +2.81%，投入产出比 +3.36%。
+- [AIGB-Pearl][aigb] 在它的基础上加了一个轨迹评估器，让生成模型朝评估分数高的方向改进。淘宝线上 19 天的实验里，成交额相对 DiffBid +3.00%。
+- 快手的 [OneBid][onebid] 用一个模型覆盖多种转化目标的出价，摘要说已经全量部署。
+
+对做预估模型的人，这一层的含义是：转化成本这类线上指标同时受模型、出价、预算和拍卖影响，离线指标变好不一定能传到线上。2026 年的一篇理论[论文][mono]给了形式化的说明。它把“模型变好”定义为把用户分得更细并且每一组都校准，结论是只有在按出价扣费、广告主设目标成本、没有预算约束的条件下，这样的改进才保证平台收入不下降。按次高价扣费或者有预算约束时，都能构造出收入下降的例子。论文只有理论分析，没有线上实验。
 
 ::: info 说明
 Pinterest 有一篇工程博客讲过这样的案例：粗排的转化模型离线指标明显变好，线上的转化成本没有改善，查出的主要原因是线上缺少训练时用到的几个重要特征。这篇博客我没能打开，内容来自转述。特征不一致的排查见 [3.3 节](../data-training/consistency.md)。
@@ -136,7 +142,7 @@ Twitter 2022 年的[论文][privacy]讨论了这种条件下怎样训练转化�
 
 ## 新广告与学习期
 
-新的广告计划没有历史数据，预估不准，成本容易偏离目标。平台普遍设有学习期，在这段时间里放宽对成本的要求，有的平台对超出目标的部分做赔付。这相当于平台承担了一部分探索成本。学习期的一般说明见 [5.5 节](../evaluation/explore-coldstart.md)。各平台退出学习期的具体条件，我只看到投放教程里的转述，规则也常有变动，这里不列数字。
+新的广告计划没有历史数据，预估不准，成本容易偏离目标。平台普遍设有学习期，这段时间里系统还在探索，效果和成本都不稳定。据投放教程的说法，国内有的平台对学习期内超出目标的成本做赔付，这相当于平台承担了一部分探索成本。学习期的一般说明见 [5.5 节](../evaluation/explore-coldstart.md)。各平台退出学习期的条件和赔付的规则，我只看到转述，也常有变动，这里不列数字。
 
 模型一侧的做法是给新广告一个可用的初始表示。2019 年的 [Meta-Embedding][metaemb] 用广告的属性生成新 ID 的初始 Embedding，是常用的基线。小红书 2026 年的 IDProxy 用多模态大模型为新内容生成代理向量，同时用在内容推荐和展示广告上，见 [5.5 节](../evaluation/explore-coldstart.md)。
 
@@ -188,7 +194,7 @@ ShareChat 的[论文][adload]把“这一次请求放几条广告”建成上下
 | 对预估值的要求 | 排序准 | 排序准，数值也准 |
 | 模型之外的控制 | 融合权重、多样性规则 | 预算控制、自动出价、拍卖 |
 | 标签 | 在平台内产生 | 转化在平台外，受隐私限制 |
-| 冷启动 | 给新内容探索流量 | 学习期，平台承担一部分成本 |
+| 冷启动 | 给新内容探索流量 | 学习期，有的平台承担一部分成本 |
 | 在页面里的位置 | 页面的主体 | 插在自然内容之间，受负载限制 |
 
 **自测**
@@ -198,7 +204,7 @@ ShareChat 的[论文][adload]把“这一次请求放几条广告”建成上下
 3. 为什么评估广告负载需要长期实验？
 
 ::: details 参考答案
-1. 按点击扣费时，每次点击的扣费等于出价乘以预估转化率，高估 20% 就多扣 20%。真实转化率不变，每个转化的实际成本比目标高 20%。
+1. 折算到每次点击的出价等于目标成本乘以预估转化率，高估 20% 出价就高 20%。按出价扣费、赢到的流量不变时，每个转化的成本比目标高 20%。按次高价扣费时要看多赢了哪些流量，成本可能不变，也可能涨得更多。
 2. 线上与训练时的特征是否一致；出价和预算控制的回路是否抵消了模型的变化；拍卖和计费的影响。
 3. 用户对广告变多的反应是逐渐显现的。Pandora 的实验里，21 个月测得的敏感度是一个月实验估计值的三倍，短期实验会低估代价。
 :::
@@ -209,20 +215,25 @@ ShareChat 的[论文][adload]把“这一次请求放几条广告”建成上下
 
 - [Budget Pacing for Targeted Online Advertisements at LinkedIn][li-pacing]，LinkedIn，KDD 2014
 - [Smart Pacing for Effective Online Ad Campaign Optimization][smart]，Yahoo，KDD 2015
+- [Feedback Control of Real-Time Display Advertising][fbctrl]，WSDM 2016
 - [Optimized Cost per Click in Taobao Display Advertising][ocpc]，阿里，KDD 2017
 - [Warm Up Cold-start Advertisements][metaemb]，中科院计算所等，SIGIR 2019
 - [Challenges and Approaches to Privacy Preserving Post-click Conversion Prediction][privacy]，Twitter，arXiv 2022
 - [Ad-load Balancing via Off-policy Learning in a Content Marketplace][adload]，ShareChat，WSDM 2024
+- [AIGB: Generative Auto-bidding via Conditional Diffusion Modeling][diffbid]，阿里，KDD 2024
 - [Measuring Consumer Sensitivity to Audio Advertising][pandora]，Pandora，arXiv 2024
 - [Feedback Control for Small Budget Pacing][snap]，Snap，arXiv 2025
 - [AIGB-Pearl][aigb]，阿里妈妈，arXiv 2025
 - [Meta Lattice][lattice]，Meta，KDD 2026
+- [Model Monotonicity in Autobidding Auctions][mono]，ICML 2026
+- [OneBid][onebid]，快手，arXiv 2026
 - [RLBP][rlbp]，Pinterest，arXiv 2026
 
 文章：
 
 - Engineering at Meta，[Meta Andromeda][andromeda]，2024 年。广告召回的规模和索引结构。
 - Apple，[What's new with SKAdNetwork][skan]，WWDC 2022。人群规模分档和粗细两种转化值讲得很清楚。
+- Luke look 广告算法，[智能出价 06：预估误差怎样传到成本][luke06]，2026 年。出价、扣费和成本三者的区别讲得清楚。
 
 [li-pacing]: http://www0.cs.ucl.ac.uk/staff/w.zhang/rtb-papers/linkedin-pacing.pdf
 [smart]: https://arxiv.org/abs/1506.05851
@@ -237,3 +248,8 @@ ShareChat 的[论文][adload]把“这一次请求放几条广告”建成上下
 [rlbp]: https://arxiv.org/abs/2610.33248
 [andromeda]: https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/
 [skan]: https://developer.apple.com/videos/play/wwdc2022/10038/
+[fbctrl]: https://arxiv.org/abs/1603.01055
+[diffbid]: https://arxiv.org/abs/2405.16141
+[mono]: https://arxiv.org/abs/2605.31036
+[onebid]: https://arxiv.org/abs/2609.21550
+[luke06]: https://mp.weixin.qq.com/s/97JsJ1yfMpvlzLHLeolx3w

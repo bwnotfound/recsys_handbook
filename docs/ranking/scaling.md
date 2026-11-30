@@ -57,6 +57,13 @@ milestones:
     adoption: deployed
     key: true
   - year: 2026
+    name: ULTRA-HSTU
+    org: Meta
+    venue: arXiv
+    link: https://arxiv.org/abs/2602.16986
+    summary: HSTU 的下一代。物品与动作合成一个 token，注意力改成稀疏形式，后面的层只处理最近的一段序列。全量上线。
+    adoption: deployed
+  - year: 2026
     name: Kunlun
     org: Meta
     venue: arXiv
@@ -135,6 +142,8 @@ Meta 在 2024 年的两篇论文分别从特征交叉和序列两个方向证明
 :::
 
 美团的 [MTGR](../cards/mtgr.md) 说明了特征不能丢。它采用 HSTU 的主干，同时保留原有模型里人工统计的特征，例如用户对当前候选的历史点击率。论文在小规模版本上做了消融，去掉这类特征后效果低于原有模型。MTGR 的单样本计算量是原模型的 65 倍，靠按用户压缩样本，训练成本持平，推理成本下降 12%，在美团外卖主流量上线。
+
+HSTU 在 Meta 也有了下一代。2026 年的 [ULTRA-HSTU][ultrahstu] 把物品和动作合成一个 token，注意力改成稀疏的形式，后面的层只处理最近的一段序列。线上的 HSTU 已经升级成它，18 层，序列长度 1.6 万。按论文定义的 scaling 效率，训练是原来的 5 倍，推理是 21 倍，线上的消费和互动指标提升 4% 到 8%。细节见 [HSTU](../cards/hstu.md) 卡片的后续部分。小红书的 [GenRank](../cards/genrank.md) 更早做了同样的合并，并用实验说明生成式排序的收益主要来自结构，与样本怎样组织关系不大。
 
 ### 统一主干：OneTrans 与 Kunlun（2025–2026）
 
@@ -261,6 +270,7 @@ LLaTTE 提出语义特征是模型加大后仍有收益的前提。这个结论�
 - [Wukong][wukong]：Towards a Scaling Law for Large-Scale Recommendation，ICML 2024
 - [ExFM][exfm]：External Large Foundation Model，WWW 2025
 - [MTGR][mtgr]：Industrial-Scale Generative Recommendation Framework in Meituan，CIKM 2025
+- [ULTRA-HSTU][ultrahstu]：Bending the Scaling Law Curve in Large-Scale Recommendation Systems，Meta，arXiv 2026
 - [RankMixer][rankmixer]：Scaling Up Ranking Models in Industrial Recommenders，CIKM 2025
 - [OneTrans][onetrans]：Unified Feature Interaction and Sequence Modeling with One Transformer in Industrial Recommender，WWW 2026
 - [Foundation-Expert][fe]：Realizing Scaling Laws in Recommender Systems，arXiv 2025
@@ -297,3 +307,4 @@ LLaTTE 提出语义特征是模型加大后仍有收益的前提。这个结论�
 [ps]: https://arxiv.org/abs/2610.23453
 [shangou]: https://news.qq.com/rain/a/20260716A02VWW00
 [gem]: https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/
+[ultrahstu]: https://arxiv.org/abs/2602.16986

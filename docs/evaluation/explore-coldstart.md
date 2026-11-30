@@ -117,7 +117,7 @@ Google 的论文说明了为什么常规的 A/B 实验测不出探索的价值�
 快手 2025 年发表过冷启动系统的论文，描述了这两层机制，我没能读到全文。各平台具体的保量数字没有可核实的公开来源。
 
 ::: details 延伸：生成式推荐对冷启动的影响
-快手 [OneRec-V2](../cards/onerec.md) 的技术报告里有一组线上实验，冷启动视频的播放量下降了 36.7% 到 44.7%。作者说这个问题需要认真对待，没有给出原因和对策。见 [6.2 节](../generative/end-to-end.md)。
+快手 [OneRec-V2](../cards/onerec.md) 的技术报告里有一组线上实验，冷启动视频的播放量下降了 36.7% 到 44.7%。作者说这个问题需要认真对待，没有给出原因和对策。见 [6.2 节](../generative/end-to-end.md)。2026 年 7 月的 [Multi-Decoder OneRec][mdonerec] 给每个目标加一个独立的解码分支，按配额合并各个分支的结果，线上新内容冷启动的指标 +2.09%。它的对照组是单解码器的 OneRec，不能与上面的数字直接比较。
 
 级联的系统里，冷启动靠独立的召回通道和流量规则保证。换成一个模型端到端生成以后，这些机制需要重新设计。
 :::
@@ -183,6 +183,7 @@ Google 的论文说明了为什么常规的 A/B 实验测不出探索的价值�
 - [Online Matching: A Real-time Bandit System for Large-scale Recommendations][om]，YouTube，RecSys 2023
 - [IDProxy][idproxy]，小红书，RecSys 2026
 - [PinEqualizer: Full Funnel Content Exploration and Debiasing System at Pinterest][pineq]，KDD 2026
+- [Multi-Decoder OneRec][mdonerec]，快手，arXiv 2026
 
 文章：
 
@@ -197,3 +198,4 @@ Google 的论文说明了为什么常规的 A/B 实验测不出探索的价值�
 [idproxy]: https://arxiv.org/abs/2603.01590
 [pineq]: https://arxiv.org/abs/2607.22518
 [gads]: https://support.google.com/google-ads/answer/13020501
+[mdonerec]: https://arxiv.org/abs/2607.26500

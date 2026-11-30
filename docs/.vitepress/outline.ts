@@ -468,6 +468,10 @@ export const parts: Part[] = [
         summary: '广告比内容推荐多出来的环节：出价与计费、预算与节奏、归因与回传、广告负载。',
         depth: 'broad',
         status: 'draft',
+        notes: [
+          { slug: 'auction-basics', title: '拍卖与计费的最小必要知识' },
+          { slug: 'bidding-basics', title: '自动出价的最小必要知识' },
+        ],
       },
       {
         slug: 'push',

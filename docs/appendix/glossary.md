@@ -111,9 +111,11 @@ title: 术语表
 | 术语 | 英文 | 解释 | 详见 |
 |---|---|---|---|
 | 预算控制 | budget pacing | 让广告计划的预算在一天里按计划的节奏消耗 | [7.7](../scenarios/ads.md) |
+| 广义二价 | generalized second price, GSP | 按出价乘以预估值排序，赢家付刚好压过下一名的价格 | [拍卖与计费](../scenarios/notes/auction-basics.md) |
+| 自动出价 | auto-bidding | 广告主给出预算和目标成本，平台替它逐次决定出价 | [7.7](../scenarios/ads.md)、[自动出价](../scenarios/notes/bidding-basics.md) |
 | oCPX | optimized cost per X | 广告主按转化出价或设定目标成本，平台按预估转化率逐次调价 | [7.7](../scenarios/ads.md) |
 | 广告负载 | ad load | 每屏或每次会话展示的广告数量 | [7.7](../scenarios/ads.md)、[1.3](../pipeline/re-ranking.md) |
-| 学习期 | learning phase | 新广告计划数据不足时，平台放宽成本要求的一段时间 | [5.5](../evaluation/explore-coldstart.md)、[7.7](../scenarios/ads.md) |
+| 学习期 | learning phase | 新建或大幅调整的广告计划数据不足、效果和成本还不稳定的一段时间 | [5.5](../evaluation/explore-coldstart.md)、[7.7](../scenarios/ads.md) |
 | 频次控制 | frequency capping | 限制同一个用户在一段时间内看到同一条广告或收到通知的次数 | [7.7](../scenarios/ads.md)、[7.8](../scenarios/push.md) |
 | 网内、网外 | in-network, out-of-network | 候选来自用户关注的人，或来自关注关系以外 | [7.4](../scenarios/content-feed.md) |
 | 可见性过滤 | visibility filtering | 独立于排序、决定一条内容能不能出现的规则 | [7.4](../scenarios/content-feed.md) |

@@ -45,8 +45,8 @@ milestones:
     org: Google
     venue: WWW 2026
     link: https://arxiv.org/abs/2510.07784
-    summary: YouTube 的生成式召回。编号用内容向量构造，协同信号通过共现的对比损失加入。
-    adoption: emerging
+    summary: YouTube 的生成式召回。编号用内容向量构造，协同信号通过共现的对比损失加入。作为新增的一路上线。
+    adoption: deployed
   - year: 2026
     name: Snapchat 的语义 ID
     org: Snap
@@ -82,7 +82,9 @@ $$
 
 第一层决定大类，后面每一层在前一层的基础上细分。假如有三层，两个相近的物品可能分别得到 (12, 7, 3) 和 (12, 7, 9)，前两位相同。
 
-得到码本有两种办法。RQ-VAE 把码本和一个自编码器一起训练。残差 K-means 直接对每一层的残差做聚类。Google 的 [TIGER](../cards/tiger.md) 用的是前者，快手的 [QARM](../cards/qarm.md) 和 [OneRec](../cards/onerec.md) 用的是后者。
+用一维的数字可以看清残差的含义。要表示 7.3，第一层码本是 {0, 4, 8}，最近的是 8，残差是 −0.7。第二层码本是 {−1, 0, 1}，最近的是 −1，残差是 0.3。两层合起来表示的是 8 − 1 = 7，编号是 (3, 1)。每加一层，剩下的误差就小一些。
+
+得到码本有两种办法。RQ-VAE 把码本和一个自编码器一起训练。残差 K-means 直接对每一层的残差做聚类。Google 的 [TIGER](../cards/tiger.md) 用的是前者，快手的 [QARM](../cards/qarm.md) 和 [OneRec](../cards/onerec.md) 用的是后者。Snap 开源的 [GRID][grid] 在公开数据集上逐个部件做了消融，其中一条结论是残差 K-means 的推荐效果好于 RQ-VAE。<Badge type="info" text="仅离线" />
 
 ## 时间线
 
@@ -102,7 +104,7 @@ Google 的 [TIGER][tiger] 提出了完整的做法：用文本模型得到物品
 
 快手的 [QARM][qarm] 在量化之前加了一步。先用用户到物品、物品到物品的行为数据做对比学习，把多模态模型的输出对齐到推荐目标上，再对对齐后的向量做量化。[OneRec][onerec] 沿用了这个做法，并报告残差 K-means 的重建误差低于 RQ-VAE，码本的每个码字都被用到。
 
-YouTube 的 [PLUM][plum] 也加入了行为信号，方式是在训练编号时加一个基于共现的对比损失。论文解释了为什么不直接把协同过滤的向量拿来量化：这类向量随物品热度变化，需要频繁重训。
+YouTube 的 [PLUM][plum] 也加入了行为信号，方式是在训练编号时加一个基于共现的对比损失。论文解释了为什么不直接把协同过滤的向量拿来量化：这类向量随物品热度变化，需要频繁重训。线上它作为新增的一路召回，对照组是给原来最好的一路增加同样的配额：短视频的点击率 +4.96%，长视频的观看次数 +0.80%。模型每次激活约 9 亿参数，总参数约 42 亿。
 
 也有只用内容的做法。[Meta][meta-sid] 用于广告精排的编号只用内容信号，量化模型训练好以后冻结，新广告创建时直接算出编号。Spotify 用于播客召回的编号同样只用内容，理由是协同向量要有足够的交互量才稳定。
 
@@ -167,6 +169,7 @@ YouTube 的 [PLUM][plum] 也加入了行为信号，方式是在训练编号时�
 - [QARM][qarm]：Quantitative Alignment Multi-Modal Recommendation at Kuaishou，arXiv 2024
 - [Enhancing Embedding Representation Stability in Recommendation Systems with Semantic ID][meta-sid]，Meta，RecSys 2025
 - [OneRec Technical Report][onerec]，快手，arXiv 2025
+- [GRID][grid]：Generative Recommendation with Semantic IDs: A Practitioner's Handbook，Snap，arXiv 2025
 - [FORGE][forge]：Forming Semantic Identifiers for Generative Retrieval in Industrial Datasets，KDD 2026
 - [PLUM][plum]：Adapting Pre-trained Language Models for Industrial-scale Generative Recommendations，WWW 2026
 - [QuaSID][quasid]：Qualification-Aware Semantic ID Learning for Recommendation at Industrial Scale，快手，arXiv 2026
@@ -191,3 +194,4 @@ YouTube 的 [PLUM][plum] 也加入了行为信号，方式是在训练编号时�
 [ks-dynamic]: https://arxiv.org/abs/2608.21012
 [repro]: https://arxiv.org/abs/2609.24430
 [yan]: https://eugeneyan.com/writing/semantic-ids
+[grid]: https://arxiv.org/abs/2507.22224
