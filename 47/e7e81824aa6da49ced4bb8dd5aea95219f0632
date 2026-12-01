@@ -1,0 +1,173 @@
+README.md
+  s_a8ae89c5809b7b::t_6941c63d053271 5,15
+docs/.vitepress/outline.ts
+  s_a8ae89c5809b7b::t_80e893c6d3caeb 174-175,185-192
+docs/appendix/changelog.md
+  s_a8ae89c5809b7b::t_b4738c753d468e 38,47,51-53,58-60,125,128,132-134
+docs/appendix/glossary.md
+  s_a8ae89c5809b7b::t_610f9a729eb3b9 28-29,50,53-54,61-62,66-67,70-72,78,80,91,111,116
+docs/cards/aitm.md
+  s_a8ae89c5809b7b::t_7d8d173876dca2 72
+docs/cards/batchrl-mtf.md
+  s_a8ae89c5809b7b::t_246208372ab72c 17
+docs/cards/ecad.md
+  s_a8ae89c5809b7b::t_1398d9fdc3df65 69
+docs/cards/esmm.md
+  s_a8ae89c5809b7b::t_22ca03b9d39199 17
+docs/cards/isotonic-regression.md
+  s_a8ae89c5809b7b::t_cc3da68c59eb1e 37
+docs/cards/negative-sampling-correction.md
+  s_a8ae89c5809b7b::t_93d84741d10d38 38
+docs/cards/pantheon.md
+  s_a8ae89c5809b7b::t_131acd843e1854 18
+docs/cards/youtube-dnn.md
+  s_a8ae89c5809b7b::t_55fbbf8608bde4 88
+docs/data-training/consistency.md
+  s_a8ae89c5809b7b::t_8f873156915b0a 76,168
+docs/data-training/data-quality.md
+  s_a8ae89c5809b7b::t_ea0c0f7dc731e6 112,152
+docs/data-training/feature-production.md
+  s_a8ae89c5809b7b::t_4f3d9304e494d0 108,149
+docs/data-training/notes/data-window.md
+  s_a8ae89c5809b7b::t_2502ebc7e8e66e 62
+docs/data-training/online-learning.md
+  s_a8ae89c5809b7b::t_4b7ca4b8f15875 156
+docs/data-training/samples.md
+  s_a8ae89c5809b7b::t_8248fb27824657 77,103,115,144
+docs/evaluation/ab-testing.md
+  s_a8ae89c5809b7b::t_4bdc178401ede1 148
+docs/evaluation/bias.md
+  s_a8ae89c5809b7b::t_7415c8233dc28c 83,147
+docs/evaluation/explore-coldstart.md
+  s_a8ae89c5809b7b::t_36a7b45e0b49d8 143
+docs/evaluation/metric-gap.md
+  s_a8ae89c5809b7b::t_f6a67ed22d5788 19,23-24
+docs/evaluation/offline-eval.md
+  s_a8ae89c5809b7b::t_dffdc12ac82336 77,148
+docs/generative/llm4rec.md
+  s_a8ae89c5809b7b::t_3ac69229b9d18c 110
+docs/generative/reality-check.md
+  s_a8ae89c5809b7b::t_0431d0c6428ce5 10,23,26,51,74
+docs/generative/semantic-id.md
+  s_a8ae89c5809b7b::t_e8f33c7055b590 68
+docs/intro/landscape.md
+  s_a8ae89c5809b7b::t_fe3bb91016a398 51,53
+docs/pipeline/retrieval.md
+  s_a8ae89c5809b7b::t_af7c5e845cd806 151
+docs/ranking/basics.md
+  s_a8ae89c5809b7b::t_e3818719d44f25 52,77,79,96-100
+docs/ranking/calibration.md
+  s_a8ae89c5809b7b::t_773ab1454ba73e 80,218
+docs/ranking/conversion.md
+  s_a8ae89c5809b7b::t_63482ea60692ae 211
+docs/ranking/feature-interaction.md
+  s_a8ae89c5809b7b::t_ebb25527f8f088 177
+docs/ranking/features-embedding.md
+  s_a8ae89c5809b7b::t_82c9d6295a27d7 242
+docs/ranking/fusion.md
+  s_a8ae89c5809b7b::t_5e5e1ddc821cde 1-338
+docs/ranking/long-sequence.md
+  s_a8ae89c5809b7b::t_1ffd0e1bd4cb1d 256
+docs/ranking/losses.md
+  s_a8ae89c5809b7b::t_4450d5230c3656 251
+docs/ranking/multi-task.md
+  s_a8ae89c5809b7b::t_5a4221b1deb297 2,55,58,60,151,153,184,192,206,211
+docs/ranking/notes/auto-tuning.md
+  s_a8ae89c5809b7b::t_cbe9f1c9b07a58 10
+docs/ranking/notes/auxiliary-losses.md
+  s_a8ae89c5809b7b::t_7ddd0201a575f8 10
+docs/ranking/notes/baseline-tuning.md
+  s_a8ae89c5809b7b::t_5612610aa08410 10
+docs/ranking/notes/calibration-binning.md
+  s_a8ae89c5809b7b::t_1ee917175916c7 10
+docs/ranking/notes/calibration-breakers.md
+  s_a8ae89c5809b7b::t_c348011e016420 10,45
+docs/ranking/notes/calibration-business.md
+  s_a8ae89c5809b7b::t_4ee1cb1c11362b 10
+docs/ranking/notes/calibration-metrics.md
+  s_a8ae89c5809b7b::t_b741c7def04af6 10
+docs/ranking/notes/candidate-layout.md
+  s_a8ae89c5809b7b::t_6f3ece4f77c30d 10
+docs/ranking/notes/continuous-targets.md
+  s_a8ae89c5809b7b::t_06b5e574c728ad 10
+docs/ranking/notes/conversion-windows.md
+  s_a8ae89c5809b7b::t_d16b6eeb8bf101 10
+docs/ranking/notes/delayed-feedback-losses.md
+  s_a8ae89c5809b7b::t_0ad1bf98a0b128 10
+docs/ranking/notes/distill-upstream.md
+  s_a8ae89c5809b7b::t_8bec6586d45914 10
+docs/ranking/notes/distillation-losses.md
+  s_a8ae89c5809b7b::t_040e936ae81e7d 10
+docs/ranking/notes/esmm-issues.md
+  s_a8ae89c5809b7b::t_d8420fe0e1d91d 10
+docs/ranking/notes/fusion-details.md
+  s_a8ae89c5809b7b::t_2efe54d20e4510 10,42,63
+docs/ranking/notes/imbalance.md
+  s_a8ae89c5809b7b::t_fd62da891995a2 10,35
+docs/ranking/notes/merge-or-split.md
+  s_a8ae89c5809b7b::t_ecf975919ef3fe 10
+docs/ranking/notes/mfu.md
+  s_a8ae89c5809b7b::t_ce17e5f55d6f38 10
+docs/ranking/notes/mid-scale-practice.md
+  s_a8ae89c5809b7b::t_784ddbf9d4b230 10
+docs/ranking/notes/partitioned-norm.md
+  s_a8ae89c5809b7b::t_e3e80238f7df31 10
+docs/ranking/notes/per-token-params.md
+  s_a8ae89c5809b7b::t_7ed5aeb3910d88 48
+docs/ranking/notes/ranking-loss-weights.md
+  s_a8ae89c5809b7b::t_62397b3152f484 10
+docs/ranking/notes/scaling-curves.md
+  s_a8ae89c5809b7b::t_9bc114644e072b 10
+docs/ranking/notes/scenario-injection.md
+  s_a8ae89c5809b7b::t_ec4e56d2af5d25 10
+docs/ranking/notes/scenario-task-structure.md
+  s_a8ae89c5809b7b::t_23f41a3fa12918 10
+docs/ranking/notes/small-scenario-startup.md
+  s_a8ae89c5809b7b::t_9305a8f92ef889 10
+docs/ranking/notes/sparse-and-cancel.md
+  s_a8ae89c5809b7b::t_ff9fb3ba1470ab 10
+docs/ranking/notes/stats-vs-sequence.md
+  s_a8ae89c5809b7b::t_c4babecac178d4 52
+docs/ranking/notes/token-content-time.md
+  s_a8ae89c5809b7b::t_3dc85b6c4d3208 60
+docs/ranking/notes/token-mixing-details.md
+  s_a8ae89c5809b7b::t_b499911013c67c 10,116
+docs/ranking/notes/tuning-pitfalls.md
+  s_a8ae89c5809b7b::t_1647bcbc2dc00e 10
+docs/ranking/playbook.md
+  s_a8ae89c5809b7b::t_66a5d0bff8511c 44,83,98
+docs/ranking/sequence-basics.md
+  s_a8ae89c5809b7b::t_41b32df429558b 172
+docs/scenarios/ads.md
+  s_a8ae89c5809b7b::t_a6f260464368db 109,137,166,169
+docs/scenarios/content-feed.md
+  s_a8ae89c5809b7b::t_81574e44e5a9ce 122-123,126
+docs/scenarios/conversion-feed.md
+  s_a8ae89c5809b7b::t_4d94574a0dc862 45,56,68,78,99,105,113,151-152,155-158
+docs/scenarios/ecommerce.md
+  s_a8ae89c5809b7b::t_619aaf8f214fcb 71,121
+docs/scenarios/local-services.md
+  s_a8ae89c5809b7b::t_25249aa5511a82 103,146,148
+docs/scenarios/scenario-overview.md
+  s_a8ae89c5809b7b::t_dff38cb0124d42 59-62,74
+docs/scenarios/video.md
+  s_a8ae89c5809b7b::t_4126aa2fc79b25 107,191
+docs/systems/training-infra.md
+  s_a8ae89c5809b7b::t_dae78990171241 142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8-2612011236.39",
+  "base_commit_sha": "47e7e81824aa6da49ced4bb8dd5aea95219f0632",
+  "prompts": {},
+  "sessions": {
+    "s_a8ae89c5809b7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7aad0177-e87e-46b8-b252-280c8e838b56",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "bwnotfound <2846131442@qq.com>"
+    }
+  }
+}
