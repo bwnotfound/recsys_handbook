@@ -59,6 +59,7 @@ title: 勘误与修订
 - [2.2](../ranking/features-embedding.md) **改名**为“特征表示与 Embedding”，只讲特征进了模型以后怎样表示。产出、处理和取舍移到第三部分。
 - [2.12](../ranking/scaling.md) 新增“输入怎样变成 token”一节，章首增加与第六部分的分工说明。
 - **延伸专题。** 新增五篇：[统计特征的口径](../data-training/notes/stat-features.md)、[模型产出的特征与版本](../data-training/notes/upstream-features.md)、[各场景的特征](../data-training/notes/scenario-features.md)、[训练数据用多久](../data-training/notes/data-window.md)、[候选的摆放、掩码与样本的组织](../ranking/notes/candidate-layout.md)。
+- **两种新的依据标记。** “经验”标的是从业者之间流传、找不到公开出处的说法。“个案”标的是来自一个完单类 Feed 业务的实验记录，集中写在[一个完单类 Feed 的实践记录](../scenarios/notes/practice-notes.md)里，每条注明可靠程度和适用范围。两种标记的含义见[导读](../intro/how-to-read.md)。
 - **编号引用。** 调整章节顺序以后，正文里的章节编号用 `scripts/renumber_refs.py` 按链接目标统一重算。
 
 ### 调研里没有采用的内容

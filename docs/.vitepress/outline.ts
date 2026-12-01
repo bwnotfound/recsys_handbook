@@ -468,6 +468,7 @@ export const parts: Part[] = [
         summary: '以完单为目标时的建模要点：稀疏转化、延迟反馈、校准与排序公式、点位与位置效应。',
         depth: 'deep',
         status: 'draft',
+        notes: [{ slug: 'practice-notes', title: '一个完单类 Feed 的实践记录' }],
       },
       {
         slug: 'local-services',

@@ -89,6 +89,8 @@ title: 如何使用这本书
 - <Badge type="info" text="仅离线" /> 结论只有离线实验或公开数据集上的结果，没有线上验证。
 - <Badge type="tip" text="共识" /> 业界普遍认可的经验，没有单一的出处。
 - <Badge type="warning" text="判断" /> 作者对公开资料的归纳。
+- <Badge type="danger" text="经验" /> 从业者之间流传的做法或说法，没有找到可以核对的公开出处。它比“共识”弱，可能只在一部分公司成立，数字只有量级。
+- <Badge type="danger" text="个案" /> 来自一个完单类 Feed 业务的实验记录，已经脱敏。多数是离线结果，不少实验只跑了一个随机种子。每条的可靠程度和适用范围见[一个完单类 Feed 的实践记录](../scenarios/notes/practice-notes.md)。
 
 这个领域里，离线有效而线上无效的情况很常见，见 [5.1 节](../evaluation/offline-eval.md)。带“仅离线”标记的结论只能当作线索。表格里的离线结果直接写在单元格里，不另加标记。
 
