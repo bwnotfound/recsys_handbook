@@ -174,7 +174,7 @@ $$
 
 ### 交叉结构成为主干（2024 以后）
 
-[Wukong](../cards/wukong.md) 把 FM 堆叠起来，通过加深加宽来放大模型。[RankMixer](../cards/rankmixer.md) 把特征切成 token，在统一的主干里交互。到这一步，交叉不再是 MLP 旁边的一个辅助模块，它成了模型的主体。这部分在 [2.11 节](./scaling.md)展开。
+[Wukong](../cards/wukong.md) 把 FM 堆叠起来，通过加深加宽来放大模型。[RankMixer](../cards/rankmixer.md) 把特征切成 token，在统一的主干里交互。到这一步，交叉不再是 MLP 旁边的一个辅助模块，它成了模型的主体。这部分在 [2.12 节](./scaling.md)展开。
 
 ::: info 延伸专题
 不同特征使用各自的参数能带来多少收益，见[每个特征独立的参数值多少](./notes/per-token-params.md)。

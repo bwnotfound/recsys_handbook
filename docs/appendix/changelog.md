@@ -35,7 +35,7 @@ title: 勘误与修订
 
 ## 2026-12-01
 
-这一次补了数据方向的内容，并在 2.11 节补了“输入怎样变成 token”。核对原文时发现书里原有的几处说法不准。
+这一次补了数据方向的内容，新开了多目标融合一章，并在讲精排模型做大的一章里补了“输入怎样变成 token”。核对原文时发现书里原有的几处说法不准。
 
 ### 事实表述的更正
 
@@ -44,16 +44,20 @@ title: 勘误与修订
 | [中等规模业务的 scaling 实践记录](../ranking/notes/mid-scale-practice.md)、[RankMixer 一系主干的结构细节与消融](../ranking/notes/token-mixing-details.md) | 混合之后漏掉残差和归一化，AUC 下降 0.2% | 代码里曾经漏掉，补回去以后 AUC 反而下降 0.2% | 淘宝闪购的文章原话是“补回后效果反而下降”，解释是混合以后残差对不齐 |
 | [RankMixer 一系主干的结构细节与消融](../ranking/notes/token-mixing-details.md) | 切分方式的影响小；RankUp 的随机切分比语义分组好约 0.06% | 各家对切法的结论不一致；RankUp 的做法是随机排列后再切，三个任务提升 0.06 到 0.08 个百分点 | OneTrans 说自动切分比人工分组好 0.1% 到 0.3%，淘宝闪购说自动切分最差 |
 | [每个特征独立的参数值多少](../ranking/notes/per-token-params.md) | 公开的 token 数在 16 到 32 之间；RankMixer 按语义分成十几到几十组 | 这个范围只对字节一系成立；RankMixer 没有交代分了多少组 | Wukong、MTGR 的用户画像部分是一个特征一个 token |
-| [2.11](../ranking/scaling.md) | 是否允许所有 token 相互可见，决定了用户侧的计算能不能复用 | 决定能否复用的是历史能不能看见候选，候选之间能否互相看见是另一个问题 | 各家都让候选互不可见，不影响历史部分的复用 |
+| [2.12](../ranking/scaling.md) | 是否允许所有 token 相互可见，决定了用户侧的计算能不能复用 | 决定能否复用的是历史能不能看见候选，候选之间能否互相看见是另一个问题 | 各家都让候选互不可见，不影响历史部分的复用 |
 | [序列的 token 里放什么](../ranking/notes/token-content-time.md) | 不标行为类型的 Transformer 基线让“隐藏”变差 2.33%，加上行为类型以后下降 14.86% | 这是 BST 与 TransAct 两个模型的对比，两者在候选怎样接入上也不同 | 不是只改一项的消融 |
 | [2.2](../ranking/features-embedding.md) | 几家的结论一致：三类统计特征去不掉 | 多数公开结果如此。Airbnb 2026 年的 JourneyFormer 去掉人工统计特征以后线上仍然上涨 | 新的论文 |
 | [4.2](../systems/training-infra.md) | 美团把样本流拆开存放以后，离线样本存储节省八成以上 | 消息队列的存储下降十倍以上来自拆分；节省八成是整套样本治理的结果 | 文章原文 |
+| [多目标融合：公式、搜参与离线评估](../ranking/notes/fusion-details.md)、[2.13](../ranking/playbook.md) | 融合参数的离线评估没有可靠的办法 | 有条件时可以用来缩小搜索范围 | Google 的离线估计与 100 次线上实验的相关系数是 0.82 |
+| [7.4](../scenarios/content-feed.md) | X 公开的融合权重（点赞 0.5、举报 −369） | 这是 2023 年的数值，2026 年底的代码里是 0.708 和 −234，并且对负的总分另有处理 | X 现行的开源代码 |
+| [2.10](../ranking/calibration.md) | 物品推荐里预估值融合时对校准的要求低一些 | 校准偏了，各项在排序分里的实际占比就偏了 | 原来的说法没有依据 |
 
 ### 结构上的调整
 
 - **第三部分从 3 章扩成 7 章。** 新增 [3.1 数据全景](../data-training/data-overview.md)、[3.2 特征的产出与取用](../data-training/feature-production.md)、[3.3 特征的处理与取舍](../data-training/feature-processing.md)、[3.7 数据质量](../data-training/data-quality.md)。原来的 3.1、3.2、3.3 顺延为 3.4、3.5、3.6。本页较早的记录里不带链接的章节编号是当时的编号。
-- **2.2 节改名**为“特征表示与 Embedding”，只讲特征进了模型以后怎样表示。产出、处理和取舍移到第三部分。
-- **2.11 节**新增“输入怎样变成 token”一节，章首增加与第六部分的分工说明。
+- **第二部分新增一章** [2.7 多目标融合](../ranking/fusion.md)，原来是多任务一章末尾的一个小节。[2.6](../ranking/multi-task.md) 改名为“多任务建模”，只讲参数共享和训练时的任务平衡。原来的 2.7 到 2.12 顺延为 2.8 到 2.13。
+- [2.2](../ranking/features-embedding.md) **改名**为“特征表示与 Embedding”，只讲特征进了模型以后怎样表示。产出、处理和取舍移到第三部分。
+- [2.12](../ranking/scaling.md) 新增“输入怎样变成 token”一节，章首增加与第六部分的分工说明。
 - **延伸专题。** 新增五篇：[统计特征的口径](../data-training/notes/stat-features.md)、[模型产出的特征与版本](../data-training/notes/upstream-features.md)、[各场景的特征](../data-training/notes/scenario-features.md)、[训练数据用多久](../data-training/notes/data-window.md)、[候选的摆放、掩码与样本的组织](../ranking/notes/candidate-layout.md)。
 - **编号引用。** 调整章节顺序以后，正文里的章节编号用 `scripts/renumber_refs.py` 按链接目标统一重算。
 
@@ -118,16 +122,16 @@ title: 勘误与修订
 
 | 位置 | 原来的说法 | 现在的说法 | 原因 |
 |---|---|---|---|
-| [2.5](../ranking/long-sequence.md)、[2.11](../ranking/scaling.md) | LLaTTE 让广告转化提升 4.3% | 4.3% 是整套方案多次上线的累计 | 原文的 4.3% 对应两阶段方案整体，不是加长序列单独的收益 |
+| [2.5](../ranking/long-sequence.md)、[2.12](../ranking/scaling.md) | LLaTTE 让广告转化提升 4.3% | 4.3% 是整套方案多次上线的累计 | 原文的 4.3% 对应两阶段方案整体，不是加长序列单独的收益 |
 | [2.5](../ranking/long-sequence.md) | ETA 比两阶段基线 GMV 再提升 3.1% | ETA 相对不用长序列的模型 +9.7%，同样条件下 SIM 是 +6.6% | 3.1 是两个数字之差，两者的基线相同 |
 | [2.5](../ranking/long-sequence.md) | TWIN V2 覆盖的行为达到 $10^6$ | 论文称可以覆盖到 $10^6$，实验数据截断在十万条 | $10^6$ 是方法的上限 |
-| [2.7](../ranking/conversion.md) | DEFER 线上转化率提升 8.5% 和 6% | 补充：对照组是不做持续训练的模型和不做延迟修正的模型 | 容易被读成相对 ES-DFM 的提升 |
+| [2.8](../ranking/conversion.md) | DEFER 线上转化率提升 8.5% 和 6% | 补充：对照组是不做持续训练的模型和不做延迟修正的模型 | 容易被读成相对 ES-DFM 的提升 |
 | [2.4](../ranking/sequence-basics.md) | DIN 不对注意力权重做 softmax | 这是论文的说法，作者公开的代码里做了 softmax | 论文与代码不一致 |
 | [2.6](../ranking/multi-task.md) | Google 的论文系统比较后认为固定权重不差 | 那篇论文的实验是机器翻译和图像任务，没有测推荐 | 结论的适用范围被说大了 |
 | [2.6](../ranking/multi-task.md) | Meta 测试的六种方法平均效果为负 | 只在广告模型上为负，信息流模型上是正的 | 原文分两类模型报告 |
-| [2.3](../ranking/feature-interaction.md)、[2.11](../ranking/scaling.md) | MTGR 证明去掉人工特征后加大模型也补不回来 | 这是作者的推断，消融只在小规模版本上做过 | 论文没有训练去掉特征的大模型 |
-| [2.9](../ranking/calibration.md) | 保序校准不改变 AUC | 全局的保序校准基本不改变预估值的顺序；按分组做时会变 | MBCT 的线上结果显示有影响 |
-| [2.9](../ranking/calibration.md)、[2.12](../ranking/playbook.md) | 同一个模型在曝光样本和全部候选上的校准比是 1.01 和 1.27 | 注明这是粗排阶段的模型 | 原文测的不是精排模型 |
+| [2.3](../ranking/feature-interaction.md)、[2.12](../ranking/scaling.md) | MTGR 证明去掉人工特征后加大模型也补不回来 | 这是作者的推断，消融只在小规模版本上做过 | 论文没有训练去掉特征的大模型 |
+| [2.10](../ranking/calibration.md) | 保序校准不改变 AUC | 全局的保序校准基本不改变预估值的顺序；按分组做时会变 | MBCT 的线上结果显示有影响 |
+| [2.10](../ranking/calibration.md)、[2.13](../ranking/playbook.md) | 同一个模型在曝光样本和全部候选上的校准比是 1.01 和 1.27 | 注明这是粗排阶段的模型 | 原文测的不是精排模型 |
 | [导读](../intro/landscape.md) | COLD 的时延是 10 到 20 毫秒 | 注明这是论文里举例的数字 | 不是实测的线上时延 |
 
 ### 结构上的调整

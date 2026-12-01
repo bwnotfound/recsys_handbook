@@ -15,7 +15,7 @@ prev: [batchrl-mtf]
 
 # Pantheon
 
-Pantheon 是快手团队 2025 年发表的 ensemble sort（多目标融合排序）方案，论文标注为进行中的工作。它在直播推荐里用一个小网络取代手工的融合公式：网络挂在精排模型之后，与精排联合训练，输入精排各任务塔的隐状态，直接输出一个融合分。各目标损失的权重由一个迭代的 Pareto 策略（IPPO）自动搜索。论文称它是第一个在工业推荐里替换整套公式式 ensemble sort 的工作，已全量上线快手直播，服务每天 4 亿用户。背景见 [多任务](../ranking/multi-task.md) 和[融合的细节](../ranking/notes/fusion-details.md)。
+Pantheon 是快手团队 2025 年发表的 ensemble sort（多目标融合排序）方案，论文标注为进行中的工作。它在直播推荐里用一个小网络取代手工的融合公式：网络挂在精排模型之后，与精排联合训练，输入精排各任务塔的隐状态，直接输出一个融合分。各目标损失的权重由一个迭代的 Pareto 策略（IPPO）自动搜索。论文称它是第一个在工业推荐里替换整套公式式 ensemble sort 的工作，已全量上线快手直播，服务每天 4 亿用户。背景见[多目标融合](../ranking/fusion.md)和[融合的细节](../ranking/notes/fusion-details.md)。
 
 ## 要解决的问题
 

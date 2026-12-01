@@ -100,7 +100,7 @@ milestones:
 | 行为序列的筛选 | 按地理块、餐段切分或挑选历史行为 | 饿了么 [FIN](../cards/fin.md)、美团 [CoFARS](../cards/cofars.md) | 点击率 +5.7%、+4.6% |
 | 候选集 | 按位置过滤或生成 | TS-GEAR | 广告收入 +4.2% |
 
-[BASM][basm] 的做法与 [2.8 节](../ranking/multi-scenario.md)的多场景建模相同，把时段和位置的组合看作场景，用它生成参数。
+[BASM][basm] 的做法与 [2.9 节](../ranking/multi-scenario.md)的多场景建模相同，把时段和位置的组合看作场景，用它生成参数。
 
 [FIN][fin] 和 [CoFARS][cofars] 处理长序列。用户的全部历史里，与当前时间、地点相关的只是一部分。FIN 按地理块和餐段把历史切成片段。CoFARS 按上下文挑选子序列，挑选的过程与候选无关，每个请求只算一次。这与 [2.5 节](../ranking/long-sequence.md)按候选的类目检索是同一个思路，检索的条件换成了时空上下文。
 
@@ -143,9 +143,9 @@ milestones:
 
 出行和本地生活业务的 Feed 点位同样受时间和地点影响。用时空上下文筛选行为序列、生成参数，这些做法可以直接试。<Badge type="warning" text="判断" />
 
-以完单为目标时，业务指标建议用未取消的口径，与 Airbnb 的做法一致。下单后取消的预估没有公开的专门工作，可以参考的是电商的退款预估，见 [2.7 节](../ranking/conversion.md)。
+以完单为目标时，业务指标建议用未取消的口径，与 Airbnb 的做法一致。下单后取消的预估没有公开的专门工作，可以参考的是电商的退款预估，见 [2.8 节](../ranking/conversion.md)。
 
-点位流量小时，SwAN 的思路值得参考：从相似的大场景借用表示，见 [2.8 节](../ranking/multi-scenario.md)。
+点位流量小时，SwAN 的思路值得参考：从相似的大场景借用表示，见 [2.9 节](../ranking/multi-scenario.md)。
 
 ## 公开资料的空白
 

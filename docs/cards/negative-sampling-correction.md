@@ -35,4 +35,4 @@ $$
 
 还原只修正预估值的尺度。被丢掉的负样本里的信息找不回来。腾讯的实验显示，采样越激进，即使做了还原和校准，AUC 也越差。采样率取多少要自己测，公开的结果并不一致，见[正负样本不平衡下的损失处理](../ranking/notes/imbalance.md)。
 
-公式出自 Facebook 2014 年的广告点击预估论文，见 [2.9 节](../ranking/calibration.md)。
+公式出自 Facebook 2014 年的广告点击预估论文，见 [2.10 节](../ranking/calibration.md)。

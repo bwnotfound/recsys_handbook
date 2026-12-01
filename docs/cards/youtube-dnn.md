@@ -85,4 +85,4 @@ $$
 
 ## 局限与后续
 
-论文没有单列局限。加权逻辑回归要求正样本占比小，几率才近似期望时长；它也会放大时长本身的偏差，见 [2.10 节](../ranking/losses.md)和[连续目标的建模方式](../ranking/notes/continuous-targets.md)。召回把观看历史取平均，不保留顺序，论文是有意这么做以避免泄露。后来的观看时长预估见 [D2Q、TPM 与 CREAD](./watch-time.md)。
+论文没有单列局限。加权逻辑回归要求正样本占比小，几率才近似期望时长；它也会放大时长本身的偏差，见 [2.11 节](../ranking/losses.md)和[连续目标的建模方式](../ranking/notes/continuous-targets.md)。召回把观看历史取平均，不保留顺序，论文是有意这么做以避免泄露。后来的观看时长预估见 [D2Q、TPM 与 CREAD](./watch-time.md)。

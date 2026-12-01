@@ -107,7 +107,7 @@ Pinterest 的[做法][pinterest]是让 LLM 给搜索结果打相关性标签，�
 
 2026 年快手广告的两项工作把 LLM 用在了用户侧。[Taiji][taiji] 让 LLM 阅读用户的画像和行为，写出对用户的理解，文本再编码并量化成稀疏特征，存进特征库供精排读取。广告主价值指标提升 2.83%，长尾用户上提升 5.32%。
 
-Meta 的 [LLaTTE][llatte] 把 LLM 生成的内容向量作为序列模型的语义特征，见 [2.11 节](../ranking/scaling.md)。
+Meta 的 [LLaTTE][llatte] 把 LLM 生成的内容向量作为序列模型的语义特征，见 [2.12 节](../ranking/scaling.md)。
 
 ### LLM 直接排序
 

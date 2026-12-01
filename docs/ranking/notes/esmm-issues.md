@@ -7,7 +7,7 @@ verified: '2026-11'
 
 # ESMM 的已知问题与 ESCM² 的修正
 
-本文是 [2.7 转化预估](../conversion.md) 的延伸专题。
+本文是 [2.8 转化预估](../conversion.md) 的延伸专题。
 
 ## 要回答的问题
 

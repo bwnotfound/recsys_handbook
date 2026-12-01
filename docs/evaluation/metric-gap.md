@@ -16,12 +16,12 @@ verified: '2026-11'
 
 | 差距 | 表现 | 详见 |
 |---|---|---|
-| 离线与线上 | 离线指标提升，线上没有收益 | [5.1](./offline-eval.md)、[2.12](../ranking/playbook.md) |
+| 离线与线上 | 离线指标提升，线上没有收益 | [5.1](./offline-eval.md)、[2.13](../ranking/playbook.md) |
 | 局部与全局 | 本页面的指标上涨，大盘没有变化 | [5.2](./ab-testing.md)、[5.4](./causal-uplift.md) |
 | 短期与长期 | 实验期内上涨，长期持平或下降 | [5.2](./ab-testing.md)、[5.5](./explore-coldstart.md) |
 | 预测与增量 | 预估的转化发生了，但不推荐也会发生 | [5.4](./causal-uplift.md) |
-| 代理目标与真实目标 | 点击或下单上涨，完单没有跟着涨 | [2.7](../ranking/conversion.md) |
-| 整体与分组 | 整体指标正常，某些人群或物品上变差 | [2.12](../ranking/playbook.md)、[2.9](../ranking/calibration.md) |
+| 代理目标与真实目标 | 点击或下单上涨，完单没有跟着涨 | [2.8](../ranking/conversion.md) |
+| 整体与分组 | 整体指标正常，某些人群或物品上变差 | [2.13](../ranking/playbook.md)、[2.10](../ranking/calibration.md) |
 
 ## 离线与线上
 

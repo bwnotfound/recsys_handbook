@@ -14,7 +14,7 @@ prev: []
 
 # ESMM
 
-ESMM（Entire Space Multi-task Model）是阿里团队在 2018 年发表的转化率（CVR）模型。它把“曝光、点击、转化”的序贯关系写成乘法，用全部曝光样本同时训练点击率（CTR）和“点击且转化”的概率（CTCVR）两个目标，点击后的转化率（CVR）作为二者之间的中间变量。它是后面 [AITM](./aitm.md)、[ECAD](./ecad.md) 等转化模型的共同起点，见 [2.7 节](../ranking/conversion.md)。
+ESMM（Entire Space Multi-task Model）是阿里团队在 2018 年发表的转化率（CVR）模型。它把“曝光、点击、转化”的序贯关系写成乘法，用全部曝光样本同时训练点击率（CTR）和“点击且转化”的概率（CTCVR）两个目标，点击后的转化率（CVR）作为二者之间的中间变量。它是后面 [AITM](./aitm.md)、[ECAD](./ecad.md) 等转化模型的共同起点，见 [2.8 节](../ranking/conversion.md)。
 
 ## 要解决的问题
 

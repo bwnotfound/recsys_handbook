@@ -171,8 +171,8 @@ export const parts: Part[] = [
       },
       {
         slug: 'multi-task',
-        title: '多任务与多目标',
-        summary: 'Shared-Bottom、MMoE、PLE；负迁移与梯度冲突；多个预估分如何融合成最终排序分，融合公式怎么调。',
+        title: '多任务建模',
+        summary: 'Shared-Bottom、MMoE、PLE；负迁移与梯度冲突；任务专属的 Embedding；训练时怎样平衡各个任务。',
         depth: 'deep',
         status: 'draft',
         notes: [
@@ -180,8 +180,15 @@ export const parts: Part[] = [
           { slug: 'expert-gate-failures', title: '专家与门控的失效与修复' },
           { slug: 'many-tasks', title: '任务很多时的结构与新任务的接入' },
           { slug: 'loss-weighting', title: '损失加权与梯度类方法在工业里的价值' },
-          { slug: 'fusion-details', title: '多目标融合：公式、搜参与离线评估' },
         ],
+      },
+      {
+        slug: 'fusion',
+        title: '多目标融合：从预估值到排序分',
+        summary: '多个预估值怎样合成一个排序分：公式的形式，加法与乘法，尺度怎样对齐，参数怎样搜，不能降的指标怎样处理，权重按人群变化，新目标怎样接入。',
+        depth: 'deep',
+        status: 'draft',
+        notes: [{ slug: 'fusion-details', title: '多目标融合：公式、搜参与离线评估' }],
       },
       {
         slug: 'conversion',

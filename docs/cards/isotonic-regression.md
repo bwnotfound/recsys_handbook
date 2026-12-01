@@ -34,4 +34,4 @@ aliases: [保序回归]
 - 延迟的转化会让最近的数据偏低，用它拟合会低估。
 - 全局的保序回归基本不改变预估值的顺序，但预估值要与别的量相乘时，相乘以后的顺序会变。按分组分别做保序回归时，组与组之间的相对顺序也会变。
 
-Google 2013 年的广告点击预估论文记录了这种做法，之后各家的分组校准大多在它的基础上改进，见 [2.9 节](../ranking/calibration.md)和[分组校准的细节](../ranking/notes/calibration-binning.md)。
+Google 2013 年的广告点击预估论文记录了这种做法，之后各家的分组校准大多在它的基础上改进，见 [2.10 节](../ranking/calibration.md)和[分组校准的细节](../ranking/notes/calibration-binning.md)。

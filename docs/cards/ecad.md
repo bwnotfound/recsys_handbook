@@ -66,4 +66,4 @@ ECAD-Lite 假设对转化后又退款的样本，转化时间与退款时间独�
 
 论文没有单独的局限一节。ECAD 是离线训练方法，对照的是直接训练的单任务，没有与流式的延迟反馈方法比较。
 
-后续的 CASCADE 在淘宝数据上比较了直接建净转化和级联建模，结论是级联更好，主要体现在校准上，且转化与退款的观察窗要分别扫描。如果业务里的完单后取消与退款同构，可以参考这种级联写法，见[转化窗口](../ranking/notes/conversion-windows.md)和 [2.7 节](../ranking/conversion.md)。<Badge type="warning" text="判断" />
+后续的 CASCADE 在淘宝数据上比较了直接建净转化和级联建模，结论是级联更好，主要体现在校准上，且转化与退款的观察窗要分别扫描。如果业务里的完单后取消与退款同构，可以参考这种级联写法，见[转化窗口](../ranking/notes/conversion-windows.md)和 [2.8 节](../ranking/conversion.md)。<Badge type="warning" text="判断" />

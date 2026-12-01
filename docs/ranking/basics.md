@@ -49,7 +49,7 @@ flowchart LR
   D --> E["sigmoid<br/>输出概率"]
 ```
 
-离散特征通过查表变成向量，数值特征经过分桶或变换后同样变成向量，所有向量拼接起来送入多层全连接网络，最后输出概率。训练用逐条的交叉熵损失，见 [2.10 节](./losses.md)。
+离散特征通过查表变成向量，数值特征经过分桶或变换后同样变成向量，所有向量拼接起来送入多层全连接网络，最后输出概率。训练用逐条的交叉熵损失，见 [2.11 节](./losses.md)。
 
 这个结构在 2016 年前后确立，一直是工业精排的骨架。它的参数绝大部分在 Embedding 表里，上面的网络长期只有千万级参数。
 
@@ -74,9 +74,9 @@ $$
 
 **对数损失**和由它归一化得到的归一化熵，同时受排序能力和数值准确性影响。
 
-**校准比**衡量预估值在数值上是否准确，见 [2.9 节](./calibration.md)。
+**校准比**衡量预估值在数值上是否准确，见 [2.10 节](./calibration.md)。
 
-这些离线指标与线上效果的对应关系并不稳定，[2.12 节](./playbook.md)有专门的讨论。
+这些离线指标与线上效果的对应关系并不稳定，[2.13 节](./playbook.md)有专门的讨论。
 
 ## 收益从哪里来
 
@@ -93,11 +93,11 @@ $$
 | 短序列 | [target attention](../cards/target-attention.md)、时间与行为类型 | Pinterest [TransAct](../cards/transact.md)，收藏量 +11.0% | [2.4](./sequence-basics.md) |
 | 长序列 | 检索、端到端、压缩缓存 | 阿里 [SIM](../cards/sim.md)，CTR +7.1% | [2.5](./long-sequence.md) |
 | 多任务 | [MMoE](../cards/mmoe.md)、[PLE](../cards/ple.md)、任务专属 Embedding | 腾讯 PLE，相对单任务播放量 +4.17% | [2.6](./multi-task.md) |
-| 转化预估 | 全空间建模、延迟反馈、净转化 | 阿里 [DEFER](../cards/defer.md)，转化率 +6% 到 +8.5% | [2.7](./conversion.md) |
-| 多场景 | 私有参数、条件调制、基座迁移 | 阿里 [STAR](../cards/star.md)，CTR +8.0% | [2.8](./multi-scenario.md) |
-| 校准 | 分组[保序回归](../cards/isotonic-regression.md)、并入网络 | Meta [MARCO](../cards/marco.md)，每次点击的转化数 +2.80% | [2.9](./calibration.md) |
-| 损失函数 | 加排序项、连续目标的分类化 | 腾讯广告，GMV +0.55% 到 +1.08% | [2.10](./losses.md) |
-| 模型规模 | 统一主干、提高算力利用率 | 字节 [RankMixer](../cards/rankmixer.md)，活跃天数 +0.29% | [2.11](./scaling.md) |
+| 转化预估 | 全空间建模、延迟反馈、净转化 | 阿里 [DEFER](../cards/defer.md)，转化率 +6% 到 +8.5% | [2.8](./conversion.md) |
+| 多场景 | 私有参数、条件调制、基座迁移 | 阿里 [STAR](../cards/star.md)，CTR +8.0% | [2.9](./multi-scenario.md) |
+| 校准 | 分组[保序回归](../cards/isotonic-regression.md)、并入网络 | Meta [MARCO](../cards/marco.md)，每次点击的转化数 +2.80% | [2.10](./calibration.md) |
+| 损失函数 | 加排序项、连续目标的分类化 | 腾讯广告，GMV +0.55% 到 +1.08% | [2.11](./losses.md) |
+| 模型规模 | 统一主干、提高算力利用率 | 字节 [RankMixer](../cards/rankmixer.md)，活跃天数 +0.29% | [2.12](./scaling.md) |
 
 从这张表可以看出两点。<Badge type="warning" text="判断" />
 

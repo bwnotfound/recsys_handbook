@@ -7,7 +7,7 @@ verified: '2026-11'
 
 # MFU：定义、公开数字与提高的办法
 
-本文是 [2.11 精排模型的 Scaling](../scaling.md) 的延伸专题。
+本文是 [2.12 精排模型的 Scaling](../scaling.md) 的延伸专题。
 
 ## 要回答的问题
 

@@ -45,7 +45,7 @@ Hiformer 的对比很直接。独立参数的 2 层模型好于共享参数的 3
 
 RankMixer 的论文解释了为什么不是一个特征一个 token。特征有几百个，一个特征一个 token 时，每个 token 分到的参数和计算太少。全部特征合成一个 token 又退化成普通的 DNN，强势的特征会压制其他特征。论文的做法是按语义把特征分组，再切成 16 或 32 个 token，分了多少组没有交代。
 
-RankMixer 和 MixFormer 公开的 token 数是 16 或 32。这个范围只对字节这一系成立，[Wukong](../../cards/wukong.md)、MTGR 的用户画像部分是一个特征一个 token，数量是几百个。各家切 token 的做法对照见 [2.11 节](../scaling.md)。
+RankMixer 和 MixFormer 公开的 token 数是 16 或 32。这个范围只对字节这一系成立，[Wukong](../../cards/wukong.md)、MTGR 的用户画像部分是一个特征一个 token，数量是几百个。各家切 token 的做法对照见 [2.12 节](../scaling.md)。
 
 ## 归一化也要分开
 

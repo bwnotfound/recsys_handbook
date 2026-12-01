@@ -169,7 +169,7 @@ Pinterest 的 [TransAct](../cards/transact.md) 使用最近 100 条实时行为�
 
 ### 并入统一主干（2025–2026）
 
-2025 年以后，短序列不再由一个独立模块处理。字节的 [OneTrans](../cards/onetrans.md)、美团的 [MTGR](../cards/mtgr.md) 把近期行为作为一组 token，与其他特征一起送入同一个 Transformer，见 [2.11 节](./scaling.md)。
+2025 年以后，短序列不再由一个独立模块处理。字节的 [OneTrans](../cards/onetrans.md)、美团的 [MTGR](../cards/mtgr.md) 把近期行为作为一组 token，与其他特征一起送入同一个 Transformer，见 [2.12 节](./scaling.md)。
 
 百度的 [GRAB][grab] 是一个以序列为主的点击率模型，行为类型和时间都作为相对偏置进入 attention。它在百度首页 Feed 广告上做了约一个月的实验，CTR 提升 3.49%。
 

@@ -56,10 +56,10 @@ verified: '2026-11'
 
 | 场景 | 这个场景最迫切的问题 | 由此发展出的技术 | 本书的位置 |
 |---|---|---|---|
-| 电商 | 行为有明确的品类结构；转化在链路深处 | 行为序列与长序列建模；全空间的转化预估 | [2.4](../ranking/sequence-basics.md)、[2.5](../ranking/long-sequence.md)、[2.7](../ranking/conversion.md) |
-| 广告 | 预估值直接换算成钱；转化延迟 | 校准；延迟反馈；大模型与多版位统一 | [2.9](../ranking/calibration.md)、[2.7](../ranking/conversion.md)、[2.11](../ranking/scaling.md) |
-| 短视频 | 没有点击，目标很多，离留存很远 | 多任务结构；多目标融合；时长预估；端到端的生成式推荐 | [2.6](../ranking/multi-task.md)、[2.10](../ranking/losses.md)、[6.2](../generative/end-to-end.md) |
-| 内容信息流 | 多种互动要合成一个分；负反馈 | 融合权重的设定与搜索；负反馈序列 | [2.6](../ranking/multi-task.md)、[2.4](../ranking/sequence-basics.md) |
+| 电商 | 行为有明确的品类结构；转化在链路深处 | 行为序列与长序列建模；全空间的转化预估 | [2.4](../ranking/sequence-basics.md)、[2.5](../ranking/long-sequence.md)、[2.8](../ranking/conversion.md) |
+| 广告 | 预估值直接换算成钱；转化延迟 | 校准；延迟反馈；大模型与多版位统一 | [2.10](../ranking/calibration.md)、[2.8](../ranking/conversion.md)、[2.12](../ranking/scaling.md) |
+| 短视频 | 没有点击，目标很多，离留存很远 | 多任务结构；多目标融合；时长预估；端到端的生成式推荐 | [2.6](../ranking/multi-task.md)、[2.7](../ranking/fusion.md)、[2.11](../ranking/losses.md)、[6.2](../generative/end-to-end.md) |
+| 内容信息流 | 多种互动要合成一个分；负反馈 | 融合权重的设定与搜索；负反馈序列 | [2.7](../ranking/fusion.md)、[2.4](../ranking/sequence-basics.md) |
 | Push | 发得多有代价 | 增量建模；序列决策 | [5.4](../evaluation/causal-uplift.md) |
 | 本地生活 | 位置和时间决定需求 | 时空特征；小流量下的建模 | [7.2](./local-services.md) |
 
@@ -71,7 +71,7 @@ verified: '2026-11'
 
 大的产品里几种场景同时存在。短视频应用里有直播、电商和广告，电商应用里有内容和广告。这带来两类问题。
 
-- 不同场景的数据能不能一起训练一个模型，见 [2.8 节](../ranking/multi-scenario.md)。
+- 不同场景的数据能不能一起训练一个模型，见 [2.9 节](../ranking/multi-scenario.md)。
 - 不同场景的结果怎样排进同一个列表，见 [1.3 节](../pipeline/re-ranking.md)的混排部分。
 
 ## 读一个新场景时问什么
