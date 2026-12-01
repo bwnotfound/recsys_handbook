@@ -2,7 +2,8 @@
   "name": "recom-book",
   "private": true,
   "type": "module",
-  "description": "推荐系统全景：给精排工程师的学习手册（本地阅读，不发布）",
+  "description": "推荐系统全景：给精排工程师的学习手册",
+  "license": "MIT",
   "scripts": {
     "dev": "vitepress dev docs --open",
     "build": "vitepress build docs",

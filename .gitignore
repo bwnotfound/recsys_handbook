@@ -2,3 +2,10 @@ node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 .DS_Store
+
+# 本地的调研底稿和任务说明，不随仓库发布
+research/
+
+# 本机的工具配置和备份
+.claude/
+*.bundle

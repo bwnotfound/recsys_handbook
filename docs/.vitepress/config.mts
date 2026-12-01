@@ -48,7 +48,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: '推荐系统全景',
   description: '给精排工程师的推荐系统学习手册',
-  // 仅本地阅读，不发布：不接入任何统计、评论或外部字体
+  // 不接入任何统计、评论或外部字体
   head: [
     [
       'link',
