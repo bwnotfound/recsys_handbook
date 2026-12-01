@@ -83,8 +83,21 @@ milestones:
 
 ::: tip 本章要点
 - 2024 年以前，加大精排模型的稠密部分（Embedding 之上的网络）基本没有收益。原因有三个：交叉模块堆叠后效果不升，Embedding 加大后出现坍缩，模型对 GPU 的利用率很低。
-- 2024 年之后的工作找到了可以重复堆叠、在 GPU 上高效运行的计算单元，并把特征交叉和序列建模合并到同一个主干。各家方案的主要差别在于怎样把异构的输入切成 token，以及哪些参数共享。
+- 2024 年之后的工作找到了可以重复堆叠、在 GPU 上高效运行的计算单元，并把特征交叉和序列建模合并到同一个主干。
+- 统一主干要求把输入变成 token，这是传统精排没有的一步。公开的消融里，怎样切、掩码取什么形式，差别在千分之几以内。掉得多的是丢了用户与候选的交叉特征，以及训练时看到了线上看不到的信息。
 - 公开的 scaling 证据比通常印象里的弱。多数实验的横轴只跨一到两个数量级，收益是零点几个百分点的离线指标。转化类和中等规模的场景里，加大模型的收益明显更小，数据不足时可能为负。
+:::
+
+::: info 与第六部分的分工
+这一章和[第六部分](../generative/semantic-id.md)都讲 token，也都出现“生成式”这个词，指的不是同一件事。
+
+| | 这一章 | 第六部分 |
+|---|---|---|
+| 任务 | 给定候选，预估点击率和转化率 | 模型直接生成要推荐的物品 |
+| token 是什么 | 输入的容器：一组特征、一条行为、一个候选，由特征拼成的连续向量 | 输出的词表：一个物品被编码成几个离散的编号 |
+| token 化要解决的问题 | 几百个异构特征和几条序列怎样摆成一条形式一致的序列 | 上亿个物品怎样压进一个小词表，还能逐位生成 |
+
+HSTU、GenRank、MTGR 的论文自称生成式排序，它们在精排里做的仍然是给候选打分，所以放在这一章。两处的交集有两个：语义 ID 可以反过来作为精排的输入特征，见 [2.2 节](./features-embedding.md)；HSTU 用同一个模型做了生成式召回和排序。
 :::
 
 ## 以前为什么加大没有用
@@ -155,7 +168,98 @@ Meta 的 [Kunlun][kunlun] 用于广告。每一层包含一个序列块和一个
 
 字节随后的 [TokenMixer-Large][tml] 解决了 RankMixer 加深后的训练问题，线上模型达到 70 亿参数。
 
-统一主干的各种方案在几个设计点上有分歧。token 之间用 self-attention、无参数的混合还是 FM 来交换信息。是否允许所有 token 相互可见，这决定了用户侧的计算能不能在候选之间复用。不同 token 的参数是共享、分组还是各自独立。目前没有公认的答案。<Badge type="warning" text="判断" />
+统一主干的各种方案在几个设计点上有分歧。token 之间用 self-attention、无参数的混合还是 FM 来交换信息。不同 token 的参数是共享、分组还是各自独立。目前没有公认的答案。<Badge type="warning" text="判断" />
+
+## 输入怎样变成 token
+
+统一主干要求所有输入先变成形式一致的 token，传统的精排模型没有这一步。要变成 token 的东西有三类：非序列特征，行为序列里的每条行为，候选物品。
+
+先说结论。公开的消融里，切法和掩码的细节造成的差别在千分之几以内，各家的结论还互相矛盾。掉得多的是两种情况：该进来的信息没有进来，以及训练时看到了线上看不到的信息。
+
+### 非序列特征
+
+几百个用户、物品、上下文特征怎样变成 token，公开的做法有三种。
+
+| 做法 | 代表 | 公开的配置 |
+|---|---|---|
+| 按语义人工分组，组内拼接后切成等宽的段 | RankMixer、TokenMixer-Large | 三百多个特征切成 16 或 32 个 token，宽 768 或 1536 |
+| 全部拼接，过一个网络，再等分 | OneTrans、MixFormer | MixFormer 是 16 个 token，宽 386 或 768 |
+| 一个特征一个 token | Wukong，MTGR 的用户画像部分 | 几百个 token |
+
+哪一种更好，三处公开的对比结论不同。
+
+- OneTrans 的消融里，人工分组比拼接后自动切分差，点击率的 AUC 低 0.10%，按用户平均的 AUC 低 0.30%。
+- 淘宝闪购的文章比较了三种切法。拼接后过网络再切的效果最差。拼接后补零、直接等分与按语义分组基本持平，差别在万分位。
+- 腾讯的 RankUp 把特征随机排列以后再切，三个任务的 AUC 提升 0.06 到 0.08 个百分点。
+
+TokenMixer-Large 的附录比较过混合这一步里几种切分和重组的方式，结论是只要混合以后每个新 token 都包含全部原始 token 的信息，方式不影响效果；只混合一半的信息时 AUC 低 0.08%。输入端怎样切之所以差别不大，可能是同一个原因：后面的层会把信息重新混合，初始的分法不是决定性的。<Badge type="warning" text="判断" />
+
+token 的数量和宽度有影响，但也在千分之一的量级。淘宝闪购把 32 个 160 维的 token 换成 16 个 320 维的，AUC 提高 0.14%。
+
+### 行为
+
+一条行为有多种信息：物品 ID，物品的类目和价格，行为类型，发生的时间。把它们合成一个 token 有两种做法。
+
+| 做法 | 采用的工作 |
+|---|---|
+| 各项映射到同一维度后相加 | [GenRank](../cards/genrank.md)、ULTRA-HSTU、[OneModel](../cards/onemodel.md) |
+| 各项拼接，再过一个网络映射到 token 的维度 | MTGR、OneTrans、MixFormer |
+
+没有论文在同一份数据上比较过这两种做法。特征多、物品侧信息丰富的模型用拼接的居多。<Badge type="warning" text="判断" />
+
+物品和动作可以排成两个 token，也可以合成一个。HSTU 把两者交错排列，序列长度是行为数的两倍。GenRank 和 ULTRA-HSTU 把两者相加成一个 token，序列减半。GenRank 报告训练速度提高 78.7%，AUC 低 0.0003。ULTRA-HSTU 报告训练计算量减少 32.5%，推理减少 63.5%，论文说效果没有损失，没有单独给数字。
+
+合成一个 token 以后要处理一个细节：候选物品还没有动作。GenRank 用一个所有候选共用的向量占位，ULTRA-HSTU 把候选位置的动作向量置零。论文说明了原因，直接把动作和物品合在一起会泄漏候选的动作。
+
+多条行为序列（点击、加购、下单）合成一条时，顺序和分隔有影响。OneTrans 的消融里，按时间交错排列改成按行为类型分段排列，转化率的 AUC 低 0.20%；分段以后再去掉段之间的分隔 token，低 0.29%。
+
+每条行为里放哪些信息、时间怎样编码，见[序列的 token 里放什么](./notes/token-content-time.md)。
+
+### 候选
+
+候选物品的 token 由候选自己的特征加上用户与候选之间的交叉特征组成。交叉特征放在哪里有三种做法。
+
+| 做法 | 代表 | 说明 |
+|---|---|---|
+| 并入候选的 token | MTGR | 候选的特征和交叉特征拼接后过一个网络，一个候选一个 token |
+| 用户侧和物品侧的 token 分开 | MixFormer 的一个变体 | 加掩码不让物品侧的信息流进用户侧，用户侧对一次请求只算一遍。计算量减少约 36%，离线指标不变 |
+| 单独占一个 token | RankUp | 用户和物品的预训练向量逐元素相乘，作为一个 token |
+
+这一步是公开消融里掉得最多的地方。MTGR 去掉交叉特征以后，点击率 AUC 从 0.7631 降到 0.7495，低于原有模型的 0.7593。论文说这个损失靠加大模型补不回来。
+
+换成 token 主干以后原有的人工特征留多少，各家的做法并不一致。MTGR 全部保留。LinkedIn 的 Feed 排序模型去掉了约八成，保留下来的计数类特征放在 Transformer 之后再融合。Airbnb 的 [JourneyFormer][journeyformer] 把特征从几百个降到不足一百个，只保留原始的属性。见 [2.2 节](./features-embedding.md)。
+
+### 多个候选怎样摆
+
+一次请求有几十到几百个候选。逐个候选跑一遍模型，历史部分要重复计算很多次。公开的做法是把候选接在历史后面，一次前向全部算完。各家的规则基本一致。<Badge type="tip" text="共识" />
+
+- 候选能看见全部历史。
+- 历史看不见候选。
+- 候选之间互相看不见。
+- 同一次请求的候选共用一个位置编号。
+
+这样每个候选得到的分数与单独打分完全相同，打分的顺序不影响结果。历史部分与候选无关，只算一次，还可以缓存下来给下一次请求用，见[用户侧计算复用与 KV cache](../cards/user-side-reuse.md)。
+
+一个具体的例子和各家的差别，见[候选的摆放、掩码与样本的组织](./notes/candidate-layout.md)。
+
+掩码的具体形式影响很小。OneTrans 把因果掩码换成全部可见，指标几乎不变，代价是不能再用缓存。MTGR 去掉自己设计的掩码，换成普通的因果掩码，点击率的 GAUC 低 0.0016。
+
+有代价的是泄漏。把同一个用户一段时间里的样本聚合成一条来训练，可以省掉重复的计算，但序列里可能出现发生在候选之后的行为。MTGR 的例子是晚上的行为被聚合进了下午的候选所在的样本，它的掩码就是为此设计的。LinkedIn 遇到的是另一种：同一次会话里几条内容的标签相互关联，训练时前面的标签可以看到，线上打分时还没有产生。这两种情况都要专门处理，见上面的延伸专题。
+
+### 哪些决定影响大
+
+| 决定 | 公开的差距 | 来源 |
+|---|---|---|
+| 交叉特征丢掉 | 点击率 AUC −0.0136 | MTGR |
+| 历史位置也算损失 | AUC −0.0100 以上 | GenRank |
+| token 之间不混合 | AUC −0.50% | RankMixer |
+| 每个 token 的参数改成共享 | AUC −0.15% 到 −0.31% | OneTrans、RankMixer |
+| 人工分组与自动切分互换 | 0.1% 到 0.3%，方向不一致 | OneTrans、淘宝闪购 |
+| 多条序列的排列与分隔 | 转化率 AUC −0.20% 到 −0.29% | OneTrans |
+| 掩码的形式 | 0 到 −0.0016 | OneTrans、MTGR |
+| 物品与动作合成一个 token | AUC −0.0003，训练快 78.7% | GenRank |
+
+表里的数字来自不同的模型和数据，量级可以参考，不能直接相互比较。损失算在哪些位置各家并不一致，GenRank 的这一行只对它自己的设置成立，见延伸专题。
 
 ## 大模型怎样上线
 
@@ -281,6 +385,7 @@ LLaTTE 提出语义特征是模型加大后仍有收益的前提。这个结论�
 - [MixFormer][mixformer]：Co-Scaling Up Dense and Sequence in Industrial Recommenders，KDD 2026
 - [Feed SR][feedsr]：An Industrial-Scale Sequential Recommender for LinkedIn Feed Ranking，CIKM 2026
 - [RankUp][rankup]：Towards High-rank Representations for Large Scale Advertising Recommender Systems，arXiv 2026
+- [JourneyFormer][journeyformer]：Encoding Airbnb Guest Journey with Sequence Modeling，Airbnb，KDD 2026
 - [Predictable Scaling][ps]：Efficient Model Exploration via Scaling-Law Prediction，arXiv 2026
 
 文章：
@@ -304,6 +409,7 @@ LLaTTE 提出语义特征是模型加大后仍有收益的前提。这个结论�
 [mixformer]: https://arxiv.org/abs/2602.14110
 [feedsr]: https://arxiv.org/abs/2602.12354
 [rankup]: https://arxiv.org/abs/2604.17878
+[journeyformer]: https://arxiv.org/abs/2606.19108
 [ps]: https://arxiv.org/abs/2610.23453
 [shangou]: https://news.qq.com/rain/a/20260716A02VWW00
 [gem]: https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/

@@ -14,7 +14,7 @@ prev: []
 
 # Unified Embedding
 
-Unified Embedding 由 Google DeepMind 的 Coleman、Kang 等人在 2023 年提出。常规做法是每个类别特征一张独立的 Embedding 表，它让所有特征共用同一张表，称为特征复用（Feature Multiplexing）。工业版本再加上多次查表拼接，使不同特征可以有不同维度。论文给出了理论解释、三个公开数据集上的实验，以及在 Google 十几个搜索、广告、推荐模型上的部署。特征与 Embedding 的整体情况见 [2.2 特征体系与 Embedding](../ranking/features-embedding.md)。
+Unified Embedding 由 Google DeepMind 的 Coleman、Kang 等人在 2023 年提出。常规做法是每个类别特征一张独立的 Embedding 表，它让所有特征共用同一张表，称为特征复用（Feature Multiplexing）。工业版本再加上多次查表拼接，使不同特征可以有不同维度。论文给出了理论解释、三个公开数据集上的实验，以及在 Google 十几个搜索、广告、推荐模型上的部署。特征与 Embedding 的整体情况见 [2.2 特征表示与 Embedding](../ranking/features-embedding.md)。
 
 ## 要解决的问题
 

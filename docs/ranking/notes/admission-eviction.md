@@ -7,7 +7,7 @@ verified: '2026-11'
 
 # Embedding 表的准入与淘汰
 
-本文是 [2.2 特征体系与 Embedding](../features-embedding.md) 的延伸专题。
+本文是 [2.2 特征表示与 Embedding](../features-embedding.md) 的延伸专题。
 
 ## 要回答的问题
 

@@ -14,7 +14,7 @@ prev: []
 
 # Monolith
 
-Monolith 是字节跳动在 2022 年 9 月公开的推荐训练与服务系统，发表在 RecSys 2022 的在线推荐研讨会。它做了两件事：用 Cuckoo 哈希表存稀疏特征的嵌入，使每个 ID 独占一行、不发生哈希冲突；把训练分成批训练和在线训练两个阶段，训练参数以分钟为间隔增量同步到服务端。论文称它已用于 BytePlus Recommend 产品，没有点名具体业务。章节见[特征体系与 Embedding](../ranking/features-embedding.md)和[从批式到流式：增量与在线学习](../data-training/online-learning.md)。
+Monolith 是字节跳动在 2022 年 9 月公开的推荐训练与服务系统，发表在 RecSys 2022 的在线推荐研讨会。它做了两件事：用 Cuckoo 哈希表存稀疏特征的嵌入，使每个 ID 独占一行、不发生哈希冲突；把训练分成批训练和在线训练两个阶段，训练参数以分钟为间隔增量同步到服务端。论文称它已用于 BytePlus Recommend 产品，没有点名具体业务。章节见[特征表示与 Embedding](../ranking/features-embedding.md)和[从批式到流式：增量与在线学习](../data-training/online-learning.md)。
 
 ## 要解决的问题
 

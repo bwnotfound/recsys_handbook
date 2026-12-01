@@ -26,8 +26,12 @@ SKIP_PAGES = {
     "index.md", "outline.md", "timeline.md", "cards/index.md",
     "appendix/sources.md", "appendix/companies.md", "appendix/changelog.md",
 }
-# 个别名字在某些页面里是另一个意思（7.2 里的 ETA 指到达时间预估）
-SKIP_ALIAS = {("eta", "scenarios/local-services.md")}
+# 个别名字在某些页面里是另一个意思（7.2 里的 ETA 指到达时间预估；
+# “模型产出的特征与版本”里的 STAR 是 LinkedIn 的系统，不是多场景的那张卡片）
+SKIP_ALIAS = {
+    ("eta", "scenarios/local-services.md"),
+    ("star", "data-training/notes/upstream-features.md"),
+}
 # 正文里的其他写法
 EXTRA_ALIASES = {"dcn-v2": ["DCN V2"]}
 

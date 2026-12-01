@@ -7,7 +7,7 @@ verified: '2026-11'
 
 # 用户 ID 特征本身有多大用
 
-本文是 [2.2 特征体系与 Embedding](../features-embedding.md) 的延伸专题。
+本文是 [2.2 特征表示与 Embedding](../features-embedding.md) 的延伸专题。
 
 ## 要回答的问题
 

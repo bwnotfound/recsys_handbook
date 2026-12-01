@@ -75,9 +75,18 @@ title: 术语表
 
 | 术语 | 英文 | 解释 | 详见 |
 |---|---|---|---|
-| 负采样 | negative sampling | 只保留一部分负样本来训练，预估值之后要还原 | [2.9](../ranking/calibration.md)、[3.1](../data-training/samples.md)、[不平衡下的损失](../ranking/notes/imbalance.md) |
-| 流式训练 | streaming training, online learning | 样本产生后很快进入训练，模型持续更新 | [3.2](../data-training/online-learning.md) |
-| 特征穿越 | feature leakage | 特征里混入了样本发生时刻之后的信息 | [3.3](../data-training/consistency.md)、[2.12](../ranking/playbook.md) |
+| 负采样 | negative sampling | 只保留一部分负样本来训练，预估值之后要还原 | [2.9](../ranking/calibration.md)、[3.4](../data-training/samples.md)、[不平衡下的损失](../ranking/notes/imbalance.md) |
+| 流式训练 | streaming training, online learning | 样本产生后很快进入训练，模型持续更新 | [3.5](../data-training/online-learning.md) |
+| 特征穿越 | feature leakage | 特征里混入了样本发生时刻之后的信息 | [3.6](../data-training/consistency.md)、[2.12](../ranking/playbook.md) |
+| 事件时间 | event time | 事情实际发生的时刻。区别于日志到达服务端的时刻和数据在线上可以读到的时刻 | [3.1](../data-training/data-overview.md) |
+| 统计特征 | aggregation feature | 把行为日志按实体和时间窗聚合得到的计数或比率 | [3.2](../data-training/feature-production.md)、[统计特征的口径](../data-training/notes/stat-features.md) |
+| 贝叶斯平滑 | Bayesian smoothing | 数据少时让比率向先验值靠拢，相当于先记上若干次虚拟的展示 | [统计特征的口径](../data-training/notes/stat-features.md) |
+| COEC | clicks over expected clicks | 实际点击数除以同样位置上平均应得的点击数，用来修正展示位置的影响 | [统计特征的口径](../data-training/notes/stat-features.md) |
+| 特征回溯 | feature backfill | 用历史数据给一个新特征重算出过去每条样本上的取值 | [3.2](../data-training/feature-production.md) |
+| 按时间点取值 | point-in-time join | 给历史样本取特征时，只取样本那个时刻之前已经可用的值 | [3.2](../data-training/feature-production.md)、[3.6](../data-training/consistency.md) |
+| 特征下线 | feature deprecation | 停用并清理不再需要的特征，从模型往数据源头倒着停 | [3.3](../data-training/feature-processing.md) |
+| 数据漂移 | data drift | 数据的分布随时间变化 | [3.7](../data-training/data-quality.md) |
+| 候选隔离 | candidate isolation | 一次前向给多个候选打分时，让候选之间互相看不见，每个候选的分数与单独打分相同 | [候选的摆放、掩码与样本的组织](../ranking/notes/candidate-layout.md) |
 | 蒸馏 | distillation | 让小模型学习大模型的输出 | [蒸馏与异步上游](../ranking/notes/distill-upstream.md)、[蒸馏类损失](../ranking/notes/distillation-losses.md)、[1.2](../pipeline/pre-ranking.md) |
 | 逐条、成对、列表损失 | pointwise, pairwise, listwise loss | 一次计算涉及一条、两条或一组样本的损失 | [2.10](../ranking/losses.md)、[联合排序损失](../ranking/notes/ranking-loss-weights.md) |
 
@@ -91,7 +100,7 @@ title: 术语表
 | A/B 实验 | A/B test | 把流量随机分成两组，比较新旧方案的线上指标 | [5.2](../evaluation/ab-testing.md) |
 | 交错实验 | interleaving | 把两个算法的结果混排给同一个用户，比较用户选了谁的 | [5.1](../evaluation/offline-eval.md)、[5.2](../evaluation/ab-testing.md) |
 | [逆倾向加权](../cards/importance-weighting.md) | inverse propensity weighting, IPS | 按样本被展示或被点击的概率的倒数加权，纠正偏差 | [5.1](../evaluation/offline-eval.md)、[5.3](../evaluation/bias.md)、[ESCM² 的修正](../ranking/notes/esmm-issues.md) |
-| 位置偏差 | position bias | 排在前面的物品更容易被点击，与内容无关 | [5.3](../evaluation/bias.md)、[3.3](../data-training/consistency.md) |
+| 位置偏差 | position bias | 排在前面的物品更容易被点击，与内容无关 | [5.3](../evaluation/bias.md)、[3.6](../data-training/consistency.md) |
 | 增量 | uplift | 做了某个干预比不做多带来的转化 | [5.4](../evaluation/causal-uplift.md) |
 | 探索 | exploration | 拿一部分当前收益去了解新物品和新用户 | [5.5](../evaluation/explore-coldstart.md) |
 

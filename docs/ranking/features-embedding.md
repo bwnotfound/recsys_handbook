@@ -1,5 +1,5 @@
 ---
-title: 特征体系与 Embedding
+title: 特征表示与 Embedding
 module: 精排 · 特征与 Embedding
 depth: deep
 verified: '2026-11'
@@ -79,13 +79,15 @@ milestones:
     adoption: emerging
 ---
 
-# 特征体系与 Embedding
+# 特征表示与 Embedding
 
 ::: tip 本章要点
 - 精排的输入可以分成 ID、统计、上下文、序列、内容几类特征。它们的分工不同：ID 负责记住具体的用户和物品，统计特征提供现成的历史汇总，内容特征照顾新物品和长尾。
 - Embedding 表的设计要回答一个问题：一个 ID 的信息存在哪里、和谁共用。无冲突表让每个 ID 独占一行，哈希让 ID 随机共用，语义 ID 让内容相近的物品共用。三种做法目前并存。
-- 模型加大以后，多数人工特征可以去掉，但用户与物品的历史统计、实时窗口统计和物品热度这几类仍然有用。
+- 模型加大以后，多数人工特征可以去掉。用户与物品的历史统计、实时窗口统计和物品热度这几类在多数公开结果里仍然有用，也有全部去掉以后线上仍然上涨的例子。
 :::
+
+这一章讲特征进了模型以后怎样表示。特征从哪里来、多久更新、线上怎样取，见 [3.2 节](../data-training/feature-production.md)。进模型之前怎样处理、一个特征该不该留，见 [3.3 节](../data-training/feature-processing.md)。
 
 ## 特征的种类
 
@@ -168,6 +170,8 @@ Google 的 [Unified Embedding](../cards/unified-embedding.md) 走了另一条路
 
 价格、距离、统计值这类数值特征不能直接查表。工业界的基线做法是分桶，把数值切成若干区间，每个区间当作一个离散特征。YouTube 的论文则是把数值按分位数归一化，再加上平方和开方两项一起输入。
 
+各种处理方式的对照和公开的对比数字见 [3.3 节](../data-training/feature-processing.md)，结论是它们之间的差距通常很小。
+
 华为的 [AutoDis](../cards/autodis.md) 让模型学习分桶，每个数值软性地归属到多个桶，再加权得到向量。线上对照组是人工设定的分桶规则，CTR 提升 2.1%。2026 年的一篇[论文][daes]指出，流式训练时数值的分布在变，分桶边界跟着变，同一个桶的含义会漂移。
 
 ## 内容表示与语义 ID
@@ -192,7 +196,9 @@ Google 的[论文][sid-google]最早把语义 ID 用于排序模型，实验数�
 
 小红书的 [GenRank](../cards/genrank.md) 发现多数特征可以去掉，但实时的窗口统计特征仍然明显有效。LinkedIn 的 Feed 排序模型去掉了约八成的特征，保留下来的物品热度特征仍然贡献了 2.5% 的 AUC。
 
-几家的结论方向一致。大部分人工特征可以由模型从序列里学到，用户与物品之间的历史统计、实时窗口统计和物品热度这三类不行。<Badge type="warning" text="判断" />
+也有相反的例子。Airbnb 2026 年的 [JourneyFormer][journeyformer] 说原来的排序模型用了几百个特征，其中有很多人工的统计和交叉特征，维护越来越难。新模型只用不到一百个原始的属性和 ID，加上两条行为序列，三周的线上实验里预订的用户数提升 0.55%。这篇论文没有做“保留统计特征”的对照。
+
+前三家的结论方向一致：大部分人工特征可以由模型从序列里学到，用户与物品之间的历史统计、实时窗口统计和物品热度这三类不行。Airbnb 的结果说明这不是定论。几家的候选数、序列的构成、统计特征的维护成本都不同，哪些特征能去掉要在自己的模型上逐个验证。<Badge type="warning" text="判断" />
 
 ::: info 延伸专题
 各篇论文的消融数字，以及哪类统计特征可以被序列替代，见[统计特征与行为序列的替代关系](./notes/stats-vs-sequence.md)。
@@ -263,7 +269,7 @@ Google 的[论文][sid-google]最早把语义 ID 用于排序模型，实验数�
 ::: details 参考答案
 1. 不相关的 ID 共用一个向量，相互干扰。旧 ID 消失后，落到同一行的新 ID 会继承旧 ID 的向量。
 2. 直接拼接效果不好。他们改为计算候选与用户历史行为的图像相似度，把分档后的计数作为特征。
-3. 用户与物品之间的历史统计、实时窗口统计、物品热度。
+3. 多数公开结果里是用户与物品之间的历史统计、实时窗口统计、物品热度。Airbnb 的 JourneyFormer 是一个全部去掉仍然上涨的例子，所以要在自己的模型上验证。
 :::
 
 ## 参考
@@ -282,6 +288,7 @@ Google 的[论文][sid-google]最早把语义 ID 用于排序模型，实验数�
 - [Enhancing Embedding Representation Stability in Recommendation Systems with Semantic ID][sid-meta]，Meta，RecSys 2025
 - [MTGR][mtgr]，美团，CIKM 2025
 - [GenRank][genrank]：Towards Large-scale Generative Ranking，小红书，arXiv 2025
+- [JourneyFormer][journeyformer]：Encoding Airbnb Guest Journey with Sequence Modeling，Airbnb，KDD 2026
 - [DAES][daes]：Distribution-Aware End-to-End Embedding for Streaming Numerical Features，arXiv 2026
 - [MPZCH][mpzch]：Multi-Probe Zero Collision Hash，Meta，RecSys 2026
 
@@ -302,6 +309,7 @@ Google 的[论文][sid-google]最早把语义 ID 用于排序模型，实验数�
 [sid-meta]: https://arxiv.org/abs/2504.02137
 [mtgr]: https://arxiv.org/abs/2505.18654
 [genrank]: https://arxiv.org/abs/2505.04180
+[journeyformer]: https://arxiv.org/abs/2606.19108
 [daes]: https://arxiv.org/abs/2602.03223
 [mpzch]: https://arxiv.org/abs/2602.17050
 [meituan]: https://segmentfault.com/a/1190000041109400

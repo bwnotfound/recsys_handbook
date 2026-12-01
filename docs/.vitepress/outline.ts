@@ -117,8 +117,8 @@ export const parts: Part[] = [
       },
       {
         slug: 'features-embedding',
-        title: '特征体系与 Embedding',
-        summary: '各类特征的作用与特征工程范式的变迁（人工交叉、自动交叉、直接喂原始序列）；Embedding 的哈希、动态词表与压缩；数值特征的处理。',
+        title: '特征表示与 Embedding',
+        summary: '特征进了模型以后怎样表示：Embedding 表的哈希、无冲突与共享，维度与坍缩，内容表示与语义 ID；模型加大以后哪些人工特征还要保留。',
         depth: 'deep',
         status: 'draft',
         notes: [
@@ -244,6 +244,7 @@ export const parts: Part[] = [
         depth: 'deep',
         status: 'draft',
         notes: [
+          { slug: 'candidate-layout', title: '候选的摆放、掩码与样本的组织' },
           { slug: 'token-mixing-details', title: 'RankMixer 一系主干的结构细节与消融' },
           { slug: 'mfu', title: 'MFU：定义、公开数字与提高的办法' },
           { slug: 'scaling-curves', title: '各家的 scaling 曲线对照' },
@@ -270,8 +271,34 @@ export const parts: Part[] = [
     no: 3,
     label: '第三部分',
     title: '数据与训练范式',
-    intro: '模型之外、但对效果影响同样大的部分：样本怎么来，模型怎么更新，线上线下怎么对齐。',
+    intro: '模型之外、但对效果影响同样大的部分：数据从哪里来，特征怎样产出和处理，样本怎么来，模型怎么更新，线上线下怎么对齐，数据出了问题怎样发现。',
     chapters: [
+      {
+        slug: 'data-overview',
+        title: '数据全景：从日志到模型输入',
+        summary: '一条数据从产生到被模型用掉的五个环节，以及贯穿各环节的五个问题：时间、缺失、版本、成本、质量。日志的质量，实体的粒度。',
+        depth: 'broad',
+        status: 'draft',
+      },
+      {
+        slug: 'feature-production',
+        title: '特征的产出与取用',
+        summary: '特征的五类来源和三档时效；线上按请求还是按候选取特征的成本；新特征怎样拿到历史样本；存储的选择对算法意味着什么。',
+        depth: 'deep',
+        status: 'draft',
+        notes: [
+          { slug: 'stat-features', title: '统计特征的口径：窗口、平滑、衰减与穿越' },
+          { slug: 'upstream-features', title: '模型产出的特征与版本' },
+          { slug: 'scenario-features', title: '各场景的特征' },
+        ],
+      },
+      {
+        slug: 'feature-processing',
+        title: '特征的处理与取舍',
+        summary: '数值、类别、缺失值的处理方式对照；随模型发布的边界和词表；特征重要性的几种评法；准入与下线的公开案例。',
+        depth: 'deep',
+        status: 'draft',
+      },
       {
         slug: 'samples',
         title: '样本构造与标签',
@@ -285,11 +312,19 @@ export const parts: Part[] = [
         summary: '天级全量、增量更新、实时流式训练；模型新鲜度的收益，以及它与延迟标签的冲突。',
         depth: 'broad',
         status: 'draft',
+        notes: [{ slug: 'data-window', title: '训练数据用多久' }],
       },
       {
         slug: 'consistency',
         title: '线上线下一致性与特征穿越',
         summary: '特征快照、时间穿越、训练与服务之间的分布偏移；这类问题如何发现，如何从机制上避免。',
+        depth: 'broad',
+        status: 'draft',
+      },
+      {
+        slug: 'data-quality',
+        title: '数据质量：校验、监控与漂移',
+        summary: '数据出错为什么难发现；校验和监控看什么，漂移的阈值从哪里来；数据依赖；大促这类特殊时期怎样应对。',
         depth: 'broad',
         status: 'draft',
       },

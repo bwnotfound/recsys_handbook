@@ -33,6 +33,37 @@ title: 勘误与修订
 
 各张卡片和延伸专题里，论文本身没有给出的信息写的是“论文没有给出”，论文正文与表格不一致的地方也在原处说明，不在这里重复。
 
+## 2026-12-01
+
+这一次补了数据方向的内容，并在 2.11 节补了“输入怎样变成 token”。核对原文时发现书里原有的几处说法不准。
+
+### 事实表述的更正
+
+| 位置 | 原来的说法 | 现在的说法 | 依据 |
+|---|---|---|---|
+| [中等规模业务的 scaling 实践记录](../ranking/notes/mid-scale-practice.md)、[RankMixer 一系主干的结构细节与消融](../ranking/notes/token-mixing-details.md) | 混合之后漏掉残差和归一化，AUC 下降 0.2% | 代码里曾经漏掉，补回去以后 AUC 反而下降 0.2% | 淘宝闪购的文章原话是“补回后效果反而下降”，解释是混合以后残差对不齐 |
+| [RankMixer 一系主干的结构细节与消融](../ranking/notes/token-mixing-details.md) | 切分方式的影响小；RankUp 的随机切分比语义分组好约 0.06% | 各家对切法的结论不一致；RankUp 的做法是随机排列后再切，三个任务提升 0.06 到 0.08 个百分点 | OneTrans 说自动切分比人工分组好 0.1% 到 0.3%，淘宝闪购说自动切分最差 |
+| [每个特征独立的参数值多少](../ranking/notes/per-token-params.md) | 公开的 token 数在 16 到 32 之间；RankMixer 按语义分成十几到几十组 | 这个范围只对字节一系成立；RankMixer 没有交代分了多少组 | Wukong、MTGR 的用户画像部分是一个特征一个 token |
+| [2.11](../ranking/scaling.md) | 是否允许所有 token 相互可见，决定了用户侧的计算能不能复用 | 决定能否复用的是历史能不能看见候选，候选之间能否互相看见是另一个问题 | 各家都让候选互不可见，不影响历史部分的复用 |
+| [序列的 token 里放什么](../ranking/notes/token-content-time.md) | 不标行为类型的 Transformer 基线让“隐藏”变差 2.33%，加上行为类型以后下降 14.86% | 这是 BST 与 TransAct 两个模型的对比，两者在候选怎样接入上也不同 | 不是只改一项的消融 |
+| [2.2](../ranking/features-embedding.md) | 几家的结论一致：三类统计特征去不掉 | 多数公开结果如此。Airbnb 2026 年的 JourneyFormer 去掉人工统计特征以后线上仍然上涨 | 新的论文 |
+| [4.2](../systems/training-infra.md) | 美团把样本流拆开存放以后，离线样本存储节省八成以上 | 消息队列的存储下降十倍以上来自拆分；节省八成是整套样本治理的结果 | 文章原文 |
+
+### 结构上的调整
+
+- **第三部分从 3 章扩成 7 章。** 新增 [3.1 数据全景](../data-training/data-overview.md)、[3.2 特征的产出与取用](../data-training/feature-production.md)、[3.3 特征的处理与取舍](../data-training/feature-processing.md)、[3.7 数据质量](../data-training/data-quality.md)。原来的 3.1、3.2、3.3 顺延为 3.4、3.5、3.6。本页较早的记录里不带链接的章节编号是当时的编号。
+- **2.2 节改名**为“特征表示与 Embedding”，只讲特征进了模型以后怎样表示。产出、处理和取舍移到第三部分。
+- **2.11 节**新增“输入怎样变成 token”一节，章首增加与第六部分的分工说明。
+- **延伸专题。** 新增五篇：[统计特征的口径](../data-training/notes/stat-features.md)、[模型产出的特征与版本](../data-training/notes/upstream-features.md)、[各场景的特征](../data-training/notes/scenario-features.md)、[训练数据用多久](../data-training/notes/data-window.md)、[候选的摆放、掩码与样本的组织](../ranking/notes/candidate-layout.md)。
+- **编号引用。** 调整章节顺序以后，正文里的章节编号用 `scripts/renumber_refs.py` 按链接目标统一重算。
+
+### 调研里没有采用的内容
+
+- 客户端日志的丢失率和重复率，搜到的数字都来自厂商的宣传材料，没有采用。
+- “微信的 FeatureKV 是推荐特征的存储”这个说法找不到出处，没有写。
+- LinkedIn 的 LiGR 论文已经被作者撤稿，书里没有引用过它。
+- PSI 的阈值 0.1 和 0.25 来自信贷评分卡的行业经验，没有找到针对推荐数据的依据，书里只说明了它的出处。
+
 ## 2026-11-30
 
 这一批改动来自与公众号“Luke look 广告算法”45 篇文章的逐篇对照。公众号文章是二手资料，下面每一条都回到原论文或官方文档核对过，文章自己说错的地方没有带进来。
@@ -72,7 +103,7 @@ title: 勘误与修订
 | [target attention](../cards/target-attention.md) | 面对泳衣，买过泳镜的行为权重大 | 面对泳镜，买过泳衣的行为权重大 | 与 DIN 论文里的例子保持一致 |
 | [6.3](../generative/llm4rec.md) | KAR 把向量降到 32 维 | 降到几十维，论文举例 32 维，音乐场景线上用 64 维 | 32 维只是论文里的举例 |
 | [蒸馏与异步上游模型的细节](../ranking/notes/distill-upstream.md) | Foundation-Expert 没有给出线上的时延成本 | 给了相对值（p50 +1.2%、p99 −2.2%），没有给绝对值 | 论文新版本里有这组数字 |
-| [1.1](../pipeline/retrieval.md)、[1.3](../pipeline/re-ranking.md)、[3.2](../data-training/online-learning.md) 的时间线 | MIND、PRM、LiRank 的发表处写的是 arXiv | CIKM 2019、RecSys 2019、KDD 2024 | 写卡片时核对到了正式发表处 |
+| [1.1](../pipeline/retrieval.md)、[1.3](../pipeline/re-ranking.md)、[3.5](../data-training/online-learning.md) 的时间线 | MIND、PRM、LiRank 的发表处写的是 arXiv | CIKM 2019、RecSys 2019、KDD 2024 | 写卡片时核对到了正式发表处 |
 
 ### 结构上的调整
 

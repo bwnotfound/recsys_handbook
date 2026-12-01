@@ -73,7 +73,7 @@ title: 未归类的发现
 - DoorDash 的一篇博客报告线上 AUC 比离线低 4%，主要原因是特征有一到两天的延迟，修复以后差距缩小到 0.76%。
 - Whatnot 的博客报告把排序特征从每天更新改成每小时更新，延迟超过 24 小时的那一档损失约 1% 的 GMV。
 
-这两条都只看到转述，与 [3.3 节](../data-training/consistency.md)和[序列的实时性](../ranking/notes/sequence-freshness.md)有关。
+这两条都只看到转述，与 [3.6 节](../data-training/consistency.md)和[序列的实时性](../ranking/notes/sequence-freshness.md)有关。
 
 [cf-dim]: https://arxiv.org/abs/2509.15709
 [shark]: https://arxiv.org/abs/2308.09395

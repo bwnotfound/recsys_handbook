@@ -14,7 +14,7 @@ prev: [monolith]
 
 # MPZCH
 
-MPZCH（Multi-Probe Zero Collision Hash）是 Meta 在 2026 年提出的 Embedding 索引方法，已并入开源的 TorchRec。它用线性探测代替 hashing trick，让 ID 尽量各占一个槽，同时淘汰过期 ID 并重置槽里的权重和优化器状态，使新 ID 从零学起。同样追求无碰撞的 [Monolith](./monolith.md) 用 Cuckoo 哈希，MPZCH 则在有限的表上靠探测和淘汰来控制。特征表的整体背景见 [2.2 特征体系与 Embedding](../ranking/features-embedding.md)。
+MPZCH（Multi-Probe Zero Collision Hash）是 Meta 在 2026 年提出的 Embedding 索引方法，已并入开源的 TorchRec。它用线性探测代替 hashing trick，让 ID 尽量各占一个槽，同时淘汰过期 ID 并重置槽里的权重和优化器状态，使新 ID 从零学起。同样追求无碰撞的 [Monolith](./monolith.md) 用 Cuckoo 哈希，MPZCH 则在有限的表上靠探测和淘汰来控制。特征表的整体背景见 [2.2 特征表示与 Embedding](../ranking/features-embedding.md)。
 
 ## 要解决的问题
 
