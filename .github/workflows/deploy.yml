@@ -5,6 +5,12 @@ name: 部署到 GitHub Pages
 on:
   push:
     branches: [main]
+    # 只改这些文件时站点内容不变，不重新发布
+    paths-ignore:
+      - README.md
+      - LICENSE
+      - .gitignore
+      - scripts/**
   workflow_dispatch:
 
 permissions:

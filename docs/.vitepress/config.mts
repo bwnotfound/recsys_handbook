@@ -1,4 +1,4 @@
-import { defineConfig, type DefaultTheme } from 'vitepress'
+import { defineConfig, type DefaultTheme, type MarkdownEnv, type MarkdownRenderer } from 'vitepress'
 import { parts, chapterNo, chapterLink, noteLink } from './outline'
 
 /**
@@ -55,6 +55,23 @@ function siteBase(): string {
   return base
 }
 
+/**
+ * 建搜索索引时用的渲染：先去掉公式再渲染。
+ * 公式渲染出来是 SVG，本来就搜不到；全书两千多个公式在建索引时逐个渲染，要多花十几秒。
+ * 开头的 front matter 和标题行保持原样，索引里的标题和锚点与页面一致。
+ */
+function renderForSearch(src: string, env: MarkdownEnv, md: MarkdownRenderer): string {
+  const fm = src.match(/^---\n[\s\S]*?\n---\n/)?.[0] ?? ''
+  const body = src
+    .slice(fm.length)
+    .replace(/\$\$[\s\S]+?\$\$/g, '')
+    .split('\n')
+    .map((line) => (/^#{1,6}\s/.test(line) ? line : line.replace(/\$[^$\n]+?\$/g, '')))
+    .join('\n')
+  const html = md.render(fm + body, env)
+  return env.frontmatter?.search === false ? '' : html
+}
+
 export default defineConfig({
   base: siteBase(),
   lang: 'zh-CN',
@@ -86,6 +103,10 @@ export default defineConfig({
   },
   vite: {
     build: { chunkSizeWarningLimit: 3000 },
+    resolve: {
+      // Mermaid 用包里预构建好的浏览器版本。从源码入口打包要处理它依赖的几千个模块，构建多花十几秒
+      alias: [{ find: /^mermaid$/, replacement: 'mermaid/dist/mermaid.esm.min.mjs' }],
+    },
   },
   themeConfig: {
     nav: [
@@ -107,6 +128,7 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        _render: renderForSearch,
         miniSearch: {
           options: { tokenize },
           searchOptions: { combineWith: 'AND', fuzzy: 0.2, prefix: true },
