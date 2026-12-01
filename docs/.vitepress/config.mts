@@ -94,6 +94,7 @@ export default defineConfig({
       { text: '全局时间线', link: '/timeline' },
       { text: '模型卡片', link: '/cards/' },
     ],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/bwnotfound/recsys_handbook', ariaLabel: 'GitHub 仓库' }],
     sidebar: buildSidebar(),
     outline: { level: [2, 3], label: '本页目录' },
     docFooter: { prev: '上一章', next: '下一章' },
