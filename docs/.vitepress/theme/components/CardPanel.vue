@@ -59,6 +59,10 @@ const body = ref<HTMLElement | null>(null)
 
 const cleanPath = (p: string) => decodeURIComponent(p).replace(/\.html$/, '')
 
+/** 站点部署在子路径下时，浏览器里的路径带着这个前缀；resolve 和条目的 path 用的都是不带前缀的站内路径 */
+const BASE = withBase('/')
+const stripBase = (p: string) => (BASE !== '/' && p.startsWith(BASE) ? '/' + p.slice(BASE.length) : p)
+
 /**
  * VitePress 的路由在 window 的捕获阶段处理链接点击，比这里能挂的任何点击监听都早，
  * 所以不能靠拦截 click 来阻止跳转。做法分两步：按下鼠标（或在链接上按回车）时记下
@@ -94,7 +98,7 @@ function beforeRouteChange(to: string): boolean | void {
   const path = cleanPath(new URL(to, location.href).pathname)
   if (!press || press.path !== path || Date.now() - press.at > 2000) return
   if (path === cleanPath(route.path)) return
-  const entry = resolve(path)
+  const entry = resolve(stripBase(path))
   if (!entry) return
   const at = stack.value.findIndex((x) => x.path === entry.path)
   if (at >= 0) stack.value = stack.value.slice(0, at + 1)
@@ -130,7 +134,7 @@ watch(current, async (entry) => {
  * 浏览器会按当前所在的页面去解析，指向就错了。这里按条目本来的地址把它们改成绝对地址。
  */
 function absolutizeLinks(entry: Entry) {
-  const base = new URL(entry.path + '.html', location.origin)
+  const base = new URL(withBase(entry.path + '.html'), location.origin)
   for (const a of body.value?.querySelectorAll<HTMLAnchorElement>('.vp-doc a[href]') ?? []) {
     const href = a.getAttribute('href') ?? ''
     if (/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) continue

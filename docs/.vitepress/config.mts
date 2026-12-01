@@ -44,7 +44,19 @@ const tokenize = (text: string): string[] => {
   return tokens
 }
 
+/**
+ * 站点的访问路径前缀。本地开发和部署在域名根路径时是 /；部署到 GitHub Pages 的项目站点时是 /<仓库名>/，
+ * 由部署流程通过环境变量 VITEPRESS_BASE 传入，这里不写死仓库名。
+ */
+function siteBase(): string {
+  let base = (process.env.VITEPRESS_BASE ?? '').trim() || '/'
+  if (!base.startsWith('/')) base = '/' + base
+  if (!base.endsWith('/')) base += '/'
+  return base
+}
+
 export default defineConfig({
+  base: siteBase(),
   lang: 'zh-CN',
   title: '推荐系统全景',
   description: '给精排工程师的推荐系统学习手册',

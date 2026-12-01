@@ -4,6 +4,8 @@
 
 共 42 章、51 篇延伸专题、102 张模型卡片，资料核对至 2026 年 11 月。
 
+在线阅读：<https://bwnotfound.github.io/recsys_handbook/>
+
 ## 内容
 
 | 部分 | 主题 |
@@ -34,6 +36,10 @@ npm install
 npm run dev      # 本地预览
 npm run build    # 生成静态站点到 docs/.vitepress/dist
 ```
+
+## 部署
+
+推送到 `main` 后，[GitHub Actions](.github/workflows/deploy.yml) 自动构建并发布到 GitHub Pages。站点的路径前缀由部署流程传入，配置里没有写死仓库名，fork 以后在 Settings → Pages 里把 Source 选成 GitHub Actions 就能用。
 
 ## 说明
 
