@@ -1,0 +1,21 @@
+.github/workflows/deploy.yml
+  s_a8ae89c5809b7b::t_3f986e65b4f8f1 8-13
+docs/.vitepress/config.mts
+  s_a8ae89c5809b7b::t_fc90b21f77212b 1,58-74,106-109,131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8-2612011236.39",
+  "base_commit_sha": "e5bb520d2732b01649eae71307dc8b383351a257",
+  "prompts": {},
+  "sessions": {
+    "s_a8ae89c5809b7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7aad0177-e87e-46b8-b252-280c8e838b56",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "bwnotfound <2846131442@qq.com>"
+    }
+  }
+}
