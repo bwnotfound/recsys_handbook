@@ -1,0 +1,45 @@
+README.md
+  s_a8ae89c5809b7b::t_5b7c53091f5795 5,28
+docs/.vitepress/outline.ts
+  s_a8ae89c5809b7b::t_e7542dfe46afc9 471
+docs/appendix/changelog.md
+  s_a8ae89c5809b7b::t_39e272651a08f9 62
+docs/data-training/data-overview.md
+  s_a8ae89c5809b7b::t_a65b5d442bb496 136
+docs/data-training/data-quality.md
+  s_a8ae89c5809b7b::t_732907b8e6e9f0 69,117-126
+docs/data-training/feature-processing.md
+  s_a8ae89c5809b7b::t_ca8edce5b44192 138-139,194-195,244-245,290
+docs/data-training/feature-production.md
+  s_a8ae89c5809b7b::t_fb8031c77dd434 84,114-123,143,217-218
+docs/data-training/notes/data-window.md
+  s_a8ae89c5809b7b::t_b1b6fd5139c33e 50-62,80
+docs/intro/how-to-read.md
+  s_a8ae89c5809b7b::t_ee887c3fb9aa59 92-93
+docs/ranking/fusion.md
+  s_a8ae89c5809b7b::t_655f11a616f74b 164-165
+docs/ranking/playbook.md
+  s_a8ae89c5809b7b::t_1a0764bb52975e 46-55
+docs/ranking/scaling.md
+  s_a8ae89c5809b7b::t_ba11d98acbecf5 208
+docs/scenarios/conversion-feed.md
+  s_a8ae89c5809b7b::t_9a68f6963cdf3f 31-34
+docs/scenarios/notes/practice-notes.md
+  s_a8ae89c5809b7b::t_a451ed31d393ed 1-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8-2612011236.39",
+  "base_commit_sha": "dd16c89a651e6601e5e1a6145d5bf080bebf11d9",
+  "prompts": {},
+  "sessions": {
+    "s_a8ae89c5809b7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7aad0177-e87e-46b8-b252-280c8e838b56",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "bwnotfound <2846131442@qq.com>"
+    }
+  }
+}
