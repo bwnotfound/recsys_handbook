@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig, type DefaultTheme, type MarkdownEnv, type MarkdownRenderer } from 'vitepress'
 import { parts, chapterNo, chapterLink, noteLink } from './outline'
 
@@ -72,6 +73,11 @@ function renderForSearch(src: string, env: MarkdownEnv, md: MarkdownRenderer): s
   return env.frontmatter?.search === false ? '' : html
 }
 
+// 以更新报告中最新的版本为准。
+const report = readFileSync(new URL('../appendix/changelog.md', import.meta.url), 'utf8')
+const version = report.match(/^## (v\d+\.\d+\.\d+) · /m)?.[1]
+if (!version) throw new Error('更新报告缺少版本标题，例如 ## v1.0.0 · 2026-12-16')
+
 export default defineConfig({
   base: siteBase(),
   lang: 'zh-CN',
@@ -114,6 +120,7 @@ export default defineConfig({
       { text: '全书大纲', link: '/outline' },
       { text: '全局时间线', link: '/timeline' },
       { text: '模型卡片', link: '/cards/' },
+      { text: version + ' 更新报告', link: '/appendix/changelog' },
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/bwnotfound/recsys_handbook', ariaLabel: 'GitHub 仓库' }],
     sidebar: buildSidebar(),

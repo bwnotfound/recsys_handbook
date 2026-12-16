@@ -94,6 +94,7 @@ export const parts: Part[] = [
       },
       {
         slug: 're-ranking',
+        notes: [{ slug: 'user-fatigue', title: '用户疲劳与重复推荐' }],
         title: '重排与混排',
         summary: '从逐条打分到列表级建模，再到生成器与评估器范式；多样性；广告与自然内容如何合成一个列表，点位面对的位置效应。',
         depth: 'broad',
@@ -555,8 +556,8 @@ export const parts: Part[] = [
       },
       {
         slug: 'changelog',
-        title: '勘误与修订',
-        summary: '事实表述的更正和结构上的调整，按日期记录。',
+        title: '更新报告与勘误',
+        summary: '按版本查看新增内容、修订和勘误，附待核实的条目。',
         depth: 'broad',
         status: 'draft',
       },
