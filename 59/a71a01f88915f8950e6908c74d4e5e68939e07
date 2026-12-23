@@ -1,0 +1,153 @@
+README.md
+  s_e04542a649537d::t_3cfdc45802e948 5,15
+docs/.vitepress/outline.ts
+  s_e04542a649537d::t_c75e2c3c238209 196-197,202-211
+docs/appendix/changelog.md
+  s_e04542a649537d::t_03f5559c4bd10d 9-15,60,64,66,73,139,146-148
+docs/appendix/glossary.md
+  s_e04542a649537d::t_9532ad196eefe3 28-29,50,54,66-67,70-72,78,80,91,111,116
+docs/cards/isotonic-regression.md
+  s_e04542a649537d::t_48bdc966a51176 37
+docs/cards/negative-sampling-correction.md
+  s_e04542a649537d::t_1b7325b0b8b101 38
+docs/cards/youtube-dnn.md
+  s_e04542a649537d::t_3dfea83cc6e27e 88
+docs/data-training/consistency.md
+  s_e04542a649537d::t_a4832851f14e57 76,168
+docs/data-training/data-quality.md
+  s_e04542a649537d::t_1a9d8fd13a5056 112,162
+docs/data-training/feature-production.md
+  s_e04542a649537d::t_9932e9b3efb886 108,159
+docs/data-training/notes/data-window.md
+  s_e04542a649537d::t_e3ebe877abad5a 75
+docs/data-training/online-learning.md
+  s_e04542a649537d::t_59440e977fa902 156
+docs/data-training/samples.md
+  s_e04542a649537d::t_a0016d08146b49 77,103,115,144
+docs/evaluation/ab-testing.md
+  s_e04542a649537d::t_5e6274d7e9e160 148
+docs/evaluation/bias.md
+  s_e04542a649537d::t_783f9ebdaef30e 83,147
+docs/evaluation/explore-coldstart.md
+  s_e04542a649537d::t_2a8236e3c2f638 143
+docs/evaluation/metric-gap.md
+  s_e04542a649537d::t_05d6c2917efa9d 19,24
+docs/evaluation/offline-eval.md
+  s_e04542a649537d::t_7add276016c8d7 77,148
+docs/generative/llm4rec.md
+  s_e04542a649537d::t_5e70df9ba9eb0c 110
+docs/generative/reality-check.md
+  s_e04542a649537d::t_602c3ab6115ac0 10,23,26,51,74
+docs/generative/semantic-id.md
+  s_e04542a649537d::t_ecad28c5d16b34 68
+docs/intro/landscape.md
+  s_e04542a649537d::t_03464e15e7c942 53
+docs/ranking/basics.md
+  s_e04542a649537d::t_098a41599ce8cd 52,77,79,96-100
+docs/ranking/calibration.md
+  s_e04542a649537d::t_6c42729cb94536 218
+docs/ranking/conversion.md
+  s_e04542a649537d::t_9104ffdb022f0e 2,46,51,77,80,101,103,121,152,162,179,186-187,191-192
+docs/ranking/feature-interaction.md
+  s_e04542a649537d::t_8bda8d2ae11991 177
+docs/ranking/features-embedding.md
+  s_e04542a649537d::t_0db7a91d55667a 242
+docs/ranking/fusion.md
+  s_e04542a649537d::t_bd5dee8a7eb747 156
+docs/ranking/images/delayed-feedback/streams.svg
+  s_e04542a649537d::t_04b89f167a76c0 1-34
+docs/ranking/long-sequence.md
+  s_e04542a649537d::t_caf708a1d6ddb5 256
+docs/ranking/losses.md
+  s_e04542a649537d::t_65fea8256a248e 251
+docs/ranking/notes/auto-tuning.md
+  s_e04542a649537d::t_5fb582fd59b62f 10
+docs/ranking/notes/auxiliary-losses.md
+  s_e04542a649537d::t_da9af71a7409b0 10
+docs/ranking/notes/baseline-tuning.md
+  s_e04542a649537d::t_03563bedaa23a7 10
+docs/ranking/notes/calibration-binning.md
+  s_e04542a649537d::t_f255710b67d6b5 10
+docs/ranking/notes/calibration-breakers.md
+  s_e04542a649537d::t_f1379706006e84 10,45
+docs/ranking/notes/calibration-business.md
+  s_e04542a649537d::t_45ee867f0f5a50 10
+docs/ranking/notes/calibration-metrics.md
+  s_e04542a649537d::t_3c70bbf0c61055 10
+docs/ranking/notes/candidate-layout.md
+  s_e04542a649537d::t_56b3dc08b27081 10
+docs/ranking/notes/continuous-targets.md
+  s_e04542a649537d::t_62f881ddc7cb15 10
+docs/ranking/notes/conversion-windows.md
+  s_e04542a649537d::t_5b280294b392a8 3,10
+docs/ranking/notes/delayed-feedback-losses.md
+  s_e04542a649537d::t_cbba4a12176dd7 3,10
+docs/ranking/notes/distill-upstream.md
+  s_e04542a649537d::t_5718be5e971af6 10
+docs/ranking/notes/distillation-losses.md
+  s_e04542a649537d::t_58468285d619c8 10
+docs/ranking/notes/imbalance.md
+  s_e04542a649537d::t_22fa0fe802b998 10,35
+docs/ranking/notes/merge-or-split.md
+  s_e04542a649537d::t_2bc6c493c7a390 10
+docs/ranking/notes/mfu.md
+  s_e04542a649537d::t_9381a4491cee2e 10
+docs/ranking/notes/mid-scale-practice.md
+  s_e04542a649537d::t_c56da1e255ce2d 10
+docs/ranking/notes/partitioned-norm.md
+  s_e04542a649537d::t_8e5aee6f1650ca 10
+docs/ranking/notes/per-token-params.md
+  s_e04542a649537d::t_d81c2df077bd86 48
+docs/ranking/notes/ranking-loss-weights.md
+  s_e04542a649537d::t_ea1ed28edc1287 10
+docs/ranking/notes/scaling-curves.md
+  s_e04542a649537d::t_3f40135a5f0f2b 10
+docs/ranking/notes/scenario-injection.md
+  s_e04542a649537d::t_f783d2753ea66c 10
+docs/ranking/notes/scenario-task-structure.md
+  s_e04542a649537d::t_7a561e258c48ef 10
+docs/ranking/notes/small-scenario-startup.md
+  s_e04542a649537d::t_e76e123d59f8c9 10
+docs/ranking/notes/stats-vs-sequence.md
+  s_e04542a649537d::t_c7821666e2406c 52
+docs/ranking/notes/token-content-time.md
+  s_e04542a649537d::t_cc7a5e80b75b94 60
+docs/ranking/notes/token-mixing-details.md
+  s_e04542a649537d::t_9bc76a25cb8586 10,116
+docs/ranking/notes/tuning-pitfalls.md
+  s_e04542a649537d::t_81047eacb6411d 10
+docs/ranking/playbook.md
+  s_e04542a649537d::t_f5ad5fdbd70a17 93,108
+docs/ranking/sequence-basics.md
+  s_e04542a649537d::t_aba033b05ec263 172
+docs/scenarios/ads.md
+  s_e04542a649537d::t_2992aead82461e 109,137,166,169,173
+docs/scenarios/conversion-feed.md
+  s_e04542a649537d::t_b5d65a6389b1c8 60,72,82,109,117,156,159-162
+docs/scenarios/ecommerce.md
+  s_e04542a649537d::t_2d7a504c0ea27d 121
+docs/scenarios/local-services.md
+  s_e04542a649537d::t_b74d6ad1f789e7 103,148
+docs/scenarios/scenario-overview.md
+  s_e04542a649537d::t_3ffdb996a63025 60-61,74
+docs/systems/training-infra.md
+  s_e04542a649537d::t_0df998159db852 142
+docs/ranking/delayed-feedback.md
+  s_e04542a649537d::t_afbe10ae16d1ba 1-367
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59a71a01f88915f8950e6908c74d4e5e68939e07",
+  "prompts": {},
+  "sessions": {
+    "s_e04542a649537d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5fa1220e-1eec-4403-95de-e6beb1881ff8",
+        "model": "unknown"
+      },
+      "human_author": "bwnotfound <2846131442@qq.com>"
+    }
+  }
+}
