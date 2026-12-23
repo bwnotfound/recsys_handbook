@@ -193,15 +193,24 @@ export const parts: Part[] = [
       },
       {
         slug: 'conversion',
-        title: '转化预估：选择偏差、延迟反馈与稀疏正样本',
-        summary: 'ESMM 与全空间建模、延迟反馈建模、深度转化与正样本稀疏；与重视完单的场景直接相关。',
+        title: '转化预估：选择偏差、稀疏正样本与目标定义',
+        summary: 'ESMM 与全空间建模、借助浅层行为缓解正样本稀疏、因果修正、净转化与归因口径；与重视完单的场景直接相关。',
         depth: 'deep',
         status: 'draft',
         notes: [
           { slug: 'esmm-issues', title: 'ESMM 的已知问题与 ESCM² 的修正' },
+          { slug: 'sparse-and-cancel', title: '正样本稀疏与转化后撤销' },
+        ],
+      },
+      {
+        slug: 'delayed-feedback',
+        title: '延迟反馈：转化晚到时怎样训练',
+        summary: '标签没到齐时训练会偏多少；等待、回补、加权、建模延迟分布四类做法各改了什么；日更与流式的选择，评估与监控怎样避开未成熟的标签。',
+        depth: 'deep',
+        status: 'draft',
+        notes: [
           { slug: 'delayed-feedback-losses', title: '延迟反馈各方法的损失、假设与数字对照' },
           { slug: 'conversion-windows', title: '观察窗与归因窗：公开的延迟分布和窗口取值' },
-          { slug: 'sparse-and-cancel', title: '正样本稀疏与转化后撤销' },
         ],
       },
       {

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="820" height="372" fill="#ffffff"/>
+  <g font-size="13" font-weight="600" fill="#213547" text-anchor="middle">
+    <text x="270" y="28">点击</text><text x="390" y="28">观察窗结束</text><text x="560" y="28">转化到达</text><text x="740" y="28">归因窗结束</text>
+  </g>
+  <g stroke="#d1d5db" stroke-dasharray="3 4">
+    <line x1="270" y1="38" x2="270" y2="318"/><line x1="390" y1="38" x2="390" y2="318"/><line x1="560" y1="38" x2="560" y2="318"/><line x1="740" y1="38" x2="740" y2="318"/>
+  </g>
+  <g stroke="#9aa0a6" stroke-width="1.5">
+    <line x1="230" y1="80" x2="780" y2="80"/><line x1="230" y1="148" x2="780" y2="148"/><line x1="230" y1="216" x2="780" y2="216"/><line x1="230" y1="284" x2="780" y2="284"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#213547">
+    <text x="20" y="77">等标签成熟</text><text x="20" y="145">先负后补（FNW）</text><text x="20" y="213">观察窗加补正（ES-DFM）</text><text x="20" y="281">正负都补（DEFER）</text>
+  </g>
+  <g font-size="12" fill="#6b7280">
+    <text x="20" y="96">标签准，样本最旧</text><text x="20" y="164">样本最新，假负最多</text><text x="20" y="232">窗内转化直接为正</text><text x="20" y="300">每条样本恰好出现两次</text>
+  </g>
+  <g stroke-width="2" stroke="#3451b2">
+    <circle cx="740" cy="80" r="11" fill="#3451b2"/><circle cx="560" cy="148" r="11" fill="#3451b2"/><circle cx="560" cy="216" r="11" fill="#3451b2"/><circle cx="560" cy="284" r="11" fill="#3451b2"/>
+  </g>
+  <g stroke-width="2" stroke="#6b7280" fill="#ffffff">
+    <circle cx="270" cy="148" r="11"/><circle cx="390" cy="216" r="11"/><circle cx="390" cy="284" r="11"/>
+  </g>
+  <rect x="729" y="273" width="22" height="22" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+  <g font-size="13" font-weight="600" text-anchor="middle">
+    <g fill="#ffffff"><text x="740" y="84.5">1</text><text x="560" y="152.5">1</text><text x="560" y="220.5">1</text><text x="560" y="288.5">1</text></g>
+    <g fill="#213547"><text x="270" y="152.5">0</text><text x="390" y="220.5">0</text><text x="390" y="288.5">0</text><text x="740" y="288.5">0</text></g>
+  </g>
+  <g font-size="12" fill="#6b7280">
+    <circle cx="150" cy="346" r="7" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="164" y="350">以负标签进入训练</text>
+    <circle cx="320" cy="346" r="7" fill="#3451b2"/><text x="334" y="350">以正标签进入训练</text>
+    <rect x="483" y="339" width="14" height="14" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/><text x="504" y="350">最终没有转化的样本，再补一次负标签</text>
+  </g>
+</svg>
