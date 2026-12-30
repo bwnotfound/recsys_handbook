@@ -187,6 +187,22 @@ AdaSparse 的论文和美团的一篇实践文章都观察到，场景不是分�
 各篇论文分场景的具体数字、极小场景的反例、判断该不该合并的办法，见[合并还是拆开：分场景的数字](./notes/merge-or-split.md)。
 :::
 
+## 一个点位的正样本，能不能给另一个点位用
+
+在首页看到牛奶又划走，随后搜“无乳糖牛奶”并下单。若两个点位共用一个用户和商品的日标签，这条首页曝光也会被记成正样本。预测“今天会不会买”可以这样定义，预测“从这张卡进店并购买”就错了。反过来，把没有进店的人记成店内商品的负样本，也会给店内排序引入一批根本没有机会选择的人。
+
+[京东][more-jj]把主站行为和训练样本引进即时零售，同时保留配送费、距离等独有输入，联合训练后线上只用目标场景的塔打分。哪些信息值得借，可以分三次看。<Badge type="warning" text="判断" />
+
+| 保持目标点位测试样本不变 | 新加的东西 | 如果变差，优先查什么 |
+|---|---|---|
+| 只用本场景训练，补主站历史 | 行为信息 | 时间有没有穿越，商品能否对齐 |
+| 再加入主站训练任务 | 共享参数的梯度 | 主站样本多，更新是否几乎全由主站决定 |
+| 比较独立塔和共享输出 | 决策边界 | 两处的正例定义和基础转化率是否一致 |
+
+还要保留只在目标场景出现的人。只评同时用过两个频道的老用户，看不到新用户是否受益。按能否找到主站历史、供给重叠程度和地区分别报结果，常比只报合并后的 AUC 有用。线上拆塔后，拿同一批样本分别走完整图和裁剪图，核对目标塔的分数。共享层若还依赖另一个场景的实时输入，删掉它的输出头并不能省下这次取数。
+
+搜索词能否给推荐复用，见[电商](../scenarios/ecommerce.md)里的七鲜案例。
+
 ## 实践评价
 
 ::: warning 说明
@@ -271,6 +287,7 @@ AdaSparse 的论文和美团的一篇实践文章都观察到，场景不是分�
 
 文章：
 
+- [京东，京东 LBS 推荐算法实践][more-jj]
 - 美团技术团队，[MTFM 落地实践][mtfm-blog]，2026 年 9 月。有单业务与多业务训练的对照，以及小业务训练不稳定的处理办法。
 - 美团技术团队，[HiNet 实践][hinet-blog]，2023 年。HiNet 的中文解读和线上结果。
 - Meta Engineering，[Meta's Generative Ads Model (GEM)][gem]，2025 年。跨产品的基座模型怎样迁移到各个下游模型。
@@ -290,3 +307,4 @@ AdaSparse 的论文和美团的一篇实践文章都观察到，场景不是分�
 [mtfm-blog]: https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html
 [hinet-blog]: https://tech.meituan.com/2023/03/23/recommendation-multi-scenario:task.html
 [gem]: https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/
+[more-jj]: https://segmentfault.com/a/1190000043632802

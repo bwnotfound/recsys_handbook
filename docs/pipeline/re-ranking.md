@@ -138,6 +138,16 @@ milestones:
 
 模型上的处理方法见 [5.3 节](../evaluation/bias.md)的位置偏差部分。
 
+## 从一列到一整页
+
+同一行里的店铺左右滑动，行与行之间上下滚动。用户能看到第几家店，既取决于这家店在行内的名次，也取决于这一行摆在哪里。[DoorDash 的首页][more-ds]先为各栏找店、排店，再在同类栏目之间比较，最后把不同组的栏目混在一页里。行内已经排好，整行的特征才算得出来。
+
+如果用各行的点击次数训练纵向排序，第一行尤其占便宜。可以把“是否滚到这一行”和“看到这一行后是否点了一家店”分开记录。前者受上面几行影响。第一行已经顺利满足需求，下面几行都没有曝光，给它们各记一个负样本会学错。<Badge type="warning" text="判断" />
+
+[eBay][more-page]在商品详情页用两阶段循环神经网络逐个选模块，前面选过的模块影响后面的分数。只保留每一步最好的一个选择，可能错过搭配起来更好的两行。束搜索保留几种排法继续往下算。论文第 8 节还试过从第一格和较后的位置开始束搜索。延后启动的版本在线上反而更好。搜索得更充分只保证有机会找到模型偏爱的排列，评分不准时，用户未必更喜欢它。
+
+[Netflix 的 GenPage][more-genpage]把行和内容的生成放进同一个序列。读这些工作时要看候选粒度。给定商品重排、给定模块重排、连模块里的内容一起选，能改动的范围各不相同。带数字的例子见[推荐点位全景](../scenarios/placements.md)。
+
 ## 与精排的关系
 
 重排直接使用精排的输出。PRM 的输入是精排的特征加位置信息。评估模型本质上是一个考虑了上下文的预估模型，它会继承精排在校准和偏差上的问题。
@@ -177,6 +187,7 @@ milestones:
 
 论文：
 
+- [eBay，Page-level Optimization of e-Commerce Item Recommendations][more-page]
 - [Fast Greedy MAP Inference for Determinantal Point Process to Improve Recommendation Diversity][dpp]，Hulu，NeurIPS 2018
 - [PRM][prm]：Personalized Re-ranking for Recommendation，arXiv 2019
 - [Ads Allocation in Feed via Constrained Optimization][linkedin]，LinkedIn，KDD 2020
@@ -188,6 +199,12 @@ milestones:
 - [MIAA][miaa]，美团，arXiv 2024
 - [NLGR][nlgr]，美团，WWW 2025
 
+文章：
+
+- [DoorDash，Shipping a Production Transformer for Homepage Store Ranking][more-ds]
+- [Netflix，GenPage][more-genpage]
+
+
 [dpp]: https://arxiv.org/abs/1709.05135
 [prm]: https://arxiv.org/abs/1904.06813
 [linkedin]: https://doi.org/10.1145/3394486.3403391
@@ -198,3 +215,6 @@ milestones:
 [pier]: https://arxiv.org/abs/2302.03487
 [miaa]: https://arxiv.org/abs/2401.01656
 [nlgr]: https://arxiv.org/abs/2502.06097
+[more-page]: https://arxiv.org/pdf/2108.05891
+[more-ds]: https://careersatdoordash.com/blog/homepage-store-ranking-transformer/
+[more-genpage]: https://netflixtechblog.com/genpage-towards-end-to-end-generative-homepage-construction-at-netflix-77146fba8a08

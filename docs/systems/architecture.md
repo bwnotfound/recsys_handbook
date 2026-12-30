@@ -145,6 +145,23 @@ Meta 的 ERCache 在模型服务失败时用缓存的用户表示兜底，而不
 
 模型需要能够在部分输入缺失或过期的情况下给出合理的结果。<Badge type="warning" text="判断" />
 
+## 三十多个点位要维护多少套服务
+
+[京东即时零售][more-jj]公开的改造有两个方向。原先本地业务和全国商品推荐耦合很深，改一次附近商品还要检查主站有没有变化。他们把两条链路拆开，又让本地业务里的门店、商品、门店下的商品列表共用一套模板。能否独立发布和能复用多少计算，是两件可以分开做的事。
+
+[DoorDash][more-ab]把取候选、排序、补全展示信息等步骤抽成算子，用有向无环图描述依赖。比如两个栏目都要店铺信息，可以先把门店编号合并再批量查，返回时按各自的顺序还原。店名相同不代表配送承诺相同，缓存可送范围时还得区分地址和时间。
+
+下表是一种简化设计。<Badge type="warning" text="判断" />
+
+| 请求 | 可以共用 | 必须保留的差别 |
+|---|---|---|
+| 附近门店 | 地址校验、门店信息 | 候选主键是店，一家店占一行 |
+| 附近商品 | 可履约门店、库存服务 | 同一商品在不同店的价格和库存 |
+| 进店选品 | 商品特征、计价 | 只在指定门店里取货，缺货不能改推别家 |
+| 首页混排 | 上述结果 | 固定入口、跨业务配额和最终位置 |
+
+接入一个新点位时，可以把同一次请求复制给新旧流程，固定候选、模型和库存版本。先按门店或门店商品对比较各步的输入输出，再比较最终卡片。尤其要回放三种容易漏掉的请求。附近确实没有店，查门店超时，店铺有货但商品特征缺失。第一种可以展示空状态，第二种需要记录故障，第三种也许还能用店内销量排序。三种情况都返回空数组，监控就解释不了哪一步丢了供给。
+
 ## 与精排的关系
 
 链路给精排划定了三个数：候选有多少条，每条能用多少时间，总共能用多少机器。
@@ -194,6 +211,8 @@ Meta 的 ERCache 在模型服务失败时用缓存的用户表示兜底，而不
 
 文章：
 
+- [京东，京东 LBS 推荐算法实践][more-jj]
+- [DoorDash，Leveraging a Pipeline Design Pattern to Modularize Recommendations][more-ab]
 - Twitter，[开源推荐算法代码][twitter]，2023 年。
 - Meta Engineering，[Scaling the Instagram Explore recommendations system][explore]，2023 年。
 - Meta Engineering，[Meta Adaptive Ranking Model][arm]，2026 年。
@@ -209,3 +228,5 @@ Meta 的 ERCache 在模型服务失败时用缓存的用户表示兜底，而不
 [explore]: https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/
 [arm]: https://engineering.fb.com/2026/03/31/ml-applications/meta-adaptive-ranking-model-bending-the-inference-scaling-curve-to-serve-llm-scale-models-for-ads/
 [andromeda]: https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/
+[more-jj]: https://segmentfault.com/a/1190000043632802
+[more-ab]: https://careersatdoordash.com/blog/pipeline-design-pattern-recommendation/

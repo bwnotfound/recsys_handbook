@@ -15,13 +15,16 @@ function cardsOf(part: (typeof parts)[number], ch: (typeof parts)[number]['chapt
 
 const statusLabels: Record<Status, string> = { planned: '待写', draft: '初稿', done: '已定稿' }
 
-const total = computed(() => parts.reduce((n, p) => n + p.chapters.length, 0))
-const written = computed(() => parts.reduce((n, p) => n + p.chapters.filter((c) => c.status !== 'planned').length, 0))
+// 版本报告的章数含导读，附录另计。
+const chapters = parts.filter(p => p.dir !== 'appendix')
+const appendixCount = parts.find(p => p.dir === 'appendix')?.chapters.length ?? 0
+const total = computed(() => chapters.reduce((n, p) => n + p.chapters.length, 0))
+const written = computed(() => chapters.reduce((n, p) => n + p.chapters.filter((c) => c.status !== 'planned').length, 0))
 </script>
 
 <template>
   <div class="bo">
-    <p class="bo-progress">全书 {{ total }} 章，已写 {{ written }} 章。标“深”的章节写到结构细节与落地经验，其余章节讲清脉络。</p>
+    <p class="bo-progress">全书 {{ total }} 章，已写 {{ written }} 章，另有 {{ appendixCount }} 页附录。标“深”的章节写到结构细节与落地经验，其余章节讲清脉络。</p>
     <section v-for="part in parts" :key="part.dir">
       <h2 :id="part.dir">{{ part.no === null ? part.title : `${part.label} · ${part.title}` }}</h2>
       <p class="bo-intro">{{ part.intro }}</p>

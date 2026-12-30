@@ -118,6 +118,16 @@ milestones:
 
 业务指标的口径上，Airbnb 的[论文][airbnb-map]报告的是“未取消的订单”。
 
+## 同一个人换了收货地址
+
+周一中午在公司，周六中午在家。只用“午餐”过滤历史，召回的常点餐厅可能一家也送不到。把公司附近的行为全删掉，又丢掉了用户爱吃川菜、通常点一人份这些可以带走的信息。
+
+[一项外卖推荐研究][more-hh]把两种目的分开处理。找熟店的 RepRec 看以前下单时的情境和现在有多像。找新店的 ExpRec 还借用相似用户和其他人的情境信息。一个简单的验证办法是分别统计当前地址能送到的老店数，以及最后买的店在这个地址有没有买过。全平台第一次买、换地址第一次买、熟店换分店，代表三种不同的冷启动。<Badge type="info" text="仅离线" />
+
+[京东小时购][more-jj]把这个问题再往商品层推进了一步。门店是否可履约先由地理信息系统判断，排序还要比较距离、配送费和预计送达时间。附近页面能直接比较本地报价，主站首页则可能同时出现一件明天到的便宜商品和一件半小时到的同款。按商品编号去重以前要想清楚，用户是不是正在比较这两种履约方式。
+
+若页面只能留一张卡，可以在卡上保留两种报价，也可以替用户选一种。前者要记录用户看到的每种报价，后者要记录落选的原因。否则，日志里只看到近店成交更多，分不清是用户选了近店，还是系统从没让远店出现。两阶段的截断和样本口径见[门店、商品与层级推荐](./store-item.md)。<Badge type="warning" text="判断" />
+
 ## 小流量
 
 本地生活的场景多而且变化快。美团的 [SwAN](../cards/swan.md) 提到他们每月上线和下线两百多个场景，新场景每天只有几千到几万次曝光。它的做法是给场景之间建立相似关系，新场景借用相似旧场景的表示，不需要重新训练。线上点击率比 [PLE](../cards/ple.md) 高 5.64%，小场景上提升最大。
@@ -181,6 +191,7 @@ milestones:
 
 论文：
 
+- [Li 等，Recommender for Its Purpose: Repeat and Exploration in Food Delivery Recommendations][more-hh]
 - [BASM: A Bottom-up Adaptive Spatiotemporal Model for Online Food Ordering Service][basm]，饿了么，arXiv 2022
 - [Fragment and Integrate Network (FIN)][fin]，饿了么，CIKM 2023
 - [Exploring the Spatiotemporal Features of Online Food Recommendation Service][stfeat]，饿了么，SIGIR 2023
@@ -194,6 +205,7 @@ milestones:
 
 文章：
 
+- [京东，京东 LBS 推荐算法实践][more-jj]
 - Uber Engineering，[Food Discovery with Uber Eats: Recommending for the Marketplace][uber18]，2018 年。多目标约束优化的推导和系数的调法。
 - Uber Engineering，[Next-Gen Restaurant Recommendation][uber26]，2026 年。
 
@@ -209,3 +221,5 @@ milestones:
 [tsgear]: https://arxiv.org/abs/2611.12180
 [uber18]: https://www.uber.com/us/en/blog/uber-eats-recommending-marketplace/
 [uber26]: https://www.uber.com/us/en/blog/next-gen-restaurant-recommendation/
+[more-hh]: https://arxiv.org/pdf/2402.14440
+[more-jj]: https://segmentfault.com/a/1190000043632802

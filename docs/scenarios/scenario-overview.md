@@ -74,6 +74,8 @@ verified: '2026-11'
 - 不同场景的数据能不能一起训练一个模型，见 [2.10 节](../ranking/multi-scenario.md)。
 - 不同场景的结果怎样排进同一个列表，见 [1.3 节](../pipeline/re-ranking.md)的混排部分。
 
+同一个行业还可以按用户眼下的任务细分。先看[推荐点位全景](./placements.md)，再沿两条路线读。想知道怎么选商品，可以看[相关推荐](./related-items.md)、[门店选品](./store-item.md)和[购物篮](./basket.md)。想知道什么时候值得再联系用户，可以看[复购](./repeat-purchase.md)、[营销](./marketing.md)和[通知](./push.md)。
+
 ## 读一个新场景时问什么
 
 1. 业务最终看哪个指标？模型预估的量与它之间隔了几步，每一步由谁决定？

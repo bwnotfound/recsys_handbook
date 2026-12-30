@@ -6,6 +6,31 @@ title: 更新报告与勘误
 
 新版排在前面。读到上次看过的版本就可以停下。版本号从左到右三位，分别在全书结构大改、新增章节或专题、局部修订或勘误时递增。前一位变化，后面的位数归零。
 
+## v1.2.0 · 2026-12-30
+
+本版新增六章，重写并扩充 [7.8 Push 与通知](../scenarios/push.md)。全书现有 54 章、58 篇延伸专题、102 张模型卡片。原有章节编号不变。大纲的章数与版本报告统一，含三篇导读，五页附录另计。
+
+### 从首页到下一次购买
+
+| 新章 | 这一章回答的问题 |
+|---|---|
+| [7.9 推荐点位全景](../scenarios/placements.md) | 每一栏都有人点，整页为什么可能少卖东西？ |
+| [7.10 相关推荐](../scenarios/related-items.md) | 看打印机的人想比较型号，还是想找适配的墨盒？ |
+| [7.11 门店、商品与层级推荐](../scenarios/store-item.md) | 先按进店率选店，会漏掉哪些商品？ |
+| [7.12 购物篮、凑单与组合推荐](../scenarios/basket.md) | 差四元免运费，多选两件能省多少钱？ |
+| [7.13 营销推荐](../scenarios/marketing.md) | 发券多卖了五单，为什么要给八十五单算补贴？ |
+| [7.14 复购、补货与周期性需求](../scenarios/repeat-purchase.md) | 昨天刚买的猫粮，今天在哪儿还应该出现？ |
+
+### 旧章补了什么
+
+- [Push](../scenarios/push.md) 用午餐提醒和直播争最后一个通知名额的例子，讲候选选择、等待、递补、送达和跨渠道实验。补了七周频次实验和长期可触达人数的口径。
+- [召回](../pipeline/retrieval.md) 增加多行为和跨域关联，[重排](../pipeline/re-ranking.md) 增加整页选栏与模块顺序。[多场景](../ranking/multi-scenario.md) 讨论样本选择和负迁移，[系统架构](../systems/architecture.md) 讨论几十个点位怎样共用算子。
+- [本地生活](../scenarios/local-services.md) 补充换地址后的熟店推荐与即时零售报价，[电商](../scenarios/ecommerce.md) 补充搜索与推荐怎样互用行为和候选。
+
+### 回到原文核对的几处数字
+
+[复购](../scenarios/repeat-purchase.md) 分开列出 Amazon 新增入口和更换模型的实验。[电商](../scenarios/ecommerce.md) 说明 Allegro 详情页的两项成交额变化在原文有统计显著标记。[通知](../scenarios/push.md) 补入 Duolingo 表 8 的线上对照，修正 LinkedIn 不发送后的队列处理、PushGen 的公域点击率范围和 STEPS 的权限统计口径。
+
 ## v1.1.0 · 2026-12-23
 
 全书现有 48 章、58 篇延伸专题、102 张模型卡片。
@@ -35,13 +60,12 @@ title: 更新报告与勘误
 | [RQ-Reg](../cards/rq-reg.md) | 论文页眉写着 CIKM 2026 | 核实不到，书里按 arXiv 记 |
 | [7.5](../scenarios/video.md) | Netflix 的论文和两篇博客 | 没能直接打开，内容来自转述，没有引用其中的数字 |
 | [7.4](../scenarios/content-feed.md) | LinkedIn 2018 年在线搜索融合权重的论文 | 只读到摘要和转述 |
-| [7.6](../scenarios/ecommerce.md) | Amazon 的 Buy It Again | 没能打开原文，线上数字没有引用 |
 | [7.6](../scenarios/ecommerce.md) | Target、闲鱼两篇论文的线上数字 | 论文的表格与正文不一致，书里取表格 |
 | [7.7](../scenarios/ads.md) | LinkedIn 2014 年、Yahoo 2015 年的预算控制论文 | 只读到摘要 |
 | [7.7](../scenarios/ads.md) | Pinterest 讲线上线下不一致的博客 | 没能打开，内容来自转述，没有引用数字 |
 | [7.7](../scenarios/ads.md) | 广告负载论文的机构记为 ShareChat | 摘要没有写平台的名字，按作者所在的公司记 |
 | [7.8](../scenarios/push.md) | Twitter 的通知强化学习论文 | 摘要只说是一家大型社交平台，按作者判断是 Twitter |
-| [7.8](../scenarios/push.md) | Duolingo、LinkedIn 2018 年两篇论文的线上数字 | 没有读到原文里的数字，书里没有引用 |
+| [7.8](../scenarios/push.md) | LinkedIn 2018 年通知发送量论文的线上数字 | 没有读到原文里的数字，书里没有引用 |
 | [1.1](../pipeline/retrieval.md) | NANN、Streaming VQ、Trinity 的发表处 | arXiv 页面没有写，书里按 arXiv 记 |
 
 各张卡片和延伸专题里，论文本身没有给出的信息写的是“论文没有给出”，论文正文与表格不一致的地方也在原处说明，不在这里重复。
